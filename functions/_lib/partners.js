@@ -22,7 +22,7 @@
  *   none 未成交 / pending 成交待付 / settled 已付 / void 作废（退款、退单）
  */
 
-import { clean, nowIso, json } from './leads.js';
+import { clean, nowIso, json, safeEqual } from './leads.js';
 
 export const PARTNER_STATUSES = ['active', 'paused', 'archived'];
 
@@ -64,6 +64,7 @@ export async function ensurePartnerSchema(env) {
           'commission_pct REAL NOT NULL DEFAULT 5,' +
           'first_order_fixed REAL NOT NULL DEFAULT 0,' +
           "first_gift TEXT NOT NULL DEFAULT ''," +
+          "pin TEXT NOT NULL DEFAULT ''," +
           "status TEXT NOT NULL DEFAULT 'active'," +
           "note TEXT NOT NULL DEFAULT ''," +
           "created_at TEXT NOT NULL," +
@@ -72,6 +73,19 @@ export async function ensurePartnerSchema(env) {
       );
       await env.DB.exec('CREATE UNIQUE INDEX IF NOT EXISTS idx_partners_code ON partners(code)');
       await env.DB.exec('CREATE INDEX IF NOT EXISTS idx_partners_status ON partners(status)');
+
+      /* partners 补列：表可能是在没有这些字段的版本建好的，幂等补上 */
+      const pCols = [
+        ["first_gift", "TEXT NOT NULL DEFAULT ''"],
+        ["pin", "TEXT NOT NULL DEFAULT ''"],
+      ];
+      for (const [name, type] of pCols) {
+        try {
+          await env.DB.exec('ALTER TABLE partners ADD COLUMN ' + name + ' ' + type);
+        } catch (e) {
+          if (!/duplicate column/i.test(String(e && e.message))) throw e;
+        }
+      }
 
       /* quotes 补归因字段：全部幂等，重复执行报 duplicate 就忽略 */
       const cols = [
@@ -122,6 +136,33 @@ export function normFixed(v) {
   const n = Number(v);
   if (!isFinite(n) || n < 0) return 0;
   return Math.round(Math.min(n, 500) * 100) / 100;
+}
+
+/**
+ * 查询 PIN：严格 4 位数字。
+ * 只用于「网红看自己的业绩」这道轻门槛——防的是同行随手翻到链接，不是防黑客。
+ * 所以限流（见 /api/partner/stats）比 PIN 本身更关键。
+ */
+export function normPin(v) {
+  const s = String(v == null ? '' : v).replace(/\D/g, '');
+  return /^\d{4}$/.test(s) ? s : '';
+}
+
+/** 生成一个随机 4 位 PIN（不含 0000 这种太容易被猜到又被当默认值的） */
+export function makePin() {
+  let s = '';
+  for (let i = 0; i < 4; i++) s += Math.floor(Math.random() * 10);
+  if (s === '0000') s = '2580';
+  return s;
+}
+
+/** 校验 PIN，用安全比较避免时序差异 */
+export function pinOk(partner, pin) {
+  if (!partner) return false;
+  const stored = String(partner.pin || '');
+  const given = normPin(pin);
+  if (!stored || !given) return false;
+  return safeEqual(stored, given);
 }
 
 export function normPartnerStatus(v) {

@@ -17,6 +17,8 @@ import {
   normCode,
   normPct,
   normFixed,
+  normPin,
+  makePin,
   normPartnerStatus,
   PARTNER_STATUSES,
 } from '../../_lib/partners.js';
@@ -89,6 +91,7 @@ export async function onRequestGet(context) {
       commission_pct: Number(p.commission_pct) || 0,
       first_order_fixed: Number(p.first_order_fixed) || 0,
       first_gift: p.first_gift || '',
+      pin: p.pin || '',
       status: p.status,
       note: p.note || '',
       created_at: p.created_at,
@@ -117,6 +120,12 @@ function pickFields(body) {
   if (body.commission_pct != null) out.commission_pct = normPct(body.commission_pct);
   if (body.first_order_fixed != null) out.first_order_fixed = normFixed(body.first_order_fixed);
   if (body.first_gift != null) out.first_gift = clean(body.first_gift, 80);
+  /* PIN：传 4 位数字则改，传空串表示清除（网红就不再能查业绩） */
+  if (body.pin != null) {
+    const p = normPin(body.pin);
+    if (p) out.pin = p;
+    else if (String(body.pin).trim() === '') out.pin = '';
+  }
   if (body.note != null) out.note = clean(body.note, 600);
   if (body.status != null) {
     const s = clean(body.status, 20);
@@ -155,6 +164,7 @@ export async function onRequestPost(context) {
   const cols = [
     'code', 'name', 'platform', 'handle', 'country',
     'commission_pct', 'first_order_fixed', 'first_gift',
+    'pin',
     'status', 'note', 'created_at', 'updated_at',
   ];
   const vals = [
@@ -166,6 +176,7 @@ export async function onRequestPost(context) {
     f.commission_pct == null ? 5 : f.commission_pct,
     f.first_order_fixed == null ? 0 : f.first_order_fixed,
     f.first_gift || '',
+    f.pin || makePin(),
     f.status || 'active',
     f.note || '',
     now,
@@ -179,6 +190,7 @@ export async function onRequestPost(context) {
     ok: true,
     id: (res && res.meta && res.meta.last_row_id) || 0,
     code: code,
+    pin: vals[cols.indexOf('pin')],
   });
 }
 

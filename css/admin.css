@@ -1020,3 +1020,13 @@
 .pq-src select { font-size: 12px; padding: 3px 6px; color: var(--foreground); }
 .pq-comm { margin-top: 6px; font-size: 12.5px; color: var(--muted-foreground); }
 .pq-comm b { color: var(--foreground); font-weight: 600; }
+
+/* 伙伴查询 PIN（网红自助查业绩） */
+.pq-pin { font-size: 12px; color: var(--muted-foreground); }
+.pq-pin b {
+  color: var(--foreground); font-weight: 600;
+  font-variant-numeric: tabular-nums; letter-spacing: .08em;
+}
+.partner-field input[data-pf-pin] {
+  font-variant-numeric: tabular-nums; letter-spacing: .18em;
+}

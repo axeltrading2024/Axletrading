@@ -8,7 +8,7 @@
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' data-page-node-id="t6XAGsRWkKEXlbLtVOx2r6"><rect width='32' height='32' rx='8' fill='%231a1a1a' data-page-node-id="7AgeebvZf8DrIh6FxdMtFh"/><text x='16' y='23' font-family='Georgia,serif' font-size='20' fill='white' text-anchor='middle' data-page-node-id="Z2BW1XHCIDr1WeGjhy5CDb">E</text></svg>">
   <link rel="stylesheet" href="css/fonts.css" data-page-node-id="vHiajpwZa7NVHWkWxzIyCr">
   <link rel="stylesheet" href="css/style.css" data-page-node-id="M3GIMG63aRn01JIZh69XkL">
-  <link rel="stylesheet" href="css/admin.css?v=20261208b" data-page-node-id="nYYnyNwGucAWRVklHVDzz8">
+  <link rel="stylesheet" href="css/admin.css?v=20261208c" data-page-node-id="nYYnyNwGucAWRVklHVDzz8">
 </head>
 <body class="admin-body" data-page-node-id="0baWuAdflBIfniqUXGhVrM">
 
@@ -155,6 +155,8 @@
             <input data-pf-pct type="number" step="0.5" min="0" max="15" placeholder="5"></label>
           <label class="partner-field"><span>首单固定额 €（0 = 不启用，按比例算）</span>
             <input data-pf-fixed type="number" step="1" min="0" max="500" placeholder="0"></label>
+          <label class="partner-field"><span>查询 PIN（4 位数字 · 网红自助查业绩用）</span>
+            <input data-pf-pin type="text" inputmode="numeric" maxlength="4" placeholder="如 4821" spellcheck="false" autocapitalize="off"></label>
           <label class="partner-field partner-field-wide"><span>备注</span>
             <input data-pf-note placeholder="谈的条件、结算方式、联系方式…" maxlength="600"></label>
         </div>
@@ -3079,6 +3081,22 @@
   function linkFor(code) {
     return location.origin + '/?pf=' + encodeURIComponent(code);
   }
+  /** 网红自助查询页：本站根 + partner.html */
+  function accessUrl() {
+    return location.origin + '/partner.html';
+  }
+  /** 新建伙伴时预填一个 4 位 PIN，Eddy 也可以手动改 */
+  function randomPin() {
+    var s = '';
+    for (var i = 0; i < 4; i++) s += Math.floor(Math.random() * 10);
+    return s === '0000' ? '2580' : s;
+  }
+  /** 发给网红的一整段开通信息：查询页 + 码 + PIN */
+  function accessText(p) {
+    return 'Your partner page: ' + accessUrl() + '\n' +
+      'Code: ' + (p.code || '') + '\n' +
+      'PIN: ' + (p.pin || '(not set)');
+  }
   function copyText(txt, btn) {
     var done = function () {
       if (!btn) return;
@@ -3175,6 +3193,9 @@
         '<p class="lead-facts">' + facts.join(' · ') + '</p>' +
         '<div class="pq-link"><code>' + esc(linkFor(p.code)) + '</code>' +
           '<button type="button" class="leads-chip" data-pf-copy="' + p.id + '">复制链接</button></div>' +
+        '<div class="pq-link"><code>partner.html</code>' +
+          '<span class="pq-pin">PIN <b>' + esc(p.pin || '未设置') + '</b></span>' +
+          '<button type="button" class="leads-chip" data-pf-access="' + p.id + '">复制开通信息</button></div>' +
         '<div class="pq-stats">' +
           '<span>询价 <b>' + (s.orders || 0) + '</b></span>' +
           '<span>成交 <b>' + (s.won || 0) + '</b></span>' +
@@ -3196,6 +3217,13 @@
       b.addEventListener('click', function () {
         var p = find(b.getAttribute('data-pf-copy'));
         if (p) copyText(linkFor(p.code), b);
+      });
+    });
+
+    all('[data-pf-access]', host).forEach(function (b) {
+      b.addEventListener('click', function () {
+        var p = find(b.getAttribute('data-pf-access'));
+        if (p) copyText(accessText(p), b);
       });
     });
     all('[data-pf-edit]', host).forEach(function (b) {
@@ -3230,6 +3258,7 @@
     F.status = $('[data-pf-status]');
     F.pct = $('[data-pf-pct]');
     F.fixed = $('[data-pf-fixed]');
+    F.pin = $('[data-pf-pin]');
     F.note = $('[data-pf-note]');
     F.hint = $('[data-pf-form-hint]');
   }
@@ -3247,6 +3276,8 @@
     F.status.value = p ? p.status || 'active' : 'active';
     F.pct.value = p ? (Number(p.commission_pct) || 0) : 5;
     F.fixed.value = p ? (Number(p.first_order_fixed) || 0) : 0;
+    /* 新建时预填一个 4 位 PIN，省得每次自己想；编辑时回填原值 */
+    F.pin.value = p ? (p.pin || '') : randomPin();
     F.note.value = p ? p.note || '' : '';
     if (F.hint) F.hint.textContent = p ? ('正在编辑：' + (p.name || p.code)) : '新建';
     F.box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
@@ -3276,6 +3307,11 @@
       say('pf 码只能是 2~24 位小写字母、数字、- 或 _', 'err'); F.code.focus(); return;
     }
     if (body.commission_pct > 15) { say('佣金比例最高 15%（再高就吃掉太多毛利了）', 'err'); return; }
+    var pinRaw = (F.pin.value || '').replace(/\D/g, '');
+    if (pinRaw && pinRaw.length !== 4) {
+      say('查询 PIN 要么留空（不给查），要么正好 4 位数字', 'err'); F.pin.focus(); return;
+    }
+    body.pin = pinRaw;
 
     var isEdit = state.editing && state.editing.id;
     var opt = { headers: Object.assign({}, headers(), { 'content-type': 'application/json' }), cache: 'no-store' };
