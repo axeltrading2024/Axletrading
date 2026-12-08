@@ -94,6 +94,10 @@ window.CATEGORIES = [
       {
         "slug": "swatch",
         "name": "Swatch"
+      },
+      {
+        "slug": "patek-style",
+        "name": "Patek Philippe Style"
       }
     ],
     "image": "img/cat/watches.png"
@@ -247,6 +251,7 @@ window.PRODUCTS = [
     "desc": "A fresh, spicy signature built on bergamot and ambroxan — the modern classic.",
     "collection": "perfumes",
     "subcategory": "best-sellers",
+    "moq": "12 pcs",
     "weight": 0.5,
     "popular": true,
     "video": "img/vid/dior-sauvage.mp4",
@@ -407,6 +412,7 @@ window.PRODUCTS = [
     "desc": "perfectly balances the luxury of haute couture with a modern, free-spirited attitude",
     "collection": "perfumes",
     "subcategory": "best-sellers",
+    "moq": "12 pcs",
     "weight": 0.5,
     "video": "img/vid/valentino-born-in-roma.mp4",
     "images": [
@@ -476,6 +482,7 @@ window.PRODUCTS = [
     "desc": "Woody-aromatic composition balancing citrus freshness with cedar and amber.",
     "collection": "perfumes",
     "subcategory": "best-sellers",
+    "moq": "12 pcs",
     "weight": 0.5,
     "images": [
       "img/prod/gal/bleu-chanel-g1.jpg",
@@ -544,6 +551,7 @@ window.PRODUCTS = [
     "desc": "an oriental gourmand fragrance crafted for the modern man.it's a heartfelt vow of \"being stronger with you.\"",
     "collection": "perfumes",
     "subcategory": "best-sellers",
+    "moq": "12 pcs",
     "weight": 0.5,
     "images": [
       "img/prod/gal/a-g1.jpg",
@@ -617,6 +625,7 @@ window.PRODUCTS = [
     "desc": "Saffron, jasmine and ambergris — the cult niche scent with enormous sillage.",
     "collection": "perfumes",
     "subcategory": "niche",
+    "moq": "12 pcs",
     "weight": 0.5,
     "images": [
       "img/prod/gal/baccarat-g3.jpg",
@@ -1232,6 +1241,443 @@ window.PRODUCTS = [
         "name": "Moonswatch1969",
         "price": "€32",
         "image": "img/prod/var/g-3-moonswatch.jpg"
+      }
+    ]
+  },
+  {
+    "id": "patek-nautilus-classic",
+    "name": "Patek Philippe Nautilus Classic",
+    "brand": "Patek Philippe",
+    "price": "€180",
+    "note": "Automatic · Rose gold & steel",
+    "desc": "Nautilus profile with an integrated bracelet, horizontal-texture dial and automatic movement — the safe best-seller.",
+    "collection": "watches",
+    "subcategory": "patek-style",
+    "weight": 1,
+    "images": [
+      "img/prod/gal/patek-nautilus-classic-g1.jpg",
+      "img/prod/gal/patek-nautilus-classic-g2.jpg",
+      "img/prod/gal/patek-nautilus-classic-g3.jpg"
+    ],
+    "keywords": [
+      "patek",
+      "patek philippe",
+      "nautilus",
+      "rose gold",
+      "luxury watch"
+    ],
+    "variants": [
+      {
+        "name": "Rose gold · Brown",
+        "price": "",
+        "image": "img/prod/var/patek-nautilus-classic-rose-brown.jpg"
+      },
+      {
+        "name": "Rose gold · Black",
+        "price": "",
+        "image": "img/prod/var/patek-nautilus-classic-rose-black.jpg"
+      },
+      {
+        "name": "Rose gold · Silver",
+        "price": "",
+        "image": "img/prod/var/patek-nautilus-classic-rose-silver.jpg"
+      },
+      {
+        "name": "Rose gold · Blue",
+        "price": "",
+        "image": "img/prod/var/patek-nautilus-classic-rose-blue.jpg"
+      },
+      {
+        "name": "Steel · Grey",
+        "price": "",
+        "image": "img/prod/var/patek-nautilus-classic-steel-grey.jpg"
+      },
+      {
+        "name": "Steel · Brown",
+        "price": "",
+        "image": "img/prod/var/patek-nautilus-classic-steel-brown.jpg"
+      },
+      {
+        "name": "Steel · White",
+        "price": "",
+        "image": "img/prod/var/patek-nautilus-classic-steel-white.jpg"
+      }
+    ]
+  },
+  {
+    "id": "patek-nautilus-colour",
+    "name": "Patek Philippe Nautilus Multicolour",
+    "brand": "Patek Philippe",
+    "price": "€180",
+    "note": "Automatic · Nine dial colours",
+    "desc": "Same Nautilus case, a full colour wall of dials — green, ice blue, copper or champagne. Pick one colour per line.",
+    "collection": "watches",
+    "subcategory": "patek-style",
+    "weight": 1,
+    "images": [
+      "img/prod/gal/patek-nautilus-colour-g1.jpg",
+      "img/prod/gal/patek-nautilus-colour-g2.jpg",
+      "img/prod/gal/patek-nautilus-colour-g3.jpg"
+    ],
+    "keywords": [
+      "patek",
+      "nautilus",
+      "coloured dial",
+      "green dial",
+      "luxury watch"
+    ],
+    "variants": [
+      {
+        "name": "Steel · Grey",
+        "price": "",
+        "image": "img/prod/var/patek-nautilus-colour-steel-grey.jpg"
+      },
+      {
+        "name": "Steel · Copper",
+        "price": "",
+        "image": "img/prod/var/patek-nautilus-colour-steel-copper.jpg"
+      },
+      {
+        "name": "Steel · Black",
+        "price": "",
+        "image": "img/prod/var/patek-nautilus-colour-steel-black.jpg"
+      },
+      {
+        "name": "Gold · Silver",
+        "price": "",
+        "image": "img/prod/var/patek-nautilus-colour-gold-silver.jpg"
+      },
+      {
+        "name": "Two-tone · Silver",
+        "price": "",
+        "image": "img/prod/var/patek-nautilus-colour-two-tone-silver.jpg"
+      },
+      {
+        "name": "Gold · Champagne",
+        "price": "",
+        "image": "img/prod/var/patek-nautilus-colour-gold-champagne.jpg"
+      },
+      {
+        "name": "Steel · Green",
+        "price": "",
+        "image": "img/prod/var/patek-nautilus-colour-steel-green.jpg"
+      },
+      {
+        "name": "Steel · Ice blue",
+        "price": "",
+        "image": "img/prod/var/patek-nautilus-colour-steel-ice-blue.jpg"
+      },
+      {
+        "name": "Two-tone · Grey",
+        "price": "",
+        "image": "img/prod/var/patek-nautilus-colour-two-tone-grey.jpg"
+      }
+    ]
+  },
+  {
+    "id": "patek-nautilus-two-tone",
+    "name": "Patek Philippe Nautilus Two-Tone",
+    "brand": "Patek Philippe",
+    "price": "€180",
+    "note": "Automatic · Rose gold & steel",
+    "desc": "Two-tone case and bracelet with a coloured dial — the look that sells fastest on Instagram.",
+    "collection": "watches",
+    "subcategory": "patek-style",
+    "weight": 1,
+    "images": [
+      "img/prod/gal/patek-nautilus-two-tone-g1.jpg",
+      "img/prod/gal/patek-nautilus-two-tone-g2.jpg",
+      "img/prod/gal/patek-nautilus-two-tone-g3.jpg"
+    ],
+    "keywords": [
+      "patek",
+      "nautilus",
+      "two tone",
+      "rose gold",
+      "luxury watch"
+    ],
+    "variants": [
+      {
+        "name": "Rose gold · Brown",
+        "price": "",
+        "image": "img/prod/var/patek-nautilus-two-tone-rose-brown.jpg"
+      },
+      {
+        "name": "Gold · Black",
+        "price": "",
+        "image": "img/prod/var/patek-nautilus-two-tone-gold-black.jpg"
+      },
+      {
+        "name": "Gold · White",
+        "price": "",
+        "image": "img/prod/var/patek-nautilus-two-tone-gold-white.jpg"
+      },
+      {
+        "name": "Steel · Green",
+        "price": "",
+        "image": "img/prod/var/patek-nautilus-two-tone-steel-green.jpg"
+      },
+      {
+        "name": "Rose gold · Blue",
+        "price": "",
+        "image": "img/prod/var/patek-nautilus-two-tone-rose-blue.jpg"
+      },
+      {
+        "name": "Two-tone · White",
+        "price": "",
+        "image": "img/prod/var/patek-nautilus-two-tone-two-tone-white.jpg"
+      },
+      {
+        "name": "Steel · Black",
+        "price": "",
+        "image": "img/prod/var/patek-nautilus-two-tone-steel-black.jpg"
+      },
+      {
+        "name": "Steel · Copper",
+        "price": "",
+        "image": "img/prod/var/patek-nautilus-two-tone-steel-copper.jpg"
+      }
+    ]
+  },
+  {
+    "id": "patek-nautilus-blue",
+    "name": "Patek Philippe Nautilus Blue Dial",
+    "brand": "Patek Philippe",
+    "price": "€180",
+    "note": "Automatic · Sunburst blue dial",
+    "desc": "One clean reference: steel case, sunburst blue dial, integrated bracelet. Easy to stock deep.",
+    "collection": "watches",
+    "subcategory": "patek-style",
+    "weight": 1,
+    "images": [
+      "img/prod/gal/patek-nautilus-blue-g1.jpg",
+      "img/prod/gal/patek-nautilus-blue-g2.jpg",
+      "img/prod/gal/patek-nautilus-blue-g3.jpg"
+    ],
+    "keywords": [
+      "patek",
+      "nautilus",
+      "blue dial",
+      "steel",
+      "luxury watch"
+    ],
+    "variants": [
+      {
+        "name": "Steel · Blue",
+        "price": "",
+        "image": "img/prod/var/patek-nautilus-blue-steel-blue.jpg"
+      }
+    ]
+  },
+  {
+    "id": "patek-nautilus-5711",
+    "name": "Patek Philippe Nautilus 5711 · Gift Box",
+    "brand": "Patek Philippe",
+    "price": "€180",
+    "note": "Automatic · Gift box included",
+    "desc": "Shipped in the original-style presentation box — made for resale and gifting.",
+    "collection": "watches",
+    "subcategory": "patek-style",
+    "weight": 1,
+    "images": [
+      "img/prod/gal/patek-nautilus-5711-g1.jpg",
+      "img/prod/gal/patek-nautilus-5711-g2.jpg",
+      "img/prod/gal/patek-nautilus-5711-g3.jpg"
+    ],
+    "keywords": [
+      "patek",
+      "nautilus 5711",
+      "gift box",
+      "luxury watch"
+    ],
+    "variants": [
+      {
+        "name": "Rose gold · White",
+        "price": "",
+        "image": "img/prod/var/patek-nautilus-5711-rose-white.jpg"
+      },
+      {
+        "name": "Gift box · Blue",
+        "price": "",
+        "image": "img/prod/var/patek-nautilus-5711-gift-box-blue.jpg"
+      },
+      {
+        "name": "Rose gold · Blue",
+        "price": "",
+        "image": "img/prod/var/patek-nautilus-5711-rose-blue.jpg"
+      },
+      {
+        "name": "Steel · Black",
+        "price": "",
+        "image": "img/prod/var/patek-nautilus-5711-steel-black.jpg"
+      },
+      {
+        "name": "Rose gold · Black",
+        "price": "",
+        "image": "img/prod/var/patek-nautilus-5711-rose-black.jpg"
+      },
+      {
+        "name": "Steel · Brown",
+        "price": "",
+        "image": "img/prod/var/patek-nautilus-5711-steel-brown.jpg"
+      }
+    ]
+  },
+  {
+    "id": "patek-aquanaut-5167",
+    "name": "Patek Philippe Aquanaut Style",
+    "brand": "Patek Philippe",
+    "price": "€180",
+    "note": "Tropical strap · Steel case",
+    "desc": "Rounded octagonal bezel, embossed dial and a soft tropical strap — the everyday Patek look.",
+    "collection": "watches",
+    "subcategory": "patek-style",
+    "weight": 1,
+    "images": [
+      "img/prod/gal/patek-aquanaut-5167-g1.jpg",
+      "img/prod/gal/patek-aquanaut-5167-g2.jpg",
+      "img/prod/gal/patek-aquanaut-5167-g3.jpg"
+    ],
+    "keywords": [
+      "patek",
+      "aquanaut",
+      "rubber strap",
+      "luxury watch"
+    ],
+    "variants": [
+      {
+        "name": "Black",
+        "price": "",
+        "image": "img/prod/var/patek-aquanaut-5167-black.jpg"
+      },
+      {
+        "name": "Blue",
+        "price": "",
+        "image": "img/prod/var/patek-aquanaut-5167-blue.jpg"
+      },
+      {
+        "name": "White",
+        "price": "",
+        "image": "img/prod/var/patek-aquanaut-5167-white.jpg"
+      },
+      {
+        "name": "Pink strap",
+        "price": "",
+        "image": "img/prod/var/patek-aquanaut-5167-pink-strap.jpg"
+      }
+    ]
+  },
+  {
+    "id": "patek-aquanaut-steel",
+    "name": "Patek Philippe Aquanaut Steel Bracelet",
+    "brand": "Patek Philippe",
+    "price": "€180",
+    "note": "Steel bracelet · Rose gold option",
+    "desc": "Aquanaut case on a steel bracelet instead of the strap — dressier, same silhouette.",
+    "collection": "watches",
+    "subcategory": "patek-style",
+    "weight": 1,
+    "images": [
+      "img/prod/gal/patek-aquanaut-steel-g1.jpg",
+      "img/prod/gal/patek-aquanaut-steel-g2.jpg",
+      "img/prod/gal/patek-aquanaut-steel-g3.jpg"
+    ],
+    "keywords": [
+      "patek",
+      "aquanaut",
+      "steel bracelet",
+      "luxury watch"
+    ],
+    "variants": [
+      {
+        "name": "Steel · Blue",
+        "price": "",
+        "image": "img/prod/var/patek-aquanaut-steel-steel-blue.jpg"
+      },
+      {
+        "name": "Steel · Black",
+        "price": "",
+        "image": "img/prod/var/patek-aquanaut-steel-steel-black.jpg"
+      },
+      {
+        "name": "Steel · Brown",
+        "price": "",
+        "image": "img/prod/var/patek-aquanaut-steel-steel-brown.jpg"
+      },
+      {
+        "name": "Rose gold · Blue",
+        "price": "",
+        "image": "img/prod/var/patek-aquanaut-steel-rose-blue.jpg"
+      },
+      {
+        "name": "Rose gold · White",
+        "price": "",
+        "image": "img/prod/var/patek-aquanaut-steel-rose-white.jpg"
+      },
+      {
+        "name": "Rose gold · Black",
+        "price": "",
+        "image": "img/prod/var/patek-aquanaut-steel-rose-black.jpg"
+      }
+    ]
+  },
+  {
+    "id": "patek-aquanaut-rose",
+    "name": "Patek Philippe Aquanaut Rose Gold",
+    "brand": "Patek Philippe",
+    "price": "€180",
+    "note": "Rose gold case · Colour strap",
+    "desc": "Rose gold case with matching colour strap — green, brown and blue are the ones customers ask for.",
+    "collection": "watches",
+    "subcategory": "patek-style",
+    "weight": 1,
+    "images": [
+      "img/prod/gal/patek-aquanaut-rose-g1.jpg",
+      "img/prod/gal/patek-aquanaut-rose-g2.jpg",
+      "img/prod/gal/patek-aquanaut-rose-g3.jpg"
+    ],
+    "keywords": [
+      "patek",
+      "aquanaut",
+      "rose gold",
+      "colour strap",
+      "luxury watch"
+    ],
+    "variants": [
+      {
+        "name": "Steel · Green",
+        "price": "",
+        "image": "img/prod/var/patek-aquanaut-rose-steel-green.jpg"
+      },
+      {
+        "name": "Gold · White",
+        "price": "",
+        "image": "img/prod/var/patek-aquanaut-rose-gold-white.jpg"
+      },
+      {
+        "name": "Rose gold · Black",
+        "price": "",
+        "image": "img/prod/var/patek-aquanaut-rose-rose-black.jpg"
+      },
+      {
+        "name": "Steel · Green strap",
+        "price": "",
+        "image": "img/prod/var/patek-aquanaut-rose-steel-black-green.jpg"
+      },
+      {
+        "name": "Rose gold · Brown",
+        "price": "",
+        "image": "img/prod/var/patek-aquanaut-rose-rose-brown.jpg"
+      },
+      {
+        "name": "Rose gold · Blue",
+        "price": "",
+        "image": "img/prod/var/patek-aquanaut-rose-rose-blue.jpg"
+      },
+      {
+        "name": "Steel · Blue",
+        "price": "",
+        "image": "img/prod/var/patek-aquanaut-rose-steel-blue.jpg"
       }
     ]
   },
@@ -2169,6 +2615,7 @@ window.PRODUCTS = [
     "desc": "",
     "collection": "perfumes",
     "subcategory": "best-sellers",
+    "moq": "12 pcs",
     "weight": 0.5,
     "video": "img/vid/t.mp4",
     "images": [
@@ -2248,6 +2695,7 @@ window.PRODUCTS = [
     "desc": "it is good to be bad",
     "collection": "perfumes",
     "subcategory": "best-sellers",
+    "moq": "12 pcs",
     "weight": 0.5,
     "images": [
       "img/prod/gal/c-g1.jpg",
@@ -2326,6 +2774,7 @@ window.PRODUCTS = [
     "desc": "",
     "collection": "perfumes",
     "subcategory": "best-sellers",
+    "moq": "12 pcs",
     "weight": 0.5,
     "images": [
       "img/prod/gal/jean-paul-gaultter-g1.jpg",
@@ -2429,6 +2878,7 @@ window.PRODUCTS = [
     "desc": "",
     "collection": "perfumes",
     "subcategory": "best-sellers",
+    "moq": "12 pcs",
     "weight": 0.5,
     "images": [
       "img/prod/gal/p-g1.jpg",
@@ -2507,6 +2957,7 @@ window.PRODUCTS = [
     "desc": "",
     "collection": "perfumes",
     "subcategory": "best-sellers",
+    "moq": "12 pcs",
     "weight": 0.5,
     "video": "img/vid/v.mp4",
     "images": [
@@ -2581,6 +3032,7 @@ window.PRODUCTS = [
     "desc": "",
     "collection": "perfumes",
     "subcategory": "best-sellers",
+    "moq": "12 pcs",
     "weight": 0.5,
     "video": "img/vid/l-2.mp4",
     "images": [
@@ -2655,6 +3107,7 @@ window.PRODUCTS = [
     "desc": "",
     "collection": "perfumes",
     "subcategory": "best-sellers",
+    "moq": "12 pcs",
     "weight": 0.5,
     "images": [
       "img/prod/gal/paco-rabannel-g1.jpg",

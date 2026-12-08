@@ -259,11 +259,16 @@ function txt(el) {
     ok('不再有右下角邮件悬浮按钮（已并入 Send on WhatsApp）', !doc.querySelector('.inquiry-fab'));
     ok('初始计数为 0', txt(doc.querySelector('[data-inquiry-count]')) === '0');
 
-    /* 交互：加入询价 */
+    /* 交互：加入询价（首张热门卡的数量 = 该产品 MOQ 下限，香水 12 瓶起） */
+    const popMoqN = (function (p) {
+      const m = String((p && p.moq) || '').match(/(\d+)/);
+      const n = m ? parseInt(m[1], 10) : 0;
+      return n > 1 ? n : 1;
+    })(popular[0]);
     const addBtn = doc.querySelector('[data-popular] [data-add]');
     addBtn.dispatchEvent(new win.MouseEvent('click', { bubbles: true }));
     await new Promise((r) => setTimeout(r, 60));
-    ok('加购后计数为 1', txt(doc.querySelector('[data-inquiry-count]')) === '1',
+    ok('加购后计数为起订量 ' + popMoqN, txt(doc.querySelector('[data-inquiry-count]')) === String(popMoqN),
       '实际 ' + txt(doc.querySelector('[data-inquiry-count]')));
     ok('加购后按钮变为已选态', addBtn.classList.contains('btn-in-cart'));
     ok('抽屉内出现 1 条', doc.querySelectorAll('.inq-item').length === 1);
@@ -277,22 +282,31 @@ function txt(el) {
     /* 交互：数量 +1 */
     doc.querySelector('[data-delta="1"]').dispatchEvent(new win.MouseEvent('click', { bubbles: true }));
     await new Promise((r) => setTimeout(r, 60));
-    ok('数量加 1 后计数为 2', txt(doc.querySelector('[data-inquiry-count]')) === '2');
+    ok('数量加 1 后计数为 ' + (popMoqN + 1), txt(doc.querySelector('[data-inquiry-count]')) === String(popMoqN + 1),
+      '实际 ' + txt(doc.querySelector('[data-inquiry-count]')));
 
-    /* 点 Send on WhatsApp → 先打开接待表单，产品从询价篮自动带入 */
-    const sendBtn = doc.querySelector('[data-send-inquiry]');
-    ok('Send on WhatsApp 是按钮（不再直跳外链）', !!sendBtn && sendBtn.tagName === 'BUTTON' && !sendBtn.getAttribute('href'));
+    /* 点 Send on WhatsApp → 直接把「询价清单专属链接」发到 WhatsApp 主号 */
+    const sendBtn = doc.querySelector('[data-send-link-wa]');
+    ok('抽屉底部只保留 1 个按钮', doc.querySelectorAll('.drawer-foot button').length === 1 && !!sendBtn);
+    ok('Send on WhatsApp 是按钮（不直跳外链）', !!sendBtn && sendBtn.tagName === 'BUTTON' && !sendBtn.getAttribute('href'));
+    ok('不再有 More options 折叠', !doc.querySelector('[data-foot-more]'));
+    ok('不再有 PDF / 复制链接 / 打开表单按钮',
+      !doc.querySelector('.drawer-foot [data-quote-pdf], .drawer-foot [data-share-link], .drawer-foot [data-send-inquiry], .drawer-foot [data-open-inquiry-form]'));
+    const openedWa = [];
+    win.open = (u) => { openedWa.push(u); return null; };
     sendBtn.dispatchEvent(new win.MouseEvent('click', { bubbles: true }));
     await new Promise((r) => setTimeout(r, 60));
-    const formEl = doc.querySelector('[data-inquiry-form]');
-    const prodField = doc.querySelector('[data-inquiry-products]');
-    ok('点击后打开填写表单面板', doc.querySelector('[data-inquiry-panel]').classList.contains('open'));
-    ok('询价篮产品已带入表单（' + firstPopular.name + '）',
-      !!prodField && new RegExp(escRe(firstPopular.name)).test(prodField.value), prodField ? prodField.value : '');
-    ok('带入的数量正确（× 2）', !!prodField && /× 2/.test(prodField.value), prodField ? prodField.value : '');
-    ok('抽屉已关闭', !doc.querySelector('[data-drawer]').classList.contains('open'));
+    const waUrl = openedWa[0] || '';
+    const WA_NO = CFG.whatsappInquiry || CFG.whatsapp;
+    ok('直达 wa.me/' + WA_NO, waUrl.indexOf('https://wa.me/' + WA_NO + '?text=') === 0, waUrl.slice(0, 80));
+    const waBody = decodeURIComponent(waUrl.split('text=')[1] || '');
+    ok('消息以 Hi Eddy! I\'d like a quote for: 开头',
+      waBody.indexOf("Hi Eddy! I'd like a quote for:") === 0, waBody.slice(0, 90));
+    ok('消息只带清单专属链接（#l=），不拼商品明细',
+      /#l=/.test(waBody) && waBody.indexOf('×') === -1, waBody.slice(0, 120));
 
-    /* 表单底部两个动作按钮 */
+    /* 接待表单 DOM 仍挂载（自动接待挂件使用），两个动作按钮保留 */
+    const formEl = doc.querySelector('[data-inquiry-form]');
     ok('有「Get a fast quote」主按钮', txt(formEl.querySelector('button[type="submit"]')).length > 0 &&
       !!formEl.querySelector('button[type="submit"]'));
     ok('有「Send products now」按钮', !!formEl.querySelector('[data-send-products-now]'));
@@ -418,11 +432,23 @@ function txt(el) {
       st = JSON.parse(win.localStorage.getItem('eddysupply.inquiry.v1')) || [];
       ok('加号可超过 MOQ（' + (expected + 1) + '）', st[0] && st[0].qty === expected + 1, '实际 ' + (st[0] && st[0].qty));
 
-      // 询价消息里的数量必须 >= MOQ（新版：点 Send on WhatsApp 先开表单，产品行在表单里）
-      doc.querySelector('[data-send-inquiry]').dispatchEvent(new win.MouseEvent('click', { bubbles: true }));
+      // 询价数量必须 >= MOQ（新版：Send on WhatsApp 直接发清单链接，从 #l= 解出数量）
+      const moqOpened = [];
+      win.open = (u) => { moqOpened.push(u); return null; };
+      doc.querySelector('[data-send-link-wa]').dispatchEvent(new win.MouseEvent('click', { bubbles: true }));
       await new Promise((r) => setTimeout(r, 80));
-      const msg = doc.querySelector('[data-inquiry-products]').value;
-      ok('询价消息数量 >= MOQ（× ' + (expected + 1) + '）', new RegExp('\\× ' + (expected + 1) + '(\\D|$)').test(msg), msg.slice(0, 160));
+      const moqBody = decodeURIComponent((moqOpened[0] || '').split('text=')[1] || '');
+      const lHit = moqBody.match(/#l=([^&\s]+)/);
+      let payload = [];
+      if (lHit) {
+        try {
+          let s = lHit[1].replace(/-/g, '+').replace(/_/g, '/');
+          while (s.length % 4) s += '=';
+          payload = JSON.parse(Buffer.from(s, 'base64').toString('utf8'));
+        } catch (e) { payload = []; }
+      }
+      ok('询价链接里的数量 >= MOQ（' + (expected + 1) + '）',
+        !!(payload[0] && payload[0].q >= expected + 1), JSON.stringify(payload).slice(0, 120));
       win.close();
     }
 
@@ -563,7 +589,7 @@ function txt(el) {
       '共 ' + (csel.querySelectorAll('option').length - 1) + ' 个国家');
 
     const INQ_NO = CFG.whatsappInquiry || CFG.whatsapp;
-    ok('表单号码已全站统一（' + INQ_NO + '）', INQ_NO === '4915224901963', '实际 ' + INQ_NO);
+    ok('表单号码已全站统一（' + INQ_NO + '）', INQ_NO === '8615875209571', '实际 ' + INQ_NO);
 
     const opened = [];
     win.open = (u) => { opened.push(u); return null; };
@@ -754,6 +780,7 @@ function txt(el) {
       const kg = se.querySelector('[data-ship-kg]');
       ok('默认 10kg 美国 = 首重$40 + 9kg×$15 = $175', t().indexOf('$175') > -1, t().slice(0, 110));
       ok('面板只显示 Estimated freight，不含首重明细', t().indexOf('Estimated freight') > -1 && t().indexOf('First 1') === -1, t().slice(0, 110));
+      ok('面板显示「计费重量」一行（10 kg）便于核对', t().indexOf('Chargeable weight') > -1 && t().indexOf('10 kg') > -1, t().slice(0, 120));
       ok('汇率常量 1 EUR = 1.1 USD', win.FX_RATES && win.FX_RATES.rates.USD === 1.1,
         JSON.stringify(win.FX_RATES));
       ok('美国区只报美元，不折欧元约值', t().indexOf('$175') > -1 && t().indexOf('≈ €') === -1, t().slice(0, 160));
@@ -764,7 +791,9 @@ function txt(el) {
       se.querySelector('[data-ship-w]').value = '50';
       se.querySelector('[data-ship-h]').value = '40';
       kg.dispatchEvent(new win.Event('input', { bubbles: true }));
-      ok('实重与体积重取大 → 金额 $325（不显示 20 kg 明细）', t().indexOf('$325') > -1 && t().indexOf('kg') === -1, t().slice(0, 140));
+      ok('实重与体积重取大 → 计费重量 20 kg、金额 $325（只显示合计重量，不显示分段明细）',
+        t().indexOf('$325') > -1 && t().indexOf('Chargeable weight') > -1 && t().indexOf('20 kg') > -1 &&
+        t().indexOf('First 1') === -1 && t().indexOf('Extra') === -1, t().slice(0, 160));
       ok('按 20kg 计费 = $40 + 19×$15 = $325', t().indexOf('$325') > -1, t().slice(0, 140));
 
       // 换德国 → 欧元区首重 30 欧 + 每公斤 10 欧
@@ -807,25 +836,27 @@ function txt(el) {
       se.querySelector('[data-ship-h]').value = '';
       kg.value = '10.4';
       kg.dispatchEvent(new win.Event('input', { bubbles: true }));
-      ok('10.4kg 进位到 11kg → 金额 $190（不显示明细）', t().indexOf('$190') > -1 && t().indexOf('kg') === -1, t().slice(0, 140));
+      ok('10.4kg 进位到 11kg → 计费重量 11 kg、金额 $190（只显示合计重量，不显示分段明细）',
+        t().indexOf('$190') > -1 && t().indexOf('Chargeable weight') > -1 && t().indexOf('11 kg') > -1 &&
+        t().indexOf('First 1') === -1 && t().indexOf('Extra') === -1, t().slice(0, 160));
     }
     win.close();
   }
 
-  /* ---------------- 抽屉合计：运费 + 总价暂估 ---------------- */
-  console.log('\n[合计 · 运费与总价暂估]');
+  /* ---------------- 抽屉合计：总价暂估 + 头部 Estimate weight ---------------- */
+  console.log('\n[合计 · 总价暂估与 Estimate weight]');
   {
     const { doc, win } = await load(BASE + '/index.html');
-    const fRow = doc.querySelector('[data-drawer-freight-row]');
     const eRow = doc.querySelector('[data-drawer-est-row]');
-    ok('抽屉里有「运费」行', !!fRow);
-    ok('抽屉里有「总价暂估」行', !!eRow);
-    ok('没打开运费估算前两行隐藏', !!fRow && fRow.hidden === true && !!eRow && eRow.hidden === true);
+    const wtHead = doc.querySelector('[data-drawer-est-wt]');
+    ok('抽屉底部有「Estimated total」行', !!eRow);
+    ok('抽屉头部有「Estimate weight」行', !!wtHead);
+    // 新设计：抽屉底部不再单独显示「Freight (est.)」行（合并进 Estimated total），
+    // 计费重量上移到头部、改名为 Estimate weight。
+    ok('抽屉底部已无独立运费行', !doc.querySelector('[data-drawer-freight-row]'));
 
     doc.querySelector('[data-add]').dispatchEvent(new win.MouseEvent('click', { bubbles: true }));
     const se = doc.querySelector('[data-ship-est]');
-    // 运费面板默认收起；这里显式点开面板并设 10kg，
-    // 以校验「德国 10kg → €120」的运费计算本身（与自动预填的总重无关）。
     const kg = se.querySelector('[data-ship-kg]');
     kg.value = '10';
     kg.dispatchEvent(new win.Event('input', { bubbles: true }));
@@ -834,20 +865,19 @@ function txt(el) {
     sel.value = 'DE';
     sel.dispatchEvent(new win.Event('change', { bubbles: true }));
 
-    const goods = parseFloat((doc.querySelector('[data-drawer-total]').textContent || '').replace(/[^0-9.]/g, ''));
-    ok('打开估算后两行出现', fRow.hidden === false && eRow.hidden === false);
-    ok('德国 10kg 运费 €120', /€120/.test(fRow.textContent), fRow.textContent.replace(/\s+/g, ' '));
+    ok('打开估算后 Estimated total 出现', eRow.hidden === false);
     const estTxt = doc.querySelector('[data-drawer-est]').textContent.trim();
+    const goods = parseFloat((doc.querySelector('[data-drawer-total]').textContent || '').replace(/[^0-9.]/g, ''));
     const est = parseFloat(estTxt.replace(/[^0-9.]/g, ''));
-    ok('暂估总价 = 商品 + 运费', Math.abs(est - (goods + 120)) < 0.01,
-      '商品 ' + goods + ' + 运费 120 → ' + estTxt);
-    ok('欧元区合计里不出现美元数字',
-      fRow.textContent.indexOf('$') === -1 && eRow.textContent.indexOf('$') === -1,
-      fRow.textContent.replace(/\s+/g, ' ') + ' | ' + eRow.textContent.replace(/\s+/g, ' '));
+    ok('暂估总价 = 商品 + 运费€120', Math.abs(est - (goods + 120)) < 0.01, '商品 ' + goods + ' + 120 → ' + estTxt);
+    ok('欧元区合计里不出现美元数字', estTxt.indexOf('$') === -1, estTxt);
+    // 头部 Estimate weight 显示计费重量
+    ok('头部 Estimate weight 显示计费重量（10 kg）',
+      wtHead.hidden === false && /Estimate weight/i.test(wtHead.textContent) && /10 kg/.test(wtHead.textContent),
+      wtHead ? wtHead.textContent : '（缺失）');
 
     sel.value = 'US';
     sel.dispatchEvent(new win.Event('change', { bubbles: true }));
-    ok('北美运费按美元报 $175', /\$175/.test(fRow.textContent), fRow.textContent.replace(/\s+/g, ' '));
     ok('跨币种时暂估总价折成美元', /^\$/.test(doc.querySelector('[data-drawer-est]').textContent.trim()),
       doc.querySelector('[data-drawer-est]').textContent.trim());
     const noteEl = doc.querySelector('[data-drawer-est-note]');
@@ -881,24 +911,25 @@ function txt(el) {
   }
 
   /* ---------------- 报价单导出 ---------------- */
-  console.log('\n[报价单导出 · 询价篮按钮]');
+  console.log('\n[抽屉按钮 · 只保留 Send on WhatsApp]');
   {
     const { doc, win } = await load(BASE + '/index.html');
-    const btn = doc.querySelector('[data-quote-pdf]');
-    ok('抽屉里有「导出报价单」按钮', !!btn);
-    ok('空清单时按钮隐藏', !!btn && btn.hidden === true);
-
+    ok('抽屉里没有「导出报价单」按钮', !doc.querySelector('[data-quote-pdf]'));
+    ok('抽屉里没有「复制链接」按钮', !doc.querySelector('[data-share-link]'));
+    ok('抽屉里没有「More options」折叠', !doc.querySelector('[data-foot-more]'));
+    const waBtn = doc.querySelector('[data-send-link-wa]');
+    ok('抽屉里有且仅有 1 个 WhatsApp 按钮', !!waBtn && doc.querySelectorAll('.drawer-foot button').length === 1);
+    const opened = [];
+    win.open = (u) => { opened.push(u); return null; };
     const addBtn = doc.querySelector('[data-add]');
-    if (addBtn) {
-      addBtn.dispatchEvent(new win.MouseEvent('click', { bubbles: true }));
-      ok('加入商品后按钮显示', !btn.hidden);
-      const opened = [];
-      win.open = (u) => { opened.push(u); return null; };
-      btn.dispatchEvent(new win.MouseEvent('click', { bubbles: true }));
-      ok('点击后打开 1 个新窗口', opened.length === 1, '实际 ' + opened.length);
-      ok('链接指向 index.html#l=…&print=1',
-        /index\.html#l=.+&print=1$/.test(opened[0] || ''), (opened[0] || '').slice(0, 90));
-    }
+    if (addBtn) addBtn.dispatchEvent(new win.MouseEvent('click', { bubbles: true }));
+    await new Promise((r) => setTimeout(r, 60));
+    waBtn.dispatchEvent(new win.MouseEvent('click', { bubbles: true }));
+    ok('点击后打开 1 个新窗口', opened.length === 1, '实际 ' + opened.length);
+    ok('直达 wa.me 主号且带 #l= 清单链接',
+      /^https:\/\/wa\.me\/8615875209571\?text=/.test(opened[0] || '') &&
+      /#l=/.test(decodeURIComponent((opened[0] || '').split('text=')[1] || '')),
+      (opened[0] || '').slice(0, 100));
     win.close();
   }
 
@@ -935,7 +966,7 @@ function txt(el) {
     const terms = banner && banner.querySelector('.shared-terms');
     ok('显示条款与联系信息', !!terms && terms.textContent.indexOf('ex-works') > -1,
       terms ? terms.textContent.replace(/\s+/g, ' ').slice(0, 70) : '');
-    ok('报价单联系号码为全站统一号 +49', !!terms && /\+49 152 2490 1963/.test(terms.textContent),
+    ok('报价单联系号码为全站统一号 +86', !!terms && /\+86 158 7520 9571/.test(terms.textContent),
       terms ? terms.textContent.replace(/\s+/g, ' ').slice(0, 70) : '');
     // 打印会调用 window.print()，jsdom 报 not implemented 属预期，过滤掉再判断
     await new Promise((r) => setTimeout(r, 800));
