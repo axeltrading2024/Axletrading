@@ -3081,9 +3081,9 @@
   function linkFor(code) {
     return location.origin + '/?pf=' + encodeURIComponent(code);
   }
-  /** 网红自助查询页：本站根 + partner.html */
+  /** 网红自助查询页：本站根 + partner（Pages 已开 clean URL，/partner.html 会 308 跳一次） */
   function accessUrl() {
-    return location.origin + '/partner.html';
+    return location.origin + '/partner';
   }
   /** 新建伙伴时预填一个 4 位 PIN，Eddy 也可以手动改 */
   function randomPin() {
