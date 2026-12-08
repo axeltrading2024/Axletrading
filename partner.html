@@ -293,8 +293,8 @@
     for (var i = 0; i < nodes.length; i++) {
       var k = nodes[i].getAttribute('data-i18n');
       var v = T(k);
-      /* 说明区几条文案内置了 <b>，必须按 HTML 渲染；其余一律 textContent，避免注入 */
-      if (/^note_/.test(k)) nodes[i].innerHTML = v;
+      /* 标题与说明区内置了 <em>/<b>，必须按 HTML 渲染；其余一律 textContent，避免注入 */
+      if (k === 'h1' || /^note_/.test(k)) nodes[i].innerHTML = v;
       else nodes[i].textContent = v;
     }
     var btns = document.querySelectorAll('.lang button');
