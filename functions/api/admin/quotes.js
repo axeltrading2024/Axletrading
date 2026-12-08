@@ -10,6 +10,13 @@
  */
 import { json, clean, adminKeyOk } from '../../_lib/leads.js';
 import { ensureQuoteSchema, QUOTE_STATUSES } from '../../_lib/quotes.js';
+import {
+  ensurePartnerSchema,
+  normCode,
+  normCommissionStatus,
+  calcCommission,
+  hasWonBefore,
+} from '../../_lib/partners.js';
 
 function unauthorized() {
   return json({ ok: false, error: 'unauthorized' }, 401);
@@ -23,6 +30,7 @@ export async function onRequestGet(context) {
   if (!adminKeyOk(request, env)) return unauthorized();
   if (!env.DB) return noDb();
   await ensureQuoteSchema(env);
+  await ensurePartnerSchema(env);
 
   const url = new URL(request.url);
   const status = clean(url.searchParams.get('status'), 20);
@@ -38,9 +46,12 @@ export async function onRequestGet(context) {
     args.push(status);
   }
   if (q) {
-    where.push('(ref LIKE ? OR items_json LIKE ? OR country LIKE ? OR admin_note LIKE ? OR phone LIKE ?)');
+    where.push(
+      '(ref LIKE ? OR items_json LIKE ? OR country LIKE ? OR admin_note LIKE ? OR phone LIKE ? ' +
+      'OR partner_code LIKE ? OR partner_name LIKE ?)'
+    );
     const like = '%' + q + '%';
-    args.push(like, like, like, like, like);
+    args.push(like, like, like, like, like, like, like);
   }
   if (days) {
     where.push('created_at > ?');
@@ -92,12 +103,22 @@ export async function onRequestGet(context) {
     .bind(todayIso)
     .first();
 
+  /* 分销伙伴下拉：只给后台指认来源用，不带佣金等敏感配置 */
+  const partnerRows = await env.DB.prepare(
+    "SELECT code, name FROM partners WHERE status != 'archived' ORDER BY name ASC"
+  ).all();
+  const partners = ((partnerRows && partnerRows.results) || []).map((p) => ({
+    code: p.code,
+    name: p.name,
+  }));
+
   return json({
     ok: true,
     total: (totalRow && Number(totalRow.n)) || 0,
     today: (todayRow && Number(todayRow.n)) || 0,
     counts: counts,
     sums: sums,
+    partners: partners,
     rows: (rows && rows.results) || [],
   });
 }
@@ -107,6 +128,7 @@ export async function onRequestPatch(context) {
   if (!adminKeyOk(request, env)) return unauthorized();
   if (!env.DB) return noDb();
   await ensureQuoteSchema(env);
+  await ensurePartnerSchema(env);
 
   let body;
   try {
@@ -118,24 +140,114 @@ export async function onRequestPatch(context) {
   const id = Number(body && body.id);
   if (!id) return json({ ok: false, error: 'need_id' }, 422);
 
-  const sets = [];
-  const args = [];
+  const cur = await env.DB.prepare('SELECT * FROM quotes WHERE id = ?').bind(id).first();
+  if (!cur) return json({ ok: false, error: 'not_found' }, 404);
+
+  const now = new Date().toISOString();
+  const round2 = (n) => Math.round((Number(n) || 0) * 100) / 100;
+
+  /* ---- 1. 状态 ---- */
+  let status = cur.status;
   if (body.status != null) {
     const st = clean(body.status, 20);
     if (QUOTE_STATUSES.indexOf(st) === -1) return json({ ok: false, error: 'bad_status' }, 422);
-    sets.push('status = ?');
-    args.push(st);
+    status = st;
   }
-  if (body.admin_note != null) {
-    sets.push('admin_note = ?');
-    args.push(clean(body.admin_note, 600));
-  }
-  if (!sets.length) return json({ ok: false, error: 'nothing_to_update' }, 422);
+  const statusChanged = status !== cur.status;
 
+  /* ---- 2. 来源网红（客户在 WhatsApp 里「报名字」时手动指认） ---- */
+  let pCode = cur.partner_code || '';
+  let pName = cur.partner_name || '';
+  let pPct = Number(cur.commission_pct) || 0;
+  let pGift = cur.first_gift || '';
+  let pAttr = cur.attributed_at || '';
+  let partnerRow = null;
+  const partnerTouched = body.partner_code != null;
+
+  if (partnerTouched) {
+    const code = normCode(body.partner_code);
+    if (!code) {
+      /* 传空字符串 = 清掉来源，佣金一并归零 */
+      pCode = ''; pName = ''; pPct = 0; pGift = ''; pAttr = '';
+    } else {
+      partnerRow = await env.DB.prepare('SELECT * FROM partners WHERE code = ?').bind(code).first();
+      if (!partnerRow) return json({ ok: false, error: 'unknown_partner' }, 422);
+      pCode = partnerRow.code;
+      pName = clean(partnerRow.name, 80);
+      pPct = Number(partnerRow.commission_pct) || 0;
+      pGift = clean(partnerRow.first_gift, 80);
+      if (!pAttr) pAttr = now;
+    }
+  }
+
+  /* ---- 3. 佣金 ---- */
+  const base = round2(cur.items_total);
+  let amt = Number(cur.commission_amt) || 0;
+  let cstat = cur.commission_status || 'none';
+
+  const explicitAmt = body.commission_amt != null ? round2(Math.max(0, Number(body.commission_amt))) : null;
+  const explicitCs = body.commission_status != null ? normCommissionStatus(body.commission_status) : null;
+
+  if (explicitAmt != null) {
+    amt = explicitAmt;
+  } else if ((partnerTouched || (statusChanged && status === 'won')) && status === 'won' && pCode) {
+    /* 成交（或刚指认来源）时自动算：首单用固定额，其余按比例 */
+    if (!partnerRow) {
+      partnerRow = await env.DB.prepare('SELECT * FROM partners WHERE code = ?').bind(pCode).first();
+    }
+    if (partnerRow) {
+      const isFirst = !(await hasWonBefore(env, pCode, id));
+      const r = calcCommission(partnerRow, base, isFirst);
+      amt = r.amt;
+      pPct = r.pct;
+    }
+  } else if (statusChanged && status !== 'won') {
+    /* 退回未成交/已放弃，佣金清零，避免旧账挂在那 */
+    amt = 0;
+  }
+
+  if (explicitCs != null) {
+    cstat = explicitCs;
+  } else if (status === 'won') {
+    cstat = cstat === 'settled' ? 'settled' : 'pending';
+  } else if (status === 'lost') {
+    cstat = 'void';
+  } else if (cstat === 'pending' || cstat === 'settled') {
+    /* 保持原样：已结算的不因为状态回退被莫名抹掉，交给人工点「作废」 */
+  } else {
+    cstat = 'none';
+  }
+
+  /* 没有来源就不该挂着佣金：把来源清空（或本来就没有）时，金额一律归零，
+     否则这位伙伴被删掉/取消合作后，旧单上会留下一条没人认领的应付。 */
+  if (!pCode) {
+    if (explicitAmt == null) amt = 0;
+    if (explicitCs == null) cstat = 'none';
+  }
+
+  /* ---- 4. 落库（整行关键字段一起写，避免半更新） ---- */
+  const sets = [
+    'status = ?', 'admin_note = ?',
+    'partner_code = ?', 'partner_name = ?', 'commission_pct = ?',
+    'commission_base = ?', 'first_gift = ?', 'attributed_at = ?',
+    'commission_amt = ?', 'commission_status = ?',
+  ];
+  const args = [
+    status,
+    body.admin_note != null ? clean(body.admin_note, 600) : (cur.admin_note || ''),
+    pCode, pName, pPct, base, pGift, pAttr, amt, cstat,
+  ];
   args.push(id);
+
   const stmt = env.DB.prepare('UPDATE quotes SET ' + sets.join(', ') + ' WHERE id = ?');
   const res = await stmt.bind.apply(stmt, args).run();
-  return json({ ok: true, changed: (res && res.meta && res.meta.changes) || 0 });
+  return json({
+    ok: true,
+    changed: (res && res.meta && res.meta.changes) || 0,
+    commission_amt: amt,
+    commission_status: cstat,
+    partner_code: pCode,
+  });
 }
 
 export async function onRequestDelete(context) {

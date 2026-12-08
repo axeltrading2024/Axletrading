@@ -981,3 +981,33 @@
 
 /* 6 列没必要铺满整个面板宽度，限一下更紧凑 */
 .qtable { max-width: 760px; }
+
+/* ---------------- 分销伙伴（网红） ---------------- */
+.partner-form {
+  margin: 10px 0 14px;
+  padding: 12px 14px;
+  border: 0.5px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+}
+.partner-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 10px 12px;
+}
+.partner-field { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--muted-foreground); }
+.partner-field input, .partner-field select { font-size: 13px; padding: 6px 8px; color: var(--foreground); }
+.partner-field-wide { grid-column: 1 / -1; }
+.partner-form-acts { display: flex; align-items: center; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+.partners-list { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
+.pq-link { margin-top: 8px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 12px; }
+.pq-link code {
+  font-size: 12px; padding: 3px 7px; border-radius: 6px;
+  background: var(--surface); border: 0.5px solid var(--border); word-break: break-all;
+}
+.pq-stats { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; color: var(--muted-foreground); }
+.pq-stats b { color: var(--foreground); font-weight: 600; }
+.pq-src { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 10px; font-size: 12px; color: var(--muted-foreground); }
+.pq-src select { font-size: 12px; padding: 3px 6px; color: var(--foreground); }
+.pq-comm { margin-top: 6px; font-size: 12.5px; color: var(--muted-foreground); }
+.pq-comm b { color: var(--foreground); font-weight: 600; }

@@ -30,6 +30,7 @@ import {
   num,
   cleanItems,
 } from '../_lib/quotes.js';
+import { ensurePartnerSchema, normCode } from '../_lib/partners.js';
 
 const LIMIT_PER_IP = 40;      // 客户会反复点，给得比留言宽松
 const LIMIT_WINDOW_SEC = 600;
@@ -77,6 +78,23 @@ export async function onRequestPost(context) {
 
   try {
     await ensureQuoteSchema(env);
+    await ensurePartnerSchema(env);
+
+    /* 分销归因：前端把 ?pf= 码存 30 天，提交清单时带上来。
+       只认状态为 active 的伙伴；查不到就静默忽略，绝不因为一个错码让客户提交失败。 */
+    const pfCode = normCode(body.pf);
+    let partner = null;
+    if (pfCode) {
+      try {
+        partner = await env.DB.prepare(
+          "SELECT * FROM partners WHERE code = ? AND status = 'active'"
+        )
+          .bind(pfCode)
+          .first();
+      } catch (e) {
+        partner = null;
+      }
+    }
 
     /* 限流：只挡明显刷接口的，正常客户点几十次也不会碰到 */
     const ip = request.headers.get('cf-connecting-ip') || '';
@@ -95,7 +113,7 @@ export async function onRequestPost(context) {
 
     const now = new Date().toISOString();
     const existing = await env.DB.prepare(
-      'SELECT id FROM quotes WHERE ref = ? AND cid = ?'
+      'SELECT id, partner_code FROM quotes WHERE ref = ? AND cid = ?'
     )
       .bind(row.ref, row.cid)
       .first();
@@ -105,6 +123,19 @@ export async function onRequestPost(context) {
       const args = [now];
       if (action === 'view') {
         sets.push('pay_views = pay_views + 1');
+      }
+      /* 首次归因优先：这条单原来没有来源、现在带着可用码，就记上。
+         已有来源的单不覆盖 —— 否则同一个客户被多个网红各算一次账。 */
+      if (partner && !existing.partner_code) {
+        sets.push(
+          'partner_code = ?', 'partner_name = ?', 'commission_pct = ?',
+          'commission_base = ?', 'first_gift = ?', 'attributed_at = ?'
+        );
+        args.push(
+          partner.code, clean(partner.name, 80), Number(partner.commission_pct) || 0,
+          Math.round((Number(row.items_total) || 0) * 100) / 100,
+          clean(partner.first_gift, 80), now
+        );
       }
       /* 客户留号：写入 phone；只有合法号码才覆盖，避免空值抹掉之前留的号。
          任何 action 都会带 phone（抽屉里留号随清单一起提交，action=pay） */
@@ -139,12 +170,19 @@ export async function onRequestPost(context) {
       'ref', 'cid', 'created_at', 'updated_at', 'status', 'currency',
       'items_total', 'est_total', 'n_items', 'units', 'items_json',
       'country', 'lang', 'page', 'referrer', 'ua', 'ip_hash', 'hits', 'pay_views', 'phone',
+      'partner_code', 'partner_name', 'commission_pct', 'commission_base', 'first_gift', 'attributed_at',
     ];
     const vals = [
       row.ref, row.cid, now, now, 'new', row.currency,
       row.items_total, row.est_total, row.n_items, row.units, row.items_json,
       row.country, row.lang, row.page, row.referrer, row.ua, row.ip_hash,
       1, action === 'view' ? 1 : 0, row.phone,
+      partner ? partner.code : '',
+      partner ? clean(partner.name, 80) : '',
+      partner ? (Number(partner.commission_pct) || 0) : 0,
+      partner ? Math.round((Number(row.items_total) || 0) * 100) / 100 : 0,
+      partner ? clean(partner.first_gift, 80) : '',
+      partner ? now : '',
     ];
     const sql =
       'INSERT INTO quotes (' + cols.join(',') + ') VALUES (' + cols.map(() => '?').join(',') + ')';

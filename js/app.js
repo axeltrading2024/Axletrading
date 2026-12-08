@@ -2973,6 +2973,46 @@
 
   var CID_KEY = 'edsup_cid';
 
+  /* ---------------- 分销归因：?pf= 网红码，30 天窗口 ----------------
+   * 客户点网红的专属链接进来（?pf=anna），这里把码和时间戳存进 localStorage。
+   * 之后 30 天内他提交任何清单，都会带上这个码 —— 后台就知道这单该记在谁头上。
+   * 存的是「最近一次点击」的时间，不是第一次：网红再发一次链接，窗口重新起算。
+   */
+  var PF_KEY = 'edsup_pf';
+  var PF_TTL_MS = 30 * 24 * 60 * 60 * 1000;
+  var PF_RE = /^[a-z0-9][a-z0-9\-_]{1,23}$/;
+
+  /** 当前生效的网红码；过期 / 格式不对一律返回空串 */
+  function pfCode() {
+    try {
+      var raw = localStorage.getItem(PF_KEY);
+      if (!raw) return '';
+      var o = JSON.parse(raw);
+      if (!o || !o.code) return '';
+      if (!o.ts || Date.now() - Number(o.ts) > PF_TTL_MS) {
+        localStorage.removeItem(PF_KEY);
+        return '';
+      }
+      return PF_RE.test(o.code) ? o.code : '';
+    } catch (e) {
+      return '';
+    }
+  }
+
+  /** 进站检查地址栏；带 ?pf= 就落一次（刷新、换页面都会重新检查） */
+  function pfCapture() {
+    try {
+      var m = /[?&]pf=([^&#]+)/.exec(location.search || '');
+      if (!m) return;
+      var code = decodeURIComponent(m[1]).trim().toLowerCase();
+      if (!PF_RE.test(code)) return;
+      localStorage.setItem(PF_KEY, JSON.stringify({ code: code, ts: Date.now() }));
+    } catch (e) {}
+  }
+  pfCapture();
+  /* 给 pay.html 这类独立页面用：它们不共享本文件的局部作用域 */
+  window.eddyPfCode = pfCode;
+
   /** 浏览器匿名 ID：只用来区分「不同的人拼了同一份清单」，不含任何个人信息 */
   function clientId() {
     try {
@@ -3021,6 +3061,10 @@
         page: location.pathname,
         referrer: (document.referrer || '').slice(0, 200),
       };
+
+      /* 归因码：有就带上，没有不发这个字段（老后端也不会因此报错） */
+      var pf = pfCode();
+      if (pf) payload.pf = pf;
 
       /* 本地留一份清单快照：付款页只带单号+金额，
          万一这条 POST 被拦（旧缓存里的老 JS、断网、插件拦截），
