@@ -105,13 +105,13 @@
   .empty{padding:26px 16px; text-align:center; color:var(--muted-fg); font-size:13.5px}
 
   .note{
-    margin-top:16px; padding:14px 16px; background:var(--surface); border:1px solid var(--border);
-    border-radius:12px; font-size:12.8px; color:var(--muted-fg); line-height:1.6;
+    max-width:660px; margin:0 auto 16px; text-align:left;
+    font-size:12px; color:var(--muted-fg); line-height:1.55;
   }
   .note b{color:var(--fg)}
-  .note ul{margin:6px 0 0; padding-left:18px}
-  .note li{margin:2px 0}
-  footer{margin-top:auto; padding:24px 20px 30px; text-align:center; font-size:12px; color:var(--muted-fg)}
+  .note ul{margin:5px 0 0; padding-left:16px}
+  .note li{margin:1px 0}
+  footer{margin-top:auto; padding:22px 20px 28px; text-align:center; font-size:12px; color:var(--muted-fg)}
   footer a{color:inherit}
 </style>
 </head>
@@ -182,18 +182,18 @@
       </table>
     </div>
 
-    <div class="note">
-      <div data-i18n="note_main"><b>How this is calculated:</b> your commission is a percentage of the <b>product value only</b> — shipping is never counted.</div>
-      <ul>
-        <li data-i18n="note_1">Only <b>confirmed</b> orders appear here. Quotes that haven't been settled with us yet are not shown.</li>
-        <li data-i18n="note_2">Payouts are made <b>monthly</b>, once your confirmed commission reaches <b>€100</b>. Anything below that rolls over to the next month.</li>
-        <li data-i18n="note_3">Numbers refresh every time you open this page.</li>
-      </ul>
-    </div>
   </section>
 </div>
 
 <footer>
+  <div class="note">
+    <div data-i18n="note_main"><b>How this is calculated:</b> your commission is a percentage of the <b>product value only</b> — shipping is never counted.</div>
+    <ul>
+      <li data-i18n="note_1">Only <b>confirmed</b> orders appear here. Quotes that haven't been settled with us yet are not shown.</li>
+      <li data-i18n="note_2">Payouts are made <b>monthly</b>, once your confirmed commission reaches <b>€100</b>. Anything below that rolls over to the next month.</li>
+      <li data-i18n="note_3">Numbers refresh every time you open this page.</li>
+    </ul>
+  </div>
   <div data-i18n="foot">Questions about a number here? Message Eddy on WhatsApp.</div>
   <div style="margin-top:6px"><a href="/" data-i18n="foot_back">← Back to catalogue</a></div>
 </footer>
