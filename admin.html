@@ -3195,7 +3195,10 @@
           '<button type="button" class="leads-chip" data-pf-copy="' + p.id + '">复制链接</button></div>' +
         '<div class="pq-link"><code>partner.html</code>' +
           '<span class="pq-pin">PIN <b>' + esc(p.pin || '未设置') + '</b></span>' +
-          '<button type="button" class="leads-chip" data-pf-access="' + p.id + '">复制开通信息</button></div>' +
+          (p.pin
+            ? '<button type="button" class="leads-chip" data-pf-access="' + p.id + '">复制开通信息</button>'
+            : '<button type="button" class="leads-chip" data-pf-genpin="' + p.id + '">生成 PIN</button>') +
+          '</div>' +
         '<div class="pq-stats">' +
           '<span>询价 <b>' + (s.orders || 0) + '</b></span>' +
           '<span>成交 <b>' + (s.won || 0) + '</b></span>' +
@@ -3224,6 +3227,34 @@
       b.addEventListener('click', function () {
         var p = find(b.getAttribute('data-pf-access'));
         if (p) copyText(accessText(p), b);
+      });
+    });
+
+    /* 还没设 PIN 的：一键生成并存下来，省得为这个专门开编辑表单 */
+    all('[data-pf-genpin]', host).forEach(function (b) {
+      b.addEventListener('click', function () {
+        var p = find(b.getAttribute('data-pf-genpin'));
+        if (!p) return;
+        var pin = randomPin();
+        b.disabled = true;
+        b.textContent = '生成中…';
+        fetch(api('/api/admin/partners'), {
+          method: 'PATCH',
+          headers: Object.assign({}, headers(), { 'content-type': 'application/json' }),
+          cache: 'no-store',
+          body: JSON.stringify({ id: p.id, pin: pin }),
+        })
+          .then(function (r) { return r.json(); })
+          .then(function (j) {
+            if (!j || !j.ok) throw new Error((j && j.error) || '失败');
+            say('已生成 PIN ' + pin + '，点「复制开通信息」发给网红', 'ok');
+            load();
+          })
+          .catch(function (e) {
+            b.disabled = false;
+            b.textContent = '生成 PIN';
+            say('生成失败：' + (e.message || '未知错误'), 'err');
+          });
       });
     });
     all('[data-pf-edit]', host).forEach(function (b) {
