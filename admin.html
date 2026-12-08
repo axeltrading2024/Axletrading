@@ -8,7 +8,7 @@
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' data-page-node-id="t6XAGsRWkKEXlbLtVOx2r6"><rect width='32' height='32' rx='8' fill='%231a1a1a' data-page-node-id="7AgeebvZf8DrIh6FxdMtFh"/><text x='16' y='23' font-family='Georgia,serif' font-size='20' fill='white' text-anchor='middle' data-page-node-id="Z2BW1XHCIDr1WeGjhy5CDb">E</text></svg>">
   <link rel="stylesheet" href="css/fonts.css" data-page-node-id="vHiajpwZa7NVHWkWxzIyCr">
   <link rel="stylesheet" href="css/style.css" data-page-node-id="M3GIMG63aRn01JIZh69XkL">
-  <link rel="stylesheet" href="css/admin.css?v=20261208a" data-page-node-id="nYYnyNwGucAWRVklHVDzz8">
+  <link rel="stylesheet" href="css/admin.css?v=20261208b" data-page-node-id="nYYnyNwGucAWRVklHVDzz8">
 </head>
 <body class="admin-body" data-page-node-id="0baWuAdflBIfniqUXGhVrM">
 
@@ -155,11 +155,6 @@
             <input data-pf-pct type="number" step="0.5" min="0" max="15" placeholder="5"></label>
           <label class="partner-field"><span>首单固定额 €（0 = 不启用，按比例算）</span>
             <input data-pf-fixed type="number" step="1" min="0" max="500" placeholder="0"></label>
-          <label class="partner-field partner-field-wide"><span>首单随机赠礼（只标有无 · 礼物随机、客户不可选，纯分享钩子）</span>
-            <select data-pf-gift>
-              <option value="">不提供</option>
-              <option value="1">🎁 有（随机小礼物随单发）</option>
-            </select></label>
           <label class="partner-field partner-field-wide"><span>备注</span>
             <input data-pf-note placeholder="谈的条件、结算方式、联系方式…" maxlength="600"></label>
         </div>
@@ -2785,7 +2780,6 @@
       });
       var srcBlock = '<div class="pq-src"><span>来源网红</span>' +
         '<select data-quote-partner="' + r.id + '">' + opts.join('') + '</select>' +
-        (r.first_gift ? '<span>· 🎁 首单随机赠礼</span>' : '') +
         '</div>' +
         (r.partner_code
           ? '<p class="pq-comm">佣金 <b>' + (Number(r.commission_pct) || 0) + '%</b> × 货值 ' +
@@ -3171,7 +3165,6 @@
       if (p.country) facts.push(esc(p.country));
       facts.push('佣金 <b>' + (Number(p.commission_pct) || 0) + '%</b>');
       if (Number(p.first_order_fixed) > 0) facts.push('首单固定 ' + money(p.first_order_fixed));
-      if (p.first_gift) facts.push('🎁 首单随机赠礼');
 
       html += '<article class="lead partner-card" data-partner-card="' + p.id + '">' +
         '<div class="lead-top">' +
@@ -3237,7 +3230,6 @@
     F.status = $('[data-pf-status]');
     F.pct = $('[data-pf-pct]');
     F.fixed = $('[data-pf-fixed]');
-    F.gift = $('[data-pf-gift]');
     F.note = $('[data-pf-note]');
     F.hint = $('[data-pf-form-hint]');
   }
@@ -3255,7 +3247,6 @@
     F.status.value = p ? p.status || 'active' : 'active';
     F.pct.value = p ? (Number(p.commission_pct) || 0) : 5;
     F.fixed.value = p ? (Number(p.first_order_fixed) || 0) : 0;
-    F.gift.value = p && p.first_gift ? '1' : '';
     F.note.value = p ? p.note || '' : '';
     if (F.hint) F.hint.textContent = p ? ('正在编辑：' + (p.name || p.code)) : '新建';
     F.box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
@@ -3278,7 +3269,6 @@
       status: F.status.value,
       commission_pct: Number(F.pct.value) || 0,
       first_order_fixed: Number(F.fixed.value) || 0,
-      first_gift: F.gift.value ? '1' : '',
       note: F.note.value.trim(),
     };
     if (!body.name) { say('名字必填', 'err'); F.name.focus(); return; }

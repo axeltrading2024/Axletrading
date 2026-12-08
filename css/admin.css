@@ -999,7 +999,16 @@
 .partner-field input, .partner-field select { font-size: 13px; padding: 6px 8px; color: var(--foreground); }
 .partner-field-wide { grid-column: 1 / -1; }
 .partner-form-acts { display: flex; align-items: center; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
-.partners-list { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
+.partners-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 10px;
+  align-items: start;
+}
+@media (max-width: 900px) {
+  .partners-list { grid-template-columns: minmax(0, 1fr); }
+}
 .pq-link { margin-top: 8px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 12px; }
 .pq-link code {
   font-size: 12px; padding: 3px 7px; border-radius: 6px;
