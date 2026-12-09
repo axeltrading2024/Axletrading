@@ -1052,7 +1052,7 @@ window.PRODUCTS = [
     "id": "c-2",
     "name": "Cartier Style",
     "brand": "Cartier",
-    "price": "€65",
+    "price": "€75",
     "note": "elegant-luxury",
     "desc": "",
     "collection": "watches",
