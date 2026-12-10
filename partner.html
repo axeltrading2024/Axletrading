@@ -62,6 +62,9 @@
   .btn:hover{opacity:.86}
   .btn[disabled]{opacity:.5; cursor:default}
   .msg{margin-top:12px; font-size:13.5px; min-height:18px}
+  .applyline{margin:18px 0 0; text-align:center; font-size:13.5px; color:var(--muted-fg)}
+  .applyline a{color:var(--fg); text-decoration:underline; text-underline-offset:3px; margin-left:5px}
+  .applyline a:hover{color:#000}
   .msg.err{color:#a3231f}
 
   /* 已登录 */
@@ -144,6 +147,11 @@
       <button type="button" class="btn" id="go" data-i18n="btn_view">View my performance</button>
       <p class="msg" id="msg" role="status" aria-live="polite"></p>
     </div>
+
+    <p class="applyline">
+      <span data-i18n="no_code">No partner code yet?</span>
+      <a href="join.html" data-i18n="apply_here">Apply to join — takes two minutes</a>
+    </p>
   </section>
 
   <!-- 已登录 -->
@@ -241,7 +249,9 @@
       note_3: 'Numbers refresh every time you open this page.',
       foot: 'Questions about a number here? Message Eddy on WhatsApp.',
       foot_back: '← Back to catalogue',
-      month: 'This month'
+      month: 'This month',
+      no_code: 'No partner code yet?',
+      apply_here: 'Apply to join — it takes two minutes'
     },
     zh: {
       h1: '伙伴<em>业绩</em>',
@@ -278,7 +288,9 @@
       note_3: '每次打开本页都会重新拉取最新数字。',
       foot: '对这里的数字有疑问？直接在 WhatsApp 找 Eddy。',
       foot_back: '← 返回产品目录',
-      month: '本月'
+      month: '本月',
+      no_code: '还没有伙伴码？',
+      apply_here: '去申请加入 —— 两分钟填完'
     }
   };
 

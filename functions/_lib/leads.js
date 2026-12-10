@@ -90,12 +90,12 @@ export function isoAgo(seconds) {
  * 建表（幂等）。第一次被调用时执行，之后同一 isolate 内直接命中缓存。
  * 这样即使部署时忘了跑 schema，第一个留言也会自动把表建好。
  */
-let schemaReady = null;
+let leadsSchemaReady = null;
 
 export async function ensureSchema(env) {
   if (!env || !env.DB) throw new Error('no_db');
-  if (!schemaReady) {
-    schemaReady = (async () => {
+  if (!leadsSchemaReady) {
+    leadsSchemaReady = (async () => {
       await env.DB.exec(
         'CREATE TABLE IF NOT EXISTS leads (' +
           'id INTEGER PRIMARY KEY AUTOINCREMENT,' +
@@ -123,11 +123,11 @@ export async function ensureSchema(env) {
       await env.DB.exec('CREATE INDEX IF NOT EXISTS idx_leads_status ON leads(status)');
       await env.DB.exec('CREATE INDEX IF NOT EXISTS idx_leads_ip ON leads(ip_hash)');
     })().catch((e) => {
-      schemaReady = null;
+      leadsSchemaReady = null;
       throw e;
     });
   }
-  return schemaReady;
+  return leadsSchemaReady;
 }
 
 /* ---------------- 附件（图片 / PDF） ----------------

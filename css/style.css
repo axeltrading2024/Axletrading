@@ -5517,3 +5517,35 @@ body.ask-lock .ask-tab {
   a[href]::after { content: none !important; }
 }
 
+
+/* ============================================================
+ *  合作伙伴招募条（首页底部）
+ *  2026-12-10：join.html 的入口之一，深墨绿 + 金，和招募页同调
+ * ============================================================ */
+.partner-band { padding: 8px 0 40px; }
+.partner-band .pb-inner {
+  display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap;
+  background: radial-gradient(120% 140% at 10% 0%, #1d332a 0%, #122019 60%, #0c1710 100%);
+  color: #f7f5f0; border-radius: var(--radius-lg); padding: 30px 34px;
+}
+.partner-band .pb-copy { min-width: 260px; }
+.partner-band h2 {
+  margin: 0 0 7px; font-family: var(--font-display); font-weight: 400;
+  font-size: clamp(24px, 2.8vw, 32px); line-height: 1.18; letter-spacing: -.012em;
+}
+.partner-band h2 em { font-style: italic; color: #e0c483; }
+.partner-band p {
+  margin: 0; color: rgba(247, 245, 240, .74); font-size: 15px; max-width: 56ch;
+}
+.partner-band .pb-btn {
+  display: inline-flex; align-items: center; gap: 9px; flex-shrink: 0;
+  background: #c9a24b; color: #1a1407; text-decoration: none; white-space: nowrap;
+  padding: 13px 26px; border-radius: 999px; font-weight: 600; font-size: 14.5px;
+  transition: background .18s, transform .18s;
+}
+.partner-band .pb-btn:hover { background: #e0c483; transform: translateY(-1px); }
+.partner-band .pb-btn svg { width: 15px; height: 15px; }
+@media (max-width: 640px) {
+  .partner-band .pb-inner { padding: 24px 22px; }
+  .partner-band .pb-btn { width: 100%; justify-content: center; }
+}

@@ -705,6 +705,9 @@
 .lead-state-quoted { background: #f1ecff; border-color: #d9cdff; color: #5b3ec4; }
 .lead-state-won { background: #e9f9ee; border-color: #bfe9cc; color: #17703a; }
 .lead-state-lost { background: var(--surface); color: var(--muted-foreground); }
+/* 合作申请专用（join.html 那条链路） */
+.lead-state-approved { background: #e9f9ee; border-color: #bfe9cc; color: #17703a; }
+.lead-state-rejected { background: var(--surface); color: var(--muted-foreground); }
 
 .lead-product {
   font-size: 14px;

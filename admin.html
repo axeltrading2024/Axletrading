@@ -8,7 +8,7 @@
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' data-page-node-id="t6XAGsRWkKEXlbLtVOx2r6"><rect width='32' height='32' rx='8' fill='%231a1a1a' data-page-node-id="7AgeebvZf8DrIh6FxdMtFh"/><text x='16' y='23' font-family='Georgia,serif' font-size='20' fill='white' text-anchor='middle' data-page-node-id="Z2BW1XHCIDr1WeGjhy5CDb">E</text></svg>">
   <link rel="stylesheet" href="css/fonts.css" data-page-node-id="vHiajpwZa7NVHWkWxzIyCr">
   <link rel="stylesheet" href="css/style.css" data-page-node-id="M3GIMG63aRn01JIZh69XkL">
-  <link rel="stylesheet" href="css/admin.css?v=20261208c" data-page-node-id="nYYnyNwGucAWRVklHVDzz8">
+  <link rel="stylesheet" href="css/admin.css?v=20261210a" data-page-node-id="nYYnyNwGucAWRVklHVDzz8">
 </head>
 <body class="admin-body" data-page-node-id="0baWuAdflBIfniqUXGhVrM">
 
@@ -172,6 +172,28 @@
       </div>
 
       <p class="quotes-foot-note">佣金只按<b>商品货值</b>算，不含运费。比例在归因那一刻就快照进单里，之后你改比例，历史单不受影响。<br>链接形如 <code>https://eddytrading.com/?pf=anna</code>，客户点进来 30 天内的单都算她的；客户在 WhatsApp 里「报名字」的单，到上面报价单卡片里手动选一次来源即可。</p>
+    </section>
+
+    <!-- 合作申请：join.html 招募页收上来的，通过后一键建 pf 码 -->
+    <section class="panel apps-panel">
+      <div class="panel-head">
+        <h2>📝 合作申请 <span class="leads-badge" data-apps-badge hidden>0</span></h2>
+        <span class="hint" data-apps-status>输入访问口令后加载</span>
+      </div>
+
+      <div class="leads-bar">
+        <input type="password" class="leads-key" data-apps-key placeholder="访问口令（ADMIN_KEY，和上面共用一个）" autocomplete="off">
+        <input type="search" class="leads-key apps-search" data-apps-q placeholder="搜名字 / 账号 / 地区 / 自我介绍…" autocomplete="off">
+        <button type="button" class="btn btn-dark" data-apps-load>连接并刷新</button>
+      </div>
+
+      <div class="leads-filters" data-apps-filters></div>
+
+      <div class="apps-list" data-apps-list>
+        <p class="leads-empty">还没有连接。填好口令点「连接并刷新」。</p>
+      </div>
+
+      <p class="quotes-foot-note">点「通过并建码」，系统会按昵称生成 pf 码（重名自动加 -2）、随机 4 位 PIN、佣金默认 10%，并把一段可粘贴的话术准备好。<br>申请表在 <code>join.html</code>，页面上没有「申请入口」以外的任何东西，网红填完就进这个列表。</p>
     </section>
 
     <div class="admin-layout" data-page-node-id="QyiPXiHFeJ3iJhWp2RRwPQ">
@@ -428,7 +450,7 @@
 
   </main>
 
-  <script src="js/data.js?v=20261208c"></script>
+  <script src="js/data.js?v=20261208d"></script>
   <script>
 /* ============================================================
  *  产品管理后台逻辑（admin.html）
@@ -3404,6 +3426,333 @@
     if (saveBtn) saveBtn.addEventListener('click', save);
     var cancelBtn = $('[data-pf-cancel]');
     if (cancelBtn) cancelBtn.addEventListener('click', closeForm);
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+</script>
+
+<!-- 合作申请面板：走 /api/admin/applications（招募页 join.html 提交上来的） -->
+<script>
+(function () {
+  'use strict';
+
+  var API = '/api/admin/applications';
+  var KEYSTORE = 'edsup_leads_key';
+
+  var LABEL = { new: '待处理', contacted: '已联系', approved: '已通过', rejected: '已拒绝' };
+  var CHIPS = [['', '全部'], ['new', '待处理'], ['contacted', '已联系'], ['approved', '已通过'], ['rejected', '已拒绝']];
+  var PLATFORM = { tiktok: 'TikTok', instagram: 'Instagram', youtube: 'YouTube', other: 'Other' };
+  var BAND = { lt10k: '10K 以下', '10k-50k': '10K–50K', '50k-200k': '50K–200K', '200k+': '200K 以上', na: '未填' };
+  var FOCUS = { watches: '手表', perfume: '香水', tech: '数码/音频', mixed: '综合/生活方式', other: '其他' };
+
+  var state = { key: '', status: '', q: '', rows: [], counts: {}, total: 0, busy: false };
+  var pendingMsg = '';
+
+  function $(s) { return document.querySelector(s); }
+
+  function esc(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+
+  function say(msg, kind) {
+    var el = $('[data-apps-status]');
+    if (!el) return;
+    el.textContent = msg;
+    el.style.color = kind === 'err' ? '#a3231f' : kind === 'ok' ? '#12805c' : '';
+  }
+
+  function headers() { return { 'x-admin-key': state.key }; }
+
+  function fmtTime(iso) {
+    if (!iso) return '';
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return iso;
+    var p = function (n) { return n < 10 ? '0' + n : '' + n; };
+    return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes());
+  }
+
+  /* 联系方式一键跳转：邮箱走 mailto，其余当 WhatsApp 号码 */
+  function contactHref(a) {
+    var c = String(a.contact || '');
+    if (/^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/.test(c)) return 'mailto:' + c;
+    var digits = c.replace(/\D/g, '');
+    return digits.length >= 7 ? 'https://wa.me/' + digits : '';
+  }
+
+  function copyText(txt, btn) {
+    var done = function () {
+      if (!btn) return;
+      var old = btn.textContent;
+      btn.textContent = '已复制';
+      setTimeout(function () { btn.textContent = old; }, 1200);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(done).catch(function () { fallback(); });
+    } else { fallback(); }
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = txt;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); done(); } catch (e) {}
+      ta.remove();
+    }
+  }
+
+  /* ---------------- 话术（和 approvals 接口返回的保持一致，这里本地拼一份给已通过的卡片用） ---------------- */
+  function messageFor(a) {
+    var code = a.partner_code || '';
+    var pin = a.partner_pin || '';
+    return [
+      'Hi ' + (a.name || 'there') + ', you are in 🎉',
+      '',
+      'Your partner code: ' + code,
+      'Your link: https://eddytrading.com/?pf=' + code,
+      'Your PIN: ' + pin + '  →  see your earnings any time at https://eddytrading.com/partner.html',
+      '',
+      'How it works:',
+      '· 10%+ of the product value on every order your link brings in, shipping never counted.',
+      '· The click is tracked for 30 days — post once, it keeps working for a month.',
+      '· Paid monthly by bank transfer or Wise, once your total reaches €100.',
+      '· Same prices as everyone else sees. The commission comes from us, not from your audience.',
+      '',
+      'We handle stock, packing, shipping, customs and after-sales. You post, we deliver.'
+    ].join('\n');
+  }
+
+  /* ---------------- 加载 ---------------- */
+  function load() {
+    if (!state.key) { say('请先填访问口令', 'err'); return; }
+    if (state.busy) return;
+    state.busy = true;
+    say('加载中…');
+
+    var qs = [];
+    if (state.status) qs.push('status=' + encodeURIComponent(state.status));
+    if (state.q) qs.push('q=' + encodeURIComponent(state.q));
+    qs.push('limit=100');
+
+    fetch(API + (qs.length ? '?' + qs.join('&') : ''), { headers: headers(), cache: 'no-store' })
+      .then(function (r) {
+        if (r.status === 401) throw new Error('口令不对，或者服务器上还没设置 ADMIN_KEY');
+        if (r.status === 503) throw new Error('线上还没绑定 D1 数据库');
+        if (r.status === 404) throw new Error('后台接口还没部署（本次改动需要重新发布一次）');
+        return r.json();
+      })
+      .then(function (j) {
+        if (!j || !j.ok) throw new Error((j && j.error) || '读取失败');
+        state.rows = j.rows || [];
+        state.counts = j.counts || {};
+        state.total = j.total || 0;
+        renderFilters();
+        renderList();
+        var badge = $('[data-apps-badge]');
+        if (badge) {
+          var fresh = Number(state.counts.new) || 0;
+          badge.hidden = !fresh;
+          badge.textContent = String(fresh);
+        }
+        say(pendingMsg || ('已连接 · ' + state.total + ' 条申请'), 'ok');
+        pendingMsg = '';
+      })
+      .catch(function (e) {
+        say(e.message || '读取失败', 'err');
+        var host = $('[data-apps-list]');
+        if (host) host.innerHTML = '<p class="leads-empty">' + esc(e.message || '读取失败') + '</p>';
+      })
+      .then(function () { state.busy = false; });
+  }
+
+  function renderFilters() {
+    var host = $('[data-apps-filters]');
+    if (!host) return;
+    var total = 0;
+    CHIPS.forEach(function (c) { if (c[0]) total += Number(state.counts[c[0]]) || 0; });
+    host.innerHTML = CHIPS.map(function (c) {
+      var n = c[0] ? (Number(state.counts[c[0]]) || 0) : total;
+      return '<button type="button" class="leads-chip' + (state.status === c[0] ? ' is-on' : '') +
+        '" data-apps-filter="' + c[0] + '">' + c[1] + ' ' + n + '</button>';
+    }).join('');
+    Array.prototype.forEach.call(host.querySelectorAll('[data-apps-filter]'), function (b) {
+      b.addEventListener('click', function () {
+        state.status = b.getAttribute('data-apps-filter');
+        load();
+      });
+    });
+  }
+
+  function renderList() {
+    var host = $('[data-apps-list]');
+    if (!host) return;
+    if (!state.rows.length) {
+      host.innerHTML = '<p class="leads-empty">' +
+        (state.status || state.q ? '这个筛选下没有申请。' : '还没有申请。把 join.html 的链接发出去，收到的申请会出现在这里。') +
+        '</p>';
+      return;
+    }
+
+    var html = '';
+    state.rows.forEach(function (a) {
+      var facts = [];
+      if (a.audience) facts.push(esc(a.audience));
+      if (a.focus) facts.push(FOCUS[a.focus] || a.focus);
+
+      var href = contactHref(a);
+      var approved = a.status === 'approved' && a.partner_code;
+
+      var acts = '';
+      if (!approved) {
+        acts += '<button type="button" class="leads-chip" data-app-approve="' + a.id + '">✓ 通过并建码</button>';
+      }
+      if (a.status !== 'contacted' && a.status !== 'approved') {
+        acts += '<button type="button" class="leads-chip" data-app-set="' + a.id + '" data-app-to="contacted">标记已联系</button>';
+      }
+      /* 已通过的不再给「拒绝」——要撤就先去上面伙伴面板归档，避免两条链路互相打架 */
+      if (a.status !== 'rejected' && a.status !== 'approved') {
+        acts += '<button type="button" class="leads-chip leads-del" data-app-set="' + a.id + '" data-app-to="rejected">拒绝</button>';
+      }
+
+      html += '<article class="lead" data-app-card="' + a.id + '">' +
+        '<div class="lead-top">' +
+          '<span class="lead-time">#' + a.id + ' · ' + esc(a.name || '未填称呼') + ' · ' + esc(fmtTime(a.created_at)) + '</span>' +
+          '<span class="lead-state lead-state-' + esc(a.status) + '">' + esc(LABEL[a.status] || a.status) + '</span>' +
+        '</div>' +
+        '<p class="lead-product">' +
+          esc([PLATFORM[a.platform] || a.platform || '', a.handle || '', BAND[a.followers] || '未填']
+            .filter(Boolean).join(' · ')) + '</p>' +
+        (a.pitch ? '<p class="lead-msg">' + esc(a.pitch) + '</p>' : '') +
+        '<p class="lead-facts">' + facts.join(' · ') + '</p>' +
+        '<p class="lead-contact">' +
+          (href
+            ? '<a class="leads-chip" href="' + esc(href) + '" target="_blank" rel="noreferrer">' + esc(a.contact) + '</a>'
+            : esc(a.contact)) +
+          (a.email && a.email !== a.contact ? ' · ' + esc(a.email) : '') +
+        '</p>' +
+        (approved
+          ? '<div class="pq-link"><code>' + esc(a.partner_code) + '</code>' +
+              '<span class="pq-pin">PIN <b>' + esc(a.partner_pin || '—') + '</b>' +
+              (a.partner_pct != null ? ' · ' + Number(a.partner_pct) + '%' : '') + '</span>' +
+              '<button type="button" class="leads-chip" data-app-copy="' + a.id + '">复制开通信息</button>' +
+            '</div>'
+          : '') +
+        '<div class="lead-actions">' + acts + '</div>' +
+        '<textarea class="lead-note" data-app-note="' + a.id + '" rows="1" placeholder="内部备注（只有你看得到）">' +
+          esc(a.admin_note || '') + '</textarea>' +
+      '</article>';
+    });
+    host.innerHTML = html;
+
+    /* 通过并建码 */
+    Array.prototype.forEach.call(host.querySelectorAll('[data-app-approve]'), function (b) {
+      b.addEventListener('click', function () {
+        var id = b.getAttribute('data-app-approve');
+        b.disabled = true;
+        b.textContent = '建码中…';
+        fetch(API, {
+          method: 'POST',
+          headers: { 'content-type': 'application/json', 'x-admin-key': state.key },
+          body: JSON.stringify({ id: Number(id), action: 'approve' })
+        })
+          .then(function (r) { return r.json(); })
+          .then(function (j) {
+            if (!j || !j.ok) throw new Error((j && j.error) || '建码失败');
+            copyText(j.text || '');
+            pendingMsg = '已建码 ' + j.code + ' · PIN ' + j.pin + ' · 话术已复制，直接粘给网红';
+            load();
+          })
+          .catch(function (e) {
+            say(e.message || '建码失败', 'err');
+            b.disabled = false;
+            b.textContent = '✓ 通过并建码';
+          });
+      });
+    });
+
+    /* 改状态 */
+    Array.prototype.forEach.call(host.querySelectorAll('[data-app-set]'), function (b) {
+      b.addEventListener('click', function () {
+        var to = b.getAttribute('data-app-to');
+        if (to === 'rejected' && !confirm('确定拒绝这条申请？')) return;
+        update(b.getAttribute('data-app-set'), { status: to });
+      });
+    });
+
+    /* 复制开通信息 */
+    Array.prototype.forEach.call(host.querySelectorAll('[data-app-copy]'), function (b) {
+      b.addEventListener('click', function () {
+        var id = Number(b.getAttribute('data-app-copy'));
+        var a = state.rows.filter(function (x) { return Number(x.id) === id; })[0];
+        if (a) copyText(messageFor(a), b);
+      });
+    });
+
+    /* 备注：失焦保存 */
+    Array.prototype.forEach.call(host.querySelectorAll('[data-app-note]'), function (t) {
+      t.addEventListener('blur', function () {
+        var card = t.closest('[data-app-card]');
+        if (card && t.value === (card.getAttribute('data-note-saved') || '')) return;
+        update(t.getAttribute('data-app-note'), { admin_note: t.value }, true).then(function () {
+          if (card) card.setAttribute('data-note-saved', t.value);
+        });
+      });
+    });
+  }
+
+  function update(id, patch, quiet) {
+    return fetch(API, {
+      method: 'PATCH',
+      headers: { 'content-type': 'application/json', 'x-admin-key': state.key },
+      body: JSON.stringify(Object.assign({ id: Number(id) }, patch))
+    })
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        if (!j || !j.ok) throw new Error((j && j.error) || '更新失败');
+        if (!quiet) load();
+      })
+      .catch(function (e) {
+        say(e.message || '更新失败', 'err');
+      });
+  }
+
+  /* ---------------- 初始化 ---------------- */
+  function init() {
+    var kEl = $('[data-apps-key]');
+    try { state.key = localStorage.getItem(KEYSTORE) || ''; } catch (e) {}
+    if (kEl && state.key) kEl.value = state.key;
+
+    var loadBtn = $('[data-apps-load]');
+    if (loadBtn) loadBtn.addEventListener('click', function () {
+      if (kEl && kEl.value.trim()) {
+        state.key = kEl.value.trim();
+        try { localStorage.setItem(KEYSTORE, state.key); } catch (e) {}
+      }
+      load();
+    });
+
+    var kChange = function () {
+      if (!kEl) return;
+      state.key = kEl.value.trim();
+      try { localStorage.setItem(KEYSTORE, state.key); } catch (e) {}
+    };
+    if (kEl) {
+      kEl.addEventListener('change', kChange);
+      kEl.addEventListener('keydown', function (e) { if (e.key === 'Enter') { kChange(); load(); } });
+    }
+
+    var qEl = $('[data-apps-q]');
+    if (qEl) {
+      var timer = null;
+      qEl.addEventListener('input', function () {
+        clearTimeout(timer);
+        timer = setTimeout(function () { state.q = qEl.value.trim(); load(); }, 350);
+      });
+    }
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);

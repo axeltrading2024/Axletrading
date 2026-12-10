@@ -19,6 +19,23 @@
     nav_products: { en: 'Products', es: 'Productos' , fr: 'Produits' },
     nav_browse: { en: 'Browse', es: 'Catálogo' , fr: 'Catalogue' },
     nav_about: { en: 'About Us', es: 'Nosotros' , fr: 'À propos' },
+    nav_partner: { en: 'Partners', es: 'Socios' , fr: 'Partenaires' },
+    footer_partner: { en: 'Partner program', es: 'Programa de socios' , fr: 'Programme partenaires' },
+    band_title: {
+      en: 'You have the audience. <em>We have the warehouse.</em>',
+      es: 'Tú tienes la audiencia. <em>Nosotros tenemos el almacén.</em>',
+      fr: 'Vous avez l\'audience. <em>Nous avons l\'entrepôt.</em>'
+    },
+    band_sub: {
+      en: 'Post our products and earn 10% or more on every order your link brings in — we handle stock, shipping and after-sales.',
+      es: 'Publica nuestros productos y gana un 10% o más en cada pedido que traiga tu enlace — nosotros nos ocupamos del stock, el envío y la posventa.',
+      fr: 'Publiez nos produits et gagnez 10% ou plus sur chaque commande apportée par votre lien — nous gérons le stock, l\'expédition et le service après-vente.'
+    },
+    band_cta: {
+      en: 'Join the partner program',
+      es: 'Únete al programa',
+      fr: 'Rejoindre le programme'
+    },
     search_placeholder: { en: 'Search product, brand, category…', es: 'Busca producto, marca o categoría…' , fr: 'Rechercher un produit, une marque, une catégorie…' },
     search_hot: { en: 'Popular:', es: 'Popular:' , fr: 'Populaire :' },
     search_aria: { en: 'Search products', es: 'Buscar productos' , fr: 'Rechercher des produits' },

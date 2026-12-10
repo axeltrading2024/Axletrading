@@ -1052,7 +1052,7 @@ window.PRODUCTS = [
     "id": "c-2",
     "name": "Cartier Style",
     "brand": "Cartier",
-    "price": "€75",
+    "price": "€65",
     "note": "elegant-luxury",
     "desc": "",
     "collection": "watches",
@@ -1248,9 +1248,9 @@ window.PRODUCTS = [
     "id": "patek-nautilus",
     "name": "Patek Philippe Nautilus",
     "brand": "Patek Philippe",
-    "price": "€145",
+    "price": "€180",
     "note": "Automatic · Standard box included",
-    "desc": "One Nautilus, 17 colourways — bracelet metal and dial colour are the only difference. Every unit ships in the standard presentation box.",
+    "desc": "One Nautilus, 14 colourways — bracelet metal and dial colour are the only difference. Every unit ships in the standard presentation box.",
     "collection": "watches",
     "subcategory": "patek-style",
     "weight": 1,
@@ -1279,11 +1279,6 @@ window.PRODUCTS = [
         "image": "img/prod/var/patek-nautilus-steel-black.jpg"
       },
       {
-        "name": "Steel · Brown",
-        "price": "",
-        "image": "img/prod/var/patek-nautilus-steel-brown.jpg"
-      },
-      {
         "name": "Steel · Copper",
         "price": "",
         "image": "img/prod/var/patek-nautilus-steel-copper.jpg"
@@ -1292,11 +1287,6 @@ window.PRODUCTS = [
         "name": "Steel · Green",
         "price": "",
         "image": "img/prod/var/patek-nautilus-steel-green.jpg"
-      },
-      {
-        "name": "Steel · Grey",
-        "price": "",
-        "image": "img/prod/var/patek-nautilus-steel-grey.jpg"
       },
       {
         "name": "Steel · Ice blue",
@@ -1339,11 +1329,6 @@ window.PRODUCTS = [
         "image": "img/prod/var/patek-nautilus-gold-champagne.jpg"
       },
       {
-        "name": "Gold · Silver",
-        "price": "",
-        "image": "img/prod/var/patek-nautilus-gold-silver.jpg"
-      },
-      {
         "name": "Two-tone · Grey",
         "price": "",
         "image": "img/prod/var/patek-nautilus-two-tone-grey.jpg"
@@ -1359,7 +1344,7 @@ window.PRODUCTS = [
     "id": "patek-aquanaut-5167",
     "name": "Patek Philippe Aquanaut Style",
     "brand": "Patek Philippe",
-    "price": "€145",
+    "price": "€180",
     "note": "Tropical strap · Steel case",
     "desc": "Rounded octagonal bezel, embossed dial and a soft tropical strap — the everyday Patek look.",
     "collection": "watches",
@@ -1403,7 +1388,7 @@ window.PRODUCTS = [
     "id": "patek-aquanaut-steel",
     "name": "Patek Philippe Aquanaut Steel Bracelet",
     "brand": "Patek Philippe",
-    "price": "€145",
+    "price": "€180",
     "note": "Steel bracelet · Rose gold option",
     "desc": "Aquanaut case on a steel bracelet instead of the strap — dressier, same silhouette.",
     "collection": "watches",
@@ -1457,7 +1442,7 @@ window.PRODUCTS = [
     "id": "patek-aquanaut-rose",
     "name": "Patek Philippe Aquanaut Rose Gold",
     "brand": "Patek Philippe",
-    "price": "€145",
+    "price": "€180",
     "note": "Rose gold case · Colour strap",
     "desc": "Rose gold case with matching colour strap — green, brown and blue are the ones customers ask for.",
     "collection": "watches",

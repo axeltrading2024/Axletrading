@@ -47,12 +47,12 @@ export const PCT_MAX = 15;
 
 /* ---------------- 建表 ---------------- */
 
-let schemaReady = null;
+let partnerSchemaReady = null;
 
 export async function ensurePartnerSchema(env) {
   if (!env || !env.DB) throw new Error('no_db');
-  if (!schemaReady) {
-    schemaReady = (async () => {
+  if (!partnerSchemaReady) {
+    partnerSchemaReady = (async () => {
       await env.DB.exec(
         'CREATE TABLE IF NOT EXISTS partners (' +
           'id INTEGER PRIMARY KEY AUTOINCREMENT,' +
@@ -98,22 +98,31 @@ export async function ensurePartnerSchema(env) {
         ["first_gift", "TEXT NOT NULL DEFAULT ''"],
         ["attributed_at", "TEXT NOT NULL DEFAULT ''"],
       ];
-      for (const [name, type] of cols) {
-        try {
-          await env.DB.exec('ALTER TABLE quotes ADD COLUMN ' + name + ' ' + type);
-        } catch (e) {
-          if (!/duplicate column/i.test(String(e && e.message))) throw e;
+      /* quotes 表在「没开报价功能」的环境里可能不存在（本地模拟器就是如此）。
+         不存在就整段跳过，别为了补几个列把建伙伴的动作也拖挂。 */
+      const hasQuotes = await env.DB.prepare(
+        "SELECT name FROM sqlite_master WHERE type = 'table' AND name = 'quotes'"
+      )
+        .first()
+        .catch(() => null);
+      if (hasQuotes) {
+        for (const [name, type] of cols) {
+          try {
+            await env.DB.exec('ALTER TABLE quotes ADD COLUMN ' + name + ' ' + type);
+          } catch (e) {
+            if (!/duplicate column/i.test(String(e && e.message))) throw e;
+          }
         }
+        await env.DB.exec(
+          'CREATE INDEX IF NOT EXISTS idx_quotes_partner ON quotes(partner_code)'
+        );
       }
-      await env.DB.exec(
-        'CREATE INDEX IF NOT EXISTS idx_quotes_partner ON quotes(partner_code)'
-      );
     })().catch((e) => {
-      schemaReady = null;
+      partnerSchemaReady = null;
       throw e;
     });
   }
-  return schemaReady;
+  return partnerSchemaReady;
 }
 
 /* ---------------- 入参清洗 ---------------- */
