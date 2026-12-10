@@ -272,6 +272,7 @@
   .submit:hover{opacity:.92}
   .submit[disabled]{opacity:.55; cursor:default}
   .formnote{margin:12px 0 0; font-size:12.5px; color:var(--muted); text-align:center; line-height:1.5}
+  .fhint{margin:-2px 0 14px; font-size:12.5px; color:var(--muted); line-height:1.5}
   .err{margin:12px 0 0; font-size:13.5px; color:#a3231f; min-height:0; display:none}
   .err.on{display:block}
 
@@ -469,7 +470,7 @@
       <div class="apply-aside">
         <span class="kicker">Apply</span>
         <h2>Tell us where you post.</h2>
-        <p>Two minutes, five questions. We read every application ourselves and reply on WhatsApp, usually within one working day.</p>
+        <p>About a minute — only your name and WhatsApp are required. We read every application ourselves and reply on WhatsApp, usually within one working day.</p>
         <ul class="facts">
           <li>No minimum followers — fit matters more than size</li>
           <li>Any platform: TikTok, Instagram, YouTube or a blog</li>
@@ -493,10 +494,13 @@
           </div>
         </div>
 
+        <p class="fhint">Only your name and WhatsApp are required — everything else just helps us get started faster.</p>
+
         <div class="grid2">
           <div class="f">
-            <label for="f-platform">Platform <span class="req">*</span></label>
-            <select id="f-platform" name="platform" required>
+            <label for="f-platform">Platform</label>
+            <select id="f-platform" name="platform">
+              <option value="">— optional —</option>
               <option value="tiktok">TikTok</option>
               <option value="instagram">Instagram</option>
               <option value="youtube">YouTube</option>
@@ -504,17 +508,18 @@
             </select>
           </div>
           <div class="f">
-            <label for="f-handle">Handle <span class="req">*</span></label>
-            <input id="f-handle" name="handle" maxlength="80" placeholder="@anna.k" spellcheck="false" autocapitalize="off" required>
+            <label for="f-handle">Handle (optional)</label>
+            <input id="f-handle" name="handle" maxlength="80" placeholder="@anna.k" spellcheck="false" autocapitalize="off">
           </div>
         </div>
 
         <div class="grid2">
           <div class="f">
-            <label for="f-followers">Followers <span class="req">*</span></label>
-            <select id="f-followers" name="followers" required>
+            <label for="f-followers">Followers (optional)</label>
+            <select id="f-followers" name="followers">
+              <option value="">— optional —</option>
               <option value="lt10k">Under 10K</option>
-              <option value="10k-50k" selected>10K – 50K</option>
+              <option value="10k-50k">10K – 50K</option>
               <option value="50k-200k">50K – 200K</option>
               <option value="200k+">200K+</option>
               <option value="na">Prefer not to say</option>
@@ -621,7 +626,7 @@
   /* 本地先挡一道，别让明显填错的跑去打接口 */
   function validate() {
     var missing = [];
-    ['name', 'contact', 'handle'].forEach(function (k) {
+    ['name', 'contact'].forEach(function (k) {
       var node = form.querySelector('[name="' + k + '"]');
       if (!val(k)) { missing.push(k); if (node) node.className = 'bad'; }
     });
