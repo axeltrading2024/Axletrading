@@ -74,11 +74,20 @@ function txt(el) {
     ok('header 已渲染', !!doc.querySelector('header.site-header'));
     ok('品牌名正确（' + CFG.brand + '）', txt(doc.querySelector('.brand-name')) === CFG.brand);
     // 2026-10-21：导航精简为 Home / Products / About Us 三项（Popular 去掉、Browse 改名 Products）
-    ok('导航 3 项（Home / Products / About Us）', doc.querySelectorAll('.site-nav a').length === 3,
-      [...doc.querySelectorAll('.site-nav a')].map((a) => a.textContent.trim()).join(' / '));
-    ok('导航中间项为 Products 且指向 #browse',
-      !!doc.querySelector('.site-nav a[data-nav="products"]') &&
-      /#browse$/.test(doc.querySelector('.site-nav a[data-nav="products"]').getAttribute('href') || ''));
+    // 2026-12-10 晚：招募页改为隐藏页，只保留首页底部入口，顶栏不再放 Partners
+    // 注意：Products 是 .cat-menu 里的下拉（内部还有十几个品类链接），
+    //       所以只能数 .site-nav 的直接子 <a>，不能用后代选择器 a。
+    ok('导航 3 项（Home / Products 下拉 / About Us）',
+      doc.querySelectorAll('.site-nav > a').length === 2 && !!doc.querySelector('.site-nav .cat-menu'),
+      [...doc.querySelectorAll('.site-nav > a')].map((a) => a.textContent.trim()).join(' / '));
+    ok('招募页是隐藏页，顶栏不放 Partners 入口',
+      !doc.querySelector('.site-nav a[data-nav="partner"]'));
+    /* Products 现在是一个下拉（.cat-menu > button），本身没有 href，
+       面板里的第一项才是「Browse all collections → #browse」 */
+    ok('导航中间项是 Products 下拉，面板首项指回 #browse',
+      !!doc.querySelector('.site-nav .cat-menu button[data-nav="products"]') &&
+      [...doc.querySelectorAll('.site-nav .cat-menu a')].some((a) => /#browse$/.test(a.getAttribute('href') || '')),
+      [...doc.querySelectorAll('.site-nav .cat-menu a')].slice(0, 2).map((a) => a.getAttribute('href')).join(' / '));
     ok('导航里没有 Popular', !doc.querySelector('.site-nav a[data-nav="popular"]'));
     // 2026-10-21：顶栏 About Us 必须真的跳到关于页，
     // 以前写成 index.html#about，点了只在首页内滚锚点，地址栏变成 /#about
@@ -90,8 +99,12 @@ function txt(el) {
       ![...doc.querySelectorAll('.site-nav a')].some((a) => /#about$/.test(a.getAttribute('href') || '')),
       [...doc.querySelectorAll('.site-nav a')].map((a) => a.getAttribute('href')).join(' '));
     ok('手机端汉堡按钮存在', !!doc.querySelector('[data-nav-toggle]'));
-    ok('手机端菜单为 Home / Products / About Us 三项',
-      [...doc.querySelectorAll('.mobile-nav nav a')].map((a) => a.textContent.trim()).join(' / ').match(/^Home \/ Products \/ About Us$/) !== null,
+    /* 手机菜单含品类下拉，招募页为隐藏页不放入口 */
+    ok('手机端菜单含 Home / Products / About Us（无 Partners）',
+      (() => {
+        const t = [...doc.querySelectorAll('.mobile-nav nav a')].map((a) => a.textContent.trim());
+        return t[0] === 'Home' && t.includes('About Us') && !t.includes('Partners');
+      })(),
       [...doc.querySelectorAll('.mobile-nav nav a')].map((a) => a.textContent.trim()).join(' / '));
 
     // 首屏图片跑马灯（2026-09-11 新增）

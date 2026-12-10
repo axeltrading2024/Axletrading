@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Partner Program · Earn 10%+ on Every Order · EddySupply</title>
-<meta name="description" content="Post our products, earn 10% or more on every order your link brings in. We handle stock, shipping, customs and after-sales. No stock, no risk, paid monthly.">
+<title>Partner Program · EddySupply</title>
+<meta name="description" content="Join the EddySupply partner program — earn 10%+ on every order your link brings in.">
 <meta property="og:title" content="Partner Program · EddySupply">
-<meta property="og:description" content="You have the audience. We have the warehouse. 10%+ commission, 30-day tracking, monthly payouts.">
+<meta property="og:description" content="Earn 10%+ on every order. Share products, we handle stock, shipping and after-sales.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://eddytrading.com/join.html">
 <meta property="og:image" content="https://eddytrading.com/og-image.png?v=20261021j">
@@ -14,243 +14,29 @@
 <link rel="canonical" href="https://eddytrading.com/join.html">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/style.css?v=20261210a">
 <style>
-  :root{
-    --ink:#151515; --ink-2:#3d3d3d; --muted:#6b6b6b;
-    --bg:#fdfdfd; --surface:#f7f6f2; --line:#e6e4dd;
-    --forest:#122019; --forest-2:#1b2f25; --cream:#f7f5f0;
-    --gold:#c9a24b; --gold-soft:#e0c483;
-    --wa:#25d366;
-    --r:14px;
-  }
+  :root{ --ink:#151515; --ink-2:#3d3d3d; --muted:#6b6b6b; --line:#e6e4dd; --surface:#f7f6f2; --forest:#122019; --gold:#c9a24b; --gold-soft:#e0c483; --cream:#f7f5f0 }
   *{box-sizing:border-box}
   html,body{margin:0;padding:0}
-  html{scroll-behavior:smooth}
-  body{
-    background:var(--bg); color:var(--ink);
-    font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI','Helvetica Neue',Arial,sans-serif;
-    font-size:16px; line-height:1.6; -webkit-font-smoothing:antialiased;
-  }
-  .serif{font-family:'Instrument Serif',Georgia,'Times New Roman',serif; font-weight:400; letter-spacing:-.01em}
-  .wrap{width:100%; max-width:1080px; margin:0 auto; padding:0 22px}
-  .narrow{max-width:760px}
-  a{color:inherit}
+  body{background:#fdfdfd; color:var(--ink); font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif; font-size:16px; line-height:1.6; -webkit-font-smoothing:antialiased}
 
-  /* ---------------- 顶栏 ---------------- */
-  .top{
-    position:sticky; top:0; z-index:20; background:rgba(253,253,253,.92);
-    backdrop-filter:saturate(180%) blur(12px); border-bottom:1px solid var(--line);
-  }
-  .top .wrap{display:flex; align-items:center; justify-content:space-between; gap:12px; height:62px}
-  .brand{display:flex; align-items:center; gap:9px; text-decoration:none}
-  .brand .mark{
-    width:28px;height:28px;border-radius:8px;background:var(--ink);color:#fff;
-    display:grid;place-items:center;font-weight:600;font-size:13px;
-  }
-  .brand b{font-size:15px; letter-spacing:-.01em}
-  .top nav{display:flex; align-items:center; gap:20px; font-size:14px}
-  .top nav a{text-decoration:none; color:var(--ink-2)}
-  .top nav a:hover{color:var(--ink)}
-  .top nav a.ghost{position:relative}
-  .top nav a.ghost:after{
-    content:''; position:absolute; left:0; right:0; bottom:-4px; height:1px; background:var(--gold);
-    transform:scaleX(0); transition:.2s; transform-origin:left;
-  }
-  .top nav a.ghost:hover:after{transform:scaleX(1)}
-  .top nav a.topbtn{color:#fff; font-size:14px; padding:9px 18px}
-  .top nav a.topbtn:hover{color:#fff}
-  @media(max-width:640px){ .top nav a.ghost{display:none} }
-
-  /* ---------------- 按钮 ---------------- */
-  .btn{
-    display:inline-flex; align-items:center; justify-content:center; gap:8px;
-    font:inherit; font-size:15px; font-weight:600; text-decoration:none;
-    padding:13px 24px; border-radius:999px; border:1px solid transparent;
-    cursor:pointer; transition:.18s; white-space:nowrap;
-  }
-  .btn-gold{background:var(--gold); color:#1a1407; border-color:var(--gold)}
-  .btn-gold:hover{background:var(--gold-soft); border-color:var(--gold-soft); transform:translateY(-1px)}
-  .btn-line{background:transparent; color:var(--cream); border-color:rgba(247,245,240,.28)}
-  .btn-line:hover{border-color:rgba(247,245,240,.6); background:rgba(255,255,255,.05)}
-  .btn-dark{background:var(--forest); color:#fff; border-color:var(--forest)}
-  .btn-dark:hover{opacity:.9}
-  .btn-wa{background:var(--wa); color:#06301a; border-color:var(--wa)}
-  .btn-wa:hover{filter:brightness(1.06)}
-
-  /* ---------------- Hero ---------------- */
-  .hero{
-    position:relative; overflow:hidden; color:var(--cream);
-    background:radial-gradient(120% 90% at 15% 0%, #1d332a 0%, #122019 55%, #0c1710 100%);
-    padding:76px 0 0;
-  }
-  .hero:before{
-    content:''; position:absolute; inset:0;
-    background-image:linear-gradient(rgba(201,162,75,.055) 1px, transparent 1px);
-    background-size:100% 34px; pointer-events:none;
-  }
-  .hero-in{position:relative; display:grid; grid-template-columns:1.15fr .85fr; gap:56px; align-items:center}
-  @media(max-width:860px){ .hero-in{grid-template-columns:1fr; gap:34px} }
-  .eyebrow{
-    display:inline-flex; align-items:center; gap:9px; font-size:11.5px; font-weight:600;
-    letter-spacing:.18em; text-transform:uppercase; color:var(--gold); margin-bottom:22px;
-  }
-  .eyebrow:before{content:''; width:26px; height:1px; background:var(--gold); display:block}
-  .hero h1{
-    font-family:'Instrument Serif',Georgia,serif; font-weight:400;
-    font-size:clamp(38px,5.6vw,64px); line-height:1.06; letter-spacing:-.02em; margin:0 0 20px;
-  }
-  .hero h1 em{font-style:italic; color:var(--gold-soft); display:block}
-  .hero p.lede{
-    font-size:17px; line-height:1.65; color:rgba(247,245,240,.74); max-width:44ch; margin:0 0 30px;
-  }
-  .hero-cta{display:flex; gap:12px; flex-wrap:wrap}
-  .hero-strip{
-    display:grid; grid-template-columns:repeat(3,1fr); gap:10px; align-self:end;
-  }
-  .hero-strip figure{margin:0; border-radius:12px; overflow:hidden; background:#0a130d; aspect-ratio:1/1}
-  .hero-strip img{width:100%; height:100%; object-fit:cover; display:block; opacity:.92}
-  @media(max-width:860px){ .hero-strip{grid-template-columns:repeat(3,1fr); max-width:400px} }
-
-  /* 四个承诺条 */
-  .pledges{
-    position:relative; border-top:1px solid rgba(247,245,240,.12); margin-top:52px;
-    display:grid; grid-template-columns:repeat(4,1fr);
-  }
-  @media(max-width:760px){ .pledges{grid-template-columns:repeat(2,1fr)} }
-  .pledge{
-    padding:20px 18px; border-right:1px solid rgba(247,245,240,.1);
-  }
-  .pledge:last-child{border-right:0}
-  @media(max-width:760px){
-    .pledge:nth-child(2n){border-right:0}
-    .pledge:nth-child(n+3){border-top:1px solid rgba(247,245,240,.1)}
-  }
-  .pledge b{display:block; font-family:'Instrument Serif',Georgia,serif; font-size:26px; color:var(--gold-soft); line-height:1}
-  .pledge span{display:block; font-size:12px; letter-spacing:.04em; color:rgba(247,245,240,.6); margin-top:7px}
-
-  /* ---------------- 通用区块 ---------------- */
-  section{padding:76px 0}
-  section.tight{padding:56px 0}
-  .sec-head{max-width:620px; margin-bottom:40px}
-  .sec-head h2{
-    font-family:'Instrument Serif',Georgia,serif; font-weight:400;
-    font-size:clamp(28px,3.6vw,40px); line-height:1.14; letter-spacing:-.015em; margin:0 0 12px;
-  }
-  .sec-head h2 em{font-style:italic; color:var(--muted)}
-  .sec-head p{margin:0; color:var(--muted); font-size:16px; max-width:54ch}
-  .kicker{
-    font-size:11.5px; font-weight:600; letter-spacing:.18em; text-transform:uppercase;
-    color:var(--gold); margin-bottom:14px;
-  }
-
-  /* ---------------- 佣金演算 ---------------- */
-  .calc{
-    background:var(--forest); color:var(--cream); border-radius:20px;
-    padding:44px; display:grid; grid-template-columns:1fr 1fr; gap:40px; align-items:center;
-  }
-  @media(max-width:800px){ .calc{grid-template-columns:1fr; padding:32px 26px; gap:28px} }
-  .calc h2{
-    font-family:'Instrument Serif',Georgia,serif; font-weight:400;
-    font-size:clamp(26px,3.2vw,36px); line-height:1.16; margin:0 0 14px;
-  }
-  .calc .big{
-    font-family:'Instrument Serif',Georgia,serif; color:var(--gold); line-height:1;
-    font-size:clamp(58px,9vw,104px); margin:0; letter-spacing:-.03em;
-  }
-  .calc .big small{font-size:.32em; letter-spacing:0; vertical-align:super}
-  .calc ul{list-style:none; margin:22px 0 0; padding:0; font-size:14.5px; color:rgba(247,245,240,.72)}
-  .calc li{position:relative; padding-left:20px; margin-bottom:9px}
-  .calc li:before{
-    content:''; position:absolute; left:0; top:9px; width:7px; height:1px; background:var(--gold);
-  }
-  .calc li b{color:var(--cream); font-weight:600}
-  .flow{
-    display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:18px;
-    background:rgba(247,245,240,.05); border:1px solid rgba(247,245,240,.14);
-    border-radius:16px; padding:26px 24px;
-  }
-  @media(max-width:520px){ .flow{grid-template-columns:1fr; text-align:center; gap:10px} }
-  .flow .cell span{display:block; font-size:11.5px; letter-spacing:.1em; text-transform:uppercase; color:rgba(247,245,240,.5); margin-bottom:7px}
-  .flow .cell b{font-family:'Instrument Serif',Georgia,serif; font-size:clamp(28px,4vw,38px); line-height:1}
-  .flow .cell.you b{color:var(--gold)}
-  .flow .arrow{color:rgba(247,245,240,.35); font-size:22px}
-  @media(max-width:520px){ .flow .arrow{transform:rotate(90deg)} }
-
-  /* ---------------- 三步 ---------------- */
-  .steps{display:grid; grid-template-columns:repeat(3,1fr); gap:0}
-  @media(max-width:820px){ .steps{grid-template-columns:1fr} }
-  .step{
-    padding:30px 26px 30px 0; border-top:2px solid var(--line); position:relative;
-  }
-  @media(max-width:820px){ .step{padding:24px 0; border-top:1px solid var(--line)} }
-  .step .num{
-    font-family:'Instrument Serif',Georgia,serif; font-size:15px; color:var(--gold);
-    letter-spacing:.1em; display:block; margin-bottom:14px;
-  }
-  .step h3{font-size:19px; margin:0 0 8px; letter-spacing:-.01em}
-  .step p{margin:0; color:var(--muted); font-size:14.5px; max-width:34ch}
-
-  /* ---------------- 分工 ---------------- */
-  .split{display:grid; grid-template-columns:1fr 1fr; gap:18px}
-  @media(max-width:700px){ .split{grid-template-columns:1fr} }
-  .panel{
-    border:1px solid var(--line); border-radius:16px; padding:30px 28px; background:#fff;
-  }
-  .panel.dark{background:var(--forest); border-color:var(--forest); color:var(--cream)}
-  .panel h3{margin:0 0 16px; font-size:12px; letter-spacing:.16em; text-transform:uppercase; font-weight:600}
-  .panel.dark h3{color:var(--gold)}
-  .panel ul{list-style:none; margin:0; padding:0; font-size:15px}
-  .panel li{padding:9px 0 9px 26px; position:relative; border-bottom:1px solid rgba(0,0,0,.05)}
-  .panel.dark li{border-bottom-color:rgba(247,245,240,.1)}
-  .panel li:last-child{border-bottom:0}
-  .panel li:before{
-    content:'✓'; position:absolute; left:0; top:9px; font-size:13px; color:var(--gold); font-weight:600;
-  }
-  .panel.dark li:before{color:var(--gold)}
-
-  /* ---------------- FAQ ---------------- */
-  .faq{border-top:1px solid var(--line)}
-  .faq details{border-bottom:1px solid var(--line)}
-  .faq summary{
-    cursor:pointer; padding:20px 30px 20px 0; position:relative; list-style:none;
-    font-size:16px; font-weight:500; letter-spacing:-.005em;
-  }
-  .faq summary::-webkit-details-marker{display:none}
-  .faq summary:after{
-    content:'+'; position:absolute; right:4px; top:17px; font-size:20px; color:var(--muted);
-    font-weight:400; transition:.2s;
-  }
-  .faq details[open] summary:after{transform:rotate(45deg)}
-  .faq .ans{padding:0 40px 22px 0; color:var(--muted); font-size:15px; max-width:66ch}
-  .faq .ans b{color:var(--ink); font-weight:600}
-
-  /* ---------------- 表单 ---------------- */
-  .apply{background:var(--surface); border-top:1px solid var(--line); border-bottom:1px solid var(--line)}
-  .apply-grid{display:grid; grid-template-columns:.85fr 1.15fr; gap:56px; align-items:start}
-  @media(max-width:900px){ .apply-grid{grid-template-columns:1fr; gap:34px} }
-  .apply-aside h2{
-    font-family:'Instrument Serif',Georgia,serif; font-weight:400;
-    font-size:clamp(28px,3.6vw,40px); line-height:1.14; margin:0 0 14px;
-  }
-  .apply-aside p{color:var(--muted); margin:0 0 24px; font-size:15.5px}
-  .apply-aside .facts{list-style:none; margin:0 0 26px; padding:0; font-size:14.5px}
-  .apply-aside .facts li{padding:10px 0 10px 24px; border-bottom:1px solid var(--line); position:relative; color:var(--ink-2)}
-  .apply-aside .facts li:last-child{border-bottom:0}
-  .apply-aside .facts li:before{content:''; position:absolute; left:2px; top:18px; width:6px; height:6px; border-radius:50%; background:var(--gold)}
-
-  form.card{
-    background:#fff; border:1px solid var(--line); border-radius:18px; padding:30px;
-    box-shadow:0 1px 2px rgba(0,0,0,.03), 0 18px 40px -28px rgba(0,0,0,.18);
-  }
-  @media(max-width:560px){ form.card{padding:22px 18px} }
+  /* ============ 上：登记表单 ============ */
+  .join-form-band{padding:48px 0 62px; background:#f7f6f2; border-bottom:1px solid var(--line)}
+  .join-form-band>.wrap{max-width:720px; margin:0 auto; padding:0 22px}
+  .join-intro{text-align:center; margin:0 0 28px}
+  .join-kicker{display:inline-block; font-size:11px; font-weight:600; letter-spacing:.18em; text-transform:uppercase; color:#96752c; margin-bottom:14px}
+  .join-intro h1{font-family:'Instrument Serif',Georgia,serif; font-weight:400; font-size:clamp(34px,5.4vw,50px); line-height:1.1; letter-spacing:-.02em; margin:0 0 14px; color:var(--forest)}
+  .join-lede{max-width:580px; margin:0 auto; color:#5b5b5b; font-size:16px; line-height:1.7}
+  .join-lede b{color:var(--forest)}
+  form.join-card{background:#fff; border:1px solid var(--line); border-radius:18px; padding:30px; box-shadow:0 1px 2px rgba(0,0,0,.03), 0 18px 40px -28px rgba(18,32,25,.2)}
+  @media(max-width:560px){ form.join-card{padding:22px 18px} }
   .grid2{display:grid; grid-template-columns:1fr 1fr; gap:14px}
   @media(max-width:560px){ .grid2{grid-template-columns:1fr} }
   .f{margin-bottom:14px}
   .f label{display:block; font-size:11.5px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); margin-bottom:6px}
-  .f label .req{color:var(--gold)}
+  .f label .req{color:#a8842f}
   .f input, .f select, .f textarea{
     width:100%; font:inherit; font-size:15px; color:var(--ink);
     padding:11px 13px; border:1px solid var(--line); border-radius:10px; background:#fdfdfc;
@@ -260,229 +46,92 @@
     background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236b6b6b' stroke-width='1.6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
     background-repeat:no-repeat; background-position:right 14px center; padding-right:36px;
   }
-  .f textarea{resize:vertical; min-height:92px; line-height:1.55}
+  .f textarea{resize:vertical; min-height:86px; line-height:1.55}
   .f input:focus, .f select:focus, .f textarea:focus{border-color:var(--forest); background:#fff; box-shadow:0 0 0 3px rgba(18,32,25,.06)}
   .f input.bad, .f textarea.bad{border-color:#b4453c; background:#fdf6f5}
   .hp{position:absolute; left:-9999px; width:1px; height:1px; opacity:0; pointer-events:none}
-  .submit{
-    width:100%; margin-top:6px; padding:14px; font-size:15.5px;
-    background:var(--forest); color:#fff; border:0; border-radius:10px; cursor:pointer;
-    font-family:inherit; font-weight:600; transition:.18s;
-  }
+  .submit{width:100%; margin-top:6px; padding:14px; font-size:15.5px; background:var(--forest); color:#fff; border:0; border-radius:10px; cursor:pointer; font-family:inherit; font-weight:600; transition:.18s}
   .submit:hover{opacity:.92}
   .submit[disabled]{opacity:.55; cursor:default}
-  .formnote{margin:12px 0 0; font-size:12.5px; color:var(--muted); text-align:center; line-height:1.5}
   .fhint{margin:-2px 0 14px; font-size:12.5px; color:var(--muted); line-height:1.5}
-  .err{margin:12px 0 0; font-size:13.5px; color:#a3231f; min-height:0; display:none}
+  .formnote{margin:12px 0 0; font-size:12.5px; color:var(--muted); text-align:center; line-height:1.5}
+  .err{margin:12px 0 0; font-size:13.5px; color:#a3231f; display:none}
   .err.on{display:block}
-
-  /* 成功卡 */
   .done{text-align:center; padding:26px 8px}
-  .done .tick{
-    width:52px; height:52px; border-radius:50%; background:rgba(201,162,75,.14); color:#8a6d21;
-    display:grid; place-items:center; margin:0 auto 18px; font-size:24px;
-  }
+  .done .tick{width:52px; height:52px; border-radius:50%; background:rgba(201,162,75,.14); color:#8a6d21; display:grid; place-items:center; margin:0 auto 18px; font-size:24px}
   .done h3{font-family:'Instrument Serif',Georgia,serif; font-weight:400; font-size:27px; margin:0 0 10px}
   .done p{color:var(--muted); margin:0 0 22px; font-size:15px}
-  .done .wa-fallback{display:none}
+  .done a.btn{display:inline-block; background:var(--forest); color:#fff; text-decoration:none; padding:12px 22px; border-radius:999px; font-size:14px; font-weight:600}
+  .join-alt{text-align:center; margin:18px 0 0; font-size:13.5px; color:var(--muted)}
+  .join-alt a{color:var(--forest); text-decoration:none; border-bottom:1px solid #c9b98f; font-weight:600}
 
-  /* ---------------- 底部 ---------------- */
-  footer.site{padding:44px 0 54px; background:var(--forest); color:rgba(247,245,240,.62); font-size:13.5px}
-  footer.site .wrap{display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap}
-  footer.site a{color:rgba(247,245,240,.82); text-decoration:none}
-  footer.site a:hover{color:var(--cream)}
-  footer.site .fl{display:flex; gap:18px; flex-wrap:wrap}
+  /* ============ 下：详细介绍 ============ */
+  .details{padding:66px 0}
+  .details.tint{background:var(--surface); border-top:1px solid var(--line); border-bottom:1px solid var(--line)}
+  .details>.wrap{max-width:1000px; margin:0 auto; padding:0 22px}
+  .sec-head{max-width:620px; margin-bottom:36px}
+  .sec-head h2{font-family:'Instrument Serif',Georgia,serif; font-weight:400; font-size:clamp(28px,3.6vw,40px); line-height:1.14; letter-spacing:-.015em; margin:0 0 12px}
+  .sec-head h2 em{font-style:italic; color:var(--muted)}
+  .sec-head p{margin:0; color:var(--muted); font-size:16px; max-width:54ch}
+  .kicker{font-size:11.5px; font-weight:600; letter-spacing:.18em; text-transform:uppercase; color:#a8842f; margin-bottom:14px}
+  .calc{background:var(--forest); color:var(--cream); border-radius:20px; padding:44px; display:grid; grid-template-columns:1fr 1fr; gap:40px; align-items:center}
+  @media(max-width:800px){ .calc{grid-template-columns:1fr; padding:32px 26px; gap:28px} }
+  .calc h2{font-family:'Instrument Serif',Georgia,serif; font-weight:400; font-size:clamp(26px,3.2vw,36px); line-height:1.16; margin:0 0 14px}
+  .calc .lede{color:rgba(247,245,240,.72); margin:0; font-size:15.5px}
+  .flow{display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:18px; background:rgba(247,245,240,.05); border:1px solid rgba(247,245,240,.14); border-radius:16px; padding:26px 24px}
+  @media(max-width:520px){ .flow{grid-template-columns:1fr; text-align:center; gap:10px} }
+  .flow .cell span{display:block; font-size:11.5px; letter-spacing:.1em; text-transform:uppercase; color:rgba(247,245,240,.5); margin-bottom:7px}
+  .flow .cell b{font-family:'Instrument Serif',Georgia,serif; font-size:clamp(28px,4vw,38px); line-height:1}
+  .flow .cell.you b{color:var(--gold)}
+  .flow .arrow{color:rgba(247,245,240,.35); font-size:22px}
+  @media(max-width:520px){ .flow .arrow{transform:rotate(90deg)} }
+  .calc ul{list-style:none; margin:22px 0 0; padding:0; font-size:14.5px; color:rgba(247,245,240,.72)}
+  .calc li{position:relative; padding-left:20px; margin-bottom:9px}
+  .calc li:before{content:''; position:absolute; left:0; top:9px; width:7px; height:1px; background:var(--gold)}
+  .calc li b{color:var(--cream); font-weight:600}
+  .steps{display:grid; grid-template-columns:repeat(3,1fr)}
+  @media(max-width:820px){ .steps{grid-template-columns:1fr} }
+  .step{padding:30px 26px 30px 0; border-top:2px solid var(--line); position:relative}
+  @media(max-width:820px){ .step{padding:24px 0; border-top:1px solid var(--line)} }
+  .step .num{font-family:'Instrument Serif',Georgia,serif; font-size:15px; color:#a8842f; letter-spacing:.1em; display:block; margin-bottom:14px}
+  .step h3{font-size:19px; margin:0 0 8px; letter-spacing:-.01em}
+  .step p{margin:0; color:var(--muted); font-size:14.5px; max-width:34ch}
+  .split{display:grid; grid-template-columns:1fr 1fr; gap:18px}
+  @media(max-width:700px){ .split{grid-template-columns:1fr} }
+  .panel{border:1px solid var(--line); border-radius:16px; padding:30px 28px; background:#fff}
+  .panel.dark{background:var(--forest); border-color:var(--forest); color:var(--cream)}
+  .panel h3{margin:0 0 16px; font-size:12px; letter-spacing:.16em; text-transform:uppercase; font-weight:600}
+  .panel.dark h3{color:var(--gold)}
+  .panel ul{list-style:none; margin:0; padding:0; font-size:15px}
+  .panel li{padding:9px 0 9px 26px; position:relative; border-bottom:1px solid rgba(0,0,0,.05)}
+  .panel.dark li{border-bottom-color:rgba(247,245,240,.1)}
+  .panel li:last-child{border-bottom:0}
+  .panel li:before{content:'✓'; position:absolute; left:0; top:9px; font-size:13px; color:#a8842f; font-weight:600}
+  .faq{border-top:1px solid var(--line)}
+  .faq details{border-bottom:1px solid var(--line)}
+  .faq summary{cursor:pointer; padding:20px 30px 20px 0; position:relative; list-style:none; font-size:16px; font-weight:500}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary:after{content:'+'; position:absolute; right:4px; top:17px; font-size:20px; color:var(--muted); font-weight:400; transition:.2s}
+  .faq details[open] summary:after{transform:rotate(45deg)}
+  .faq .ans{padding:0 40px 22px 0; color:var(--muted); font-size:15px; max-width:66ch}
+  .faq .ans b{color:var(--ink); font-weight:600}
 </style>
 </head>
 <body>
 
-<header class="top">
-  <div class="wrap">
-    <a class="brand" href="index.html"><span class="mark">A</span><b>Axeltrading</b></a>
-    <nav>
-      <a class="ghost" href="#how">How it works</a>
-      <a class="ghost" href="#faq">FAQ</a>
-      <a href="index.html">Catalogue</a>
-      <a class="btn btn-dark topbtn" href="#apply">Apply now</a>
-    </nav>
-  </div>
-</header>
+<div data-header></div>
 
-<!-- ==================== HERO ==================== -->
-<section class="hero">
-  <div class="wrap">
-    <div class="hero-in">
-      <div>
-        <span class="eyebrow">Partner program</span>
-        <h1>You have the audience.<em>We have the warehouse.</em></h1>
-        <p class="lede">
-          Post the products you already talk about. Earn a commission on every order your link brings in —
-          and never touch stock, shipping or after-sales.
-        </p>
-        <div class="hero-cta">
-          <a class="btn btn-gold" href="#apply">Apply in two minutes</a>
-          <a class="btn btn-line" href="#how">See how it works</a>
-        </div>
-      </div>
-      <div class="hero-strip">
-        <figure><img src="img/prod/patek-nautilus.jpg" alt="Watches" loading="lazy" width="400" height="400"></figure>
-        <figure><img src="img/prod/dior-sauvage.jpg" alt="Perfume" loading="lazy" width="400" height="400"></figure>
-        <figure><img src="img/prod/airpods-pro-2.jpg" alt="Audio" loading="lazy" width="400" height="400"></figure>
-      </div>
-    </div>
+<main>
+  <!-- ======== 上：登记表单 ======== -->
+  <section class="join-form-band">
+    <div class="wrap">
+      <header class="join-intro">
+        <span class="join-kicker">Partner program</span>
+        <h1>Let's work together.</h1>
+        <p class="join-lede">Earn <b>10%+</b> on every order your link brings in. We handle stock, packing, shipping and after-sales — you just share the products you love.</p>
+      </header>
 
-    <div class="pledges">
-      <div class="pledge"><b>10%+</b><span>COMMISSION ON GOODS VALUE</span></div>
-      <div class="pledge"><b>30 days</b><span>EVERY CLICK IS TRACKED</span></div>
-      <div class="pledge"><b>€100</b><span>PAYOUT THRESHOLD, MONTHLY</span></div>
-      <div class="pledge"><b>0</b><span>STOCK YOU NEED TO HOLD</span></div>
-    </div>
-  </div>
-</section>
-
-<!-- ==================== 佣金 ==================== -->
-<section>
-  <div class="wrap">
-    <div class="calc">
-      <div>
-        <span class="kicker" style="color:var(--gold)">What you earn</span>
-        <h2>Ten percent or more, on every order.</h2>
-        <p style="color:rgba(247,245,240,.72); margin:0; font-size:15.5px">
-          The rate starts at 10% and goes up for stronger audience fit and volume.
-          10% is the floor, not the ceiling.
-        </p>
-      </div>
-      <div>
-        <div class="flow">
-          <div class="cell"><span>Order value</span><b>€500</b></div>
-          <div class="arrow">→</div>
-          <div class="cell you"><span>To you</span><b>€50</b></div>
-        </div>
-        <ul>
-          <li>Commission is a percentage of the <b>product value only</b> — shipping is never counted.</li>
-          <li>Calculated automatically, visible in <b>your own dashboard</b> any time.</li>
-          <li>Paid <b>monthly</b>, once your total reaches €100. Below that, it rolls over.</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ==================== 三步 ==================== -->
-<section id="how" style="background:var(--surface); border-top:1px solid var(--line); border-bottom:1px solid var(--line)">
-  <div class="wrap">
-    <div class="sec-head">
-      <span class="kicker">How it works</span>
-      <h2>Three steps. <em>No paperwork.</em></h2>
-      <p>You get set up the same day you apply, and there is nothing to buy, stock or ship.</p>
-    </div>
-    <div class="steps">
-      <div class="step">
-        <span class="num">01</span>
-        <h3>Get your link</h3>
-        <p>We send you a partner code, a personal link and a 4-digit PIN for your dashboard.</p>
-      </div>
-      <div class="step">
-        <span class="num">02</span>
-        <h3>Post what fits</h3>
-        <p>Photos, videos, stories — pick any product from the catalogue. Your link in bio, or on each post.</p>
-      </div>
-      <div class="step">
-        <span class="num">03</span>
-        <h3>Get paid</h3>
-        <p>Your dashboard shows every order and what you earned. Paid monthly, bank transfer or Wise.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ==================== 分工 ==================== -->
-<section>
-  <div class="wrap">
-    <div class="sec-head">
-      <span class="kicker">The deal</span>
-      <h2>You do the audience. <em>We do the rest.</em></h2>
-      <p>Same prices as everyone else sees — your commission comes from us, never from your followers.</p>
-    </div>
-    <div class="split">
-      <div class="panel">
-        <h3>Your side</h3>
-        <ul>
-          <li>Your audience and your style</li>
-          <li>Content you actually want to make</li>
-          <li>Choosing which products to feature</li>
-          <li>Nothing to buy, stock or ship</li>
-        </ul>
-      </div>
-      <div class="panel dark">
-        <h3>Our side</h3>
-        <ul>
-          <li>Stock and quality control</li>
-          <li>Packing and worldwide shipping</li>
-          <li>Customs paperwork</li>
-          <li>After-sales, exchanges and returns</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ==================== FAQ ==================== -->
-<section id="faq" style="background:var(--surface); border-top:1px solid var(--line); border-bottom:1px solid var(--line)">
-  <div class="wrap narrow">
-    <div class="sec-head">
-      <span class="kicker">Questions</span>
-      <h2>The things people <em>actually ask.</em></h2>
-    </div>
-    <div class="faq">
-      <details>
-        <summary>Will my followers pay more than other customers?</summary>
-        <div class="ans">No. <b>One price for everyone.</b> The commission is paid by us out of our margin, never added on top of the customer's price. That is what keeps your recommendations credible.</div>
-      </details>
-      <details>
-        <summary>Do I need to buy stock or pay anything upfront?</summary>
-        <div class="ans">No, and no. <b>Zero upfront, zero stock.</b> We hold the inventory, pack and ship. You only ever share a link.</div>
-      </details>
-      <details>
-        <summary>How exactly is the commission calculated?</summary>
-        <div class="ans">A percentage of the <b>product value</b> of each order — the goods only, shipping is excluded. A €500 order at 10% pays you €50.</div>
-      </details>
-      <details>
-        <summary>When and how do I get paid?</summary>
-        <div class="ans">Monthly, once your confirmed commission reaches <b>€100</b>. Below that it carries over to the next month. Bank transfer or Wise, whichever is easier for you.</div>
-      </details>
-      <details>
-        <summary>How long does a click count as mine?</summary>
-        <div class="ans"><b>30 days.</b> Someone clicks your link, browses, and orders three weeks later — it is still your order. Post once and it keeps working for a month.</div>
-      </details>
-      <details>
-        <summary>What if a customer messages you directly instead of using my link?</summary>
-        <div class="ans">Tell us their name or handle. We match the order to you and record the commission manually — <b>first attribution wins</b>, so nobody gets double-counted.</div>
-      </details>
-    </div>
-  </div>
-</section>
-
-<!-- ==================== 申请表单 ==================== -->
-<section class="apply" id="apply">
-  <div class="wrap">
-    <div class="apply-grid">
-      <div class="apply-aside">
-        <span class="kicker">Apply</span>
-        <h2>Tell us where you post.</h2>
-        <p>About a minute — only your name and WhatsApp are required. We read every application ourselves and reply on WhatsApp, usually within one working day.</p>
-        <ul class="facts">
-          <li>No minimum followers — fit matters more than size</li>
-          <li>Any platform: TikTok, Instagram, YouTube or a blog</li>
-          <li>You can pause or stop whenever you want</li>
-        </ul>
-        <a class="btn btn-wa" href="#" data-wa>
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2c-5.46 0-9.9 4.44-9.9 9.9 0 1.75.46 3.45 1.32 4.95L2 22l5.3-1.39c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.9-4.44 9.9-9.9S17.5 2 12.04 2zm5.8 14c-.24.68-1.4 1.3-1.93 1.35-.53.05-1.03.24-3.48-.72-2.95-1.16-4.82-4.2-4.97-4.4-.15-.2-1.19-1.58-1.19-3.01 0-1.43.75-2.14 1.02-2.43.27-.29.58-.36.78-.36.2 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2 .89 2.15.07.15.12.32.02.51-.1.2-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.75 1.24 1.62 2.01 1.11.99 2.05 1.3 2.34 1.45.29.15.46.12.63-.07.17-.2.73-.85.93-1.14.2-.29.39-.24.66-.15.27.1 1.69.8 1.98.94.29.15.48.22.55.34.07.12.07.7-.17 1.38z"/></svg>
-          Or just message us
-        </a>
-      </div>
-
-      <form class="card" id="applyForm" novalidate>
+      <form class="join-card" id="applyForm" novalidate>
         <div class="grid2">
           <div class="f">
             <label for="f-name">Your name <span class="req">*</span></label>
@@ -563,159 +212,155 @@
           <div class="tick">✓</div>
           <h3>Application received.</h3>
           <p>We read every one ourselves and reply on WhatsApp, usually within one working day.</p>
-          <a class="btn btn-dark" href="index.html">Browse the catalogue meanwhile</a>
-          <div class="wa-fallback" id="waFallback" style="margin-top:14px">
-            <a class="btn btn-wa" href="#" data-wa>Open WhatsApp instead</a>
-          </div>
+          <a class="btn" href="index.html">Browse the catalogue meanwhile</a>
         </div>
       </form>
+      <p class="join-alt">Prefer to talk first? <a href="#" data-wa>Message us on WhatsApp</a></p>
     </div>
-  </div>
-</section>
+  </section>
 
-<footer class="site">
-  <div class="wrap">
-    <span>© 2026 EddySupply · wholesale supplier</span>
-    <div class="fl">
-      <a href="index.html">Catalogue</a>
-      <a href="about.html">About us</a>
-      <a href="partner.html">Partner dashboard</a>
-      <a href="#" data-wa>WhatsApp</a>
+  <!-- ======== 下：详细介绍 ======== -->
+  <section class="details">
+    <div class="wrap">
+      <div class="calc">
+        <div>
+          <span class="kicker" style="color:var(--gold)">What you earn</span>
+          <h2>Ten percent or more, on every order.</h2>
+          <p class="lede">The rate starts at 10% and goes up for stronger audience fit and volume. 10% is the floor, not the ceiling.</p>
+        </div>
+        <div>
+          <div class="flow">
+            <div class="cell"><span>Order value</span><b>€500</b></div>
+            <div class="arrow">→</div>
+            <div class="cell you"><span>To you</span><b>€50</b></div>
+          </div>
+          <ul>
+            <li>Commission is a percentage of the <b>product value only</b> — shipping is never counted.</li>
+            <li>Calculated automatically, visible in <b>your own dashboard</b> any time.</li>
+            <li>Paid <b>monthly</b>, once your total reaches €100. Below that, it rolls over.</li>
+          </ul>
+        </div>
+      </div>
     </div>
-  </div>
-</footer>
+  </section>
 
+  <section class="details tint" id="how">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">How it works</span>
+        <h2>Three steps. <em>No paperwork.</em></h2>
+        <p>You get set up the same day you apply, and there is nothing to buy, stock or ship.</p>
+      </div>
+      <div class="steps">
+        <div class="step"><span class="num">01</span><h3>Get your link</h3><p>We send you a partner code, a personal link and a 4-digit PIN for your dashboard.</p></div>
+        <div class="step"><span class="num">02</span><h3>Post what fits</h3><p>Photos, videos, stories — pick any product from the catalogue. Your link in bio, or on each post.</p></div>
+        <div class="step"><span class="num">03</span><h3>Get paid</h3><p>Your dashboard shows every order and what you earned. Paid monthly, bank transfer or Wise.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="details">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">The deal</span>
+        <h2>You do the audience. <em>We do the rest.</em></h2>
+        <p>Same prices as everyone else sees — your commission comes from us, never from your followers.</p>
+      </div>
+      <div class="split">
+        <div class="panel">
+          <h3>Your side</h3>
+          <ul><li>Your audience and your style</li><li>Content you actually want to make</li><li>Choosing which products to feature</li><li>Nothing to buy, stock or ship</li></ul>
+        </div>
+        <div class="panel dark">
+          <h3>Our side</h3>
+          <ul><li>Stock and quality control</li><li>Packing and worldwide shipping</li><li>Customs paperwork</li><li>After-sales, exchanges and returns</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="details tint" id="faq">
+    <div class="wrap" style="max-width:760px">
+      <div class="sec-head">
+        <span class="kicker">Questions</span>
+        <h2>The things people <em>actually ask.</em></h2>
+      </div>
+      <div class="faq">
+        <details><summary>Will my followers pay more than other customers?</summary><div class="ans">No. <b>One price for everyone.</b> The commission is paid by us out of our margin, never added on top of the customer's price.</div></details>
+        <details><summary>Do I need to buy stock or pay anything upfront?</summary><div class="ans">No, and no. <b>Zero upfront, zero stock.</b> We hold the inventory, pack and ship. You only ever share a link.</div></details>
+        <details><summary>How exactly is the commission calculated?</summary><div class="ans">A percentage of the <b>product value</b> of each order — the goods only, shipping is excluded. A €500 order at 10% pays you €50.</div></details>
+        <details><summary>When and how do I get paid?</summary><div class="ans">Monthly, once your confirmed commission reaches <b>€100</b>. Below that it carries over. Bank transfer or Wise.</div></details>
+        <details><summary>How long does a click count as mine?</summary><div class="ans"><b>30 days.</b> Someone clicks your link, browses, and orders three weeks later — it is still your order.</div></details>
+        <details><summary>What if a customer messages you directly instead of using my link?</summary><div class="ans">Tell us their name or handle. We match the order to you and record the commission manually — <b>first attribution wins</b>.</div></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer"><div class="wrap"></div></footer>
+
+<script src="js/data.js?v=20261210a"></script>
+<script src="js/i18n.js?v=20261210a"></script>
+<script src="js/app.js?v=20261210a"></script>
 <script>
 (function () {
-  'use strict';
-
-  var WA = '8615875209571';
-  var ts = Date.now();
-  var mounted = Date.now();
   var form = document.getElementById('applyForm');
+  var btn = document.getElementById('submitBtn');
   var errBox = document.getElementById('formErr');
   var done = document.getElementById('formDone');
-  var btn = document.getElementById('submitBtn');
+  var ts = Date.now();
+  var mounted = Date.now();
+  var WA = (window.SITE_CONFIG && window.SITE_CONFIG.whatsapp) || '8615875209571';
 
   function waHref(text) {
-    return 'https://wa.me/' + WA + '?text=' + encodeURIComponent(text || 'Hi! I would like to join the EddySupply partner program.');
+    return 'https://wa.me/' + WA + '?text=' + encodeURIComponent(text || 'Hi! I would like to join the partner program.');
   }
-
-  /* 所有 WhatsApp 按钮统一挂链接 */
   Array.prototype.forEach.call(document.querySelectorAll('[data-wa]'), function (a) {
     a.setAttribute('href', waHref());
     a.setAttribute('target', '_blank');
     a.setAttribute('rel', 'noopener');
   });
-
-  function showErr(msg) {
-    errBox.textContent = msg;
-    errBox.className = 'err on';
-  }
+  function showErr(msg) { errBox.textContent = msg; errBox.className = 'err on'; }
   function clearErr() {
-    errBox.textContent = '';
-    errBox.className = 'err';
+    errBox.textContent = ''; errBox.className = 'err';
     Array.prototype.forEach.call(form.querySelectorAll('.bad'), function (n) { n.className = ''; });
   }
-
   function val(name) {
     var n = form.querySelector('[name="' + name + '"]');
     return n ? String(n.value || '').trim() : '';
   }
-
-  /* 本地先挡一道，别让明显填错的跑去打接口 */
   function validate() {
     var missing = [];
     ['name', 'contact'].forEach(function (k) {
       var node = form.querySelector('[name="' + k + '"]');
       if (!val(k)) { missing.push(k); if (node) node.className = 'bad'; }
     });
-    if (missing.length) {
-      showErr('Please fill in: ' + missing.join(', ') + '.');
-      return false;
-    }
+    if (missing.length) { showErr('Please fill in: ' + missing.join(', ') + '.'); return false; }
     if (val('contact').replace(/\D/g, '').length < 7) {
       form.querySelector('[name="contact"]').className = 'bad';
-      showErr('That WhatsApp number looks too short.');
-      return false;
+      showErr('That WhatsApp number looks too short.'); return false;
     }
     var em = val('email');
     if (em && !/^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/.test(em)) {
       form.querySelector('[name="email"]').className = 'bad';
-      showErr('That email address does not look right.');
-      return false;
+      showErr('That email address does not look right.'); return false;
     }
     return true;
   }
-
   function payload() {
-    var body = {
-      ts: ts,
-      company: val('company'),
-      name: val('name'),
-      contact: val('contact'),
-      email: val('email'),
-      platform: val('platform'),
-      handle: val('handle'),
-      followers: val('followers'),
-      audience: val('audience'),
-      focus: val('focus'),
-      pitch: val('pitch'),
-      lang: (document.documentElement.lang || 'en').slice(0, 2),
+    return {
+      ts: ts, company: val('company'), name: val('name'), contact: val('contact'),
+      email: val('email'), platform: val('platform'), handle: val('handle'),
+      followers: val('followers'), audience: val('audience'), focus: val('focus'),
+      pitch: val('pitch'), lang: (document.documentElement.lang || 'en').slice(0, 2),
       page: location.pathname
     };
-    return body;
   }
-
   function succeed() {
-    form.querySelectorAll('.grid2, .f, .submit, .formnote').forEach(function (n) { n.hidden = true; });
+    form.querySelectorAll('.grid2, .fhint, .f, .submit, .formnote').forEach(function (n) { n.hidden = true; });
     done.hidden = false;
     done.scrollIntoView({ block: 'center', behavior: 'smooth' });
   }
-
-  form.addEventListener('submit', function (e) {
-    e.preventDefault();
-    clearErr();
-    if (!validate()) return;
-    if (Date.now() - mounted < 1500) ts = Date.now() - 4000; /* 手速太快时兜一下 */
-
-    btn.disabled = true;
-    btn.textContent = 'Sending…';
-
-    fetch('/api/partner/apply', {
-      method: 'POST',
-      headers: { 'content-type': 'application/json' },
-      cache: 'no-store',
-      body: JSON.stringify(payload())
-    })
-      .then(function (r) {
-        return r.json().then(function (j) { return { s: r.status, j: j || {} }; });
-      })
-      .then(function (res) {
-        var j = res.j || {};
-        if (j.ok) { succeed(); return; }
-        if (res.s === 429) {
-          showErr('Too many applications from this connection. Please try again in ten minutes.');
-        } else if (j.error === 'need_contact') {
-          showErr('We need a WhatsApp number or email we can reply to.');
-        } else if (j.error === 'not_configured' || res.s === 503) {
-          /* 后端还没绑库：别让人卡死，直接切 WhatsApp */
-          showErr('The form is temporarily unavailable — sending you to WhatsApp instead…');
-          setTimeout(function () { location.href = waHref(waText()); }, 1200);
-        } else {
-          showErr('Something went wrong on our end. Please try again, or message us on WhatsApp.');
-        }
-      })
-      .catch(function () {
-        showErr('Network problem. Please try again, or message us on WhatsApp.');
-      })
-      .then(function () {
-        btn.disabled = false;
-        btn.textContent = 'Send application';
-      });
-  });
-
-  /* 后台挂了就把已填内容拼成一条 WhatsApp 消息 */
   function waText() {
     var lines = ['Hi! I would like to join the partner program.'];
     if (val('name')) lines.push('Name: ' + val('name'));
@@ -725,6 +370,30 @@
     if (val('pitch')) lines.push('About: ' + val('pitch'));
     return lines.join('\n');
   }
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    clearErr();
+    if (!validate()) return;
+    if (Date.now() - mounted < 1500) ts = Date.now() - 4000;
+    btn.disabled = true; btn.textContent = 'Sending…';
+    fetch('/api/partner/apply', {
+      method: 'POST', headers: { 'content-type': 'application/json' },
+      cache: 'no-store', body: JSON.stringify(payload())
+    })
+      .then(function (r) { return r.json().then(function (j) { return { s: r.status, j: j || {} }; }); })
+      .then(function (res) {
+        var j = res.j || {};
+        if (j.ok) { succeed(); return; }
+        if (res.s === 429) showErr('Too many applications from this connection. Please try again in ten minutes.');
+        else if (j.error === 'need_contact') showErr('We need a WhatsApp number or email we can reply to.');
+        else if (j.error === 'not_configured' || res.s === 503) {
+          showErr('The form is temporarily unavailable — sending you to WhatsApp instead…');
+          setTimeout(function () { location.href = waHref(waText()); }, 1200);
+        } else showErr('Something went wrong on our end. Please try again, or message us on WhatsApp.');
+      })
+      .catch(function () { showErr('Network problem. Please try again, or message us on WhatsApp.'); })
+      .then(function () { btn.disabled = false; btn.textContent = 'Send application'; });
+  });
 })();
 </script>
 </body>

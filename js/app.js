@@ -77,7 +77,6 @@
             : '') +
           '<div class="footer-col"><h4 data-i18n="footer_company">Company</h4><ul>' +
             '<li><a href="about.html" data-i18n="nav_about">About Us</a></li>' +
-            '<li><a href="join.html" data-i18n="footer_partner">Partner program</a></li>' +
             '<li><a href="about.html#faq" data-i18n="footer_faq">FAQ</a></li>' +
             '<li><a href="index.html#popular" data-i18n="footer_popular">Popular products</a></li>' +
             '<li><a href="about.html#how-it-works" data-i18n="footer_how">How it works</a></li>' +
@@ -611,8 +610,6 @@
                点了只会在首页内部跳到锚点，地址栏变成 /#about。
                现在统一指向真正的关于页 about.html，与手机菜单、页脚一致。 */
             '<a href="about.html" data-nav="about" data-i18n="nav_about">About Us</a>' +
-            /* 2026-12-10：招募页 join.html 入口。网红主动来谈合作，顶栏得能一眼看到 */
-            '<a href="join.html" data-nav="partner" data-i18n="nav_partner" class="nav-partner">Partners</a>' +
           '</nav>' +
           '<div class="header-actions">' +
             '<button type="button" class="nav-search" data-open-search aria-label="Search products" title="Search products (Ctrl+K)">' +
@@ -635,7 +632,6 @@
             '<a href="index.html" data-i18n="nav_home">Home</a>' +
             categoryMenuHTML('nav', '') +
             '<a href="about.html" data-i18n="nav_about">About Us</a>' +
-            '<a href="join.html" data-i18n="nav_partner">Partners</a>' +
           '</nav>' +
           '<div class="mobile-nav-foot">' +
             (CFG.whatsapp
