@@ -1248,9 +1248,9 @@ window.PRODUCTS = [
     "id": "patek-nautilus",
     "name": "Patek Philippe Nautilus",
     "brand": "Patek Philippe",
-    "price": "€180",
+    "price": "€145",
     "note": "Automatic · Standard box included",
-    "desc": "One Nautilus, 14 colourways — bracelet metal and dial colour are the only difference. Every unit ships in the standard presentation box.",
+    "desc": "One Nautilus, 17 colourways — bracelet metal and dial colour are the only difference. Every unit ships in the standard presentation box.",
     "collection": "watches",
     "subcategory": "patek-style",
     "weight": 1,
@@ -1279,6 +1279,11 @@ window.PRODUCTS = [
         "image": "img/prod/var/patek-nautilus-steel-black.jpg"
       },
       {
+        "name": "Steel · Brown",
+        "price": "",
+        "image": "img/prod/var/patek-nautilus-steel-brown.jpg"
+      },
+      {
         "name": "Steel · Copper",
         "price": "",
         "image": "img/prod/var/patek-nautilus-steel-copper.jpg"
@@ -1287,6 +1292,11 @@ window.PRODUCTS = [
         "name": "Steel · Green",
         "price": "",
         "image": "img/prod/var/patek-nautilus-steel-green.jpg"
+      },
+      {
+        "name": "Steel · Grey",
+        "price": "",
+        "image": "img/prod/var/patek-nautilus-steel-grey.jpg"
       },
       {
         "name": "Steel · Ice blue",
@@ -1327,6 +1337,11 @@ window.PRODUCTS = [
         "name": "Gold · Champagne",
         "price": "",
         "image": "img/prod/var/patek-nautilus-gold-champagne.jpg"
+      },
+      {
+        "name": "Gold · Silver",
+        "price": "",
+        "image": "img/prod/var/patek-nautilus-gold-silver.jpg"
       },
       {
         "name": "Two-tone · Grey",
