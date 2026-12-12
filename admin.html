@@ -2830,6 +2830,10 @@
           ? '<div class="qship"><b>收货地址</b><span>' + esc(r.address) + '</span>' +
             '<button type="button" class="leads-chip" data-quote-copy-addr="' + r.id + '">复制</button></div>'
           : '') +
+        (r.email
+          ? '<div class="qship"><b>邮箱</b><span>' + esc(r.email) + '</span>' +
+            '<button type="button" class="leads-chip" data-quote-copy-email="' + r.id + '">复制</button></div>'
+          : '') +
         srcBlock +
         '<div class="qacts">' +
           '<button type="button" class="leads-chip" data-quote-toggle="' + r.id + '">' + (noItems ? '无明细' : '明细 ' + items.length) + '</button>' +
@@ -2878,6 +2882,12 @@
       b.addEventListener('click', function () {
         var r = findRow(b.getAttribute('data-quote-copy-addr'));
         if (r) copyText(r.address || '', b);
+      });
+    });
+    all('[data-quote-copy-email]', host).forEach(function (b) {
+      b.addEventListener('click', function () {
+        var r = findRow(b.getAttribute('data-quote-copy-email'));
+        if (r) copyText(r.email || '', b);
       });
     });
     all('[data-quote-status]', host).forEach(function (b) {

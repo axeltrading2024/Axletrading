@@ -56,6 +56,9 @@ export async function onRequestPost(context) {
   const phone = normPhone(body.phone);
   /* 收货地址：只在留号表单提交时带上来，限长 + 去标签，空值不覆盖 */
   const address = clean(body.address, 240).replace(/\s+/g, ' ').trim();
+  /* email 选填：只在留号表单提交时带上来，宽松校验（含 @ 且限长），空值不覆盖 */
+  const emailRaw = clean(body.email, 160).replace(/\s+/g, '').trim();
+  const email = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailRaw) ? emailRaw.toLowerCase() : '';
   const items = cleanItems(body.items);
   const nItems = items.length;
   const units = items.reduce((s, it) => s + (Number(it.qty) || 0), 0);
@@ -65,6 +68,7 @@ export async function onRequestPost(context) {
     cid: cid,
     phone: phone,
     address: address,
+    email: email,
     currency: normCurrency(body.currency),
     items_total: num(body.items_total, 100000000),
     est_total: num(body.est_total, 100000000),
@@ -150,6 +154,10 @@ export async function onRequestPost(context) {
         sets.push('address = ?');
         args.push(address);
       }
+      if (email) {
+        sets.push('email = ?');
+        args.push(email);
+      }
       /* 清单和金额以最新一次为准：客户改了数量再来，金额要跟着变 */
       if (nItems) {
         sets.push('items_json = ?', 'n_items = ?', 'units = ?');
@@ -176,14 +184,14 @@ export async function onRequestPost(context) {
     const cols = [
       'ref', 'cid', 'created_at', 'updated_at', 'status', 'currency',
       'items_total', 'est_total', 'n_items', 'units', 'items_json',
-      'country', 'lang', 'page', 'referrer', 'ua', 'ip_hash', 'hits', 'pay_views', 'phone', 'address',
+      'country', 'lang', 'page', 'referrer', 'ua', 'ip_hash', 'hits', 'pay_views', 'phone', 'address', 'email',
       'partner_code', 'partner_name', 'commission_pct', 'commission_base', 'first_gift', 'attributed_at',
     ];
     const vals = [
       row.ref, row.cid, now, now, 'new', row.currency,
       row.items_total, row.est_total, row.n_items, row.units, row.items_json,
       row.country, row.lang, row.page, row.referrer, row.ua, row.ip_hash,
-      1, action === 'view' ? 1 : 0, row.phone, row.address,
+      1, action === 'view' ? 1 : 0, row.phone, row.address, row.email,
       partner ? partner.code : '',
       partner ? clean(partner.name, 80) : '',
       partner ? (Number(partner.commission_pct) || 0) : 0,
