@@ -48,6 +48,7 @@ export async function ensureQuoteSchema(env) {
           "items_json TEXT NOT NULL DEFAULT '[]'," +
           "country TEXT NOT NULL DEFAULT ''," +
           "phone TEXT NOT NULL DEFAULT ''," +
+          "address TEXT NOT NULL DEFAULT ''," +
           "lang TEXT NOT NULL DEFAULT ''," +
           "page TEXT NOT NULL DEFAULT ''," +
           "referrer TEXT NOT NULL DEFAULT ''," +
@@ -61,6 +62,12 @@ export async function ensureQuoteSchema(env) {
       /* 老表补列：已有 quotes 表没有 phone，幂等迁移，重复执行报 duplicate 就忽略 */
       try {
         await env.DB.exec("ALTER TABLE quotes ADD COLUMN phone TEXT NOT NULL DEFAULT ''");
+      } catch (e) {
+        if (!/duplicate column/i.test(String(e && e.message))) throw e;
+      }
+      /* 2026-12-12：收货地址，支付页新表单写入 */
+      try {
+        await env.DB.exec("ALTER TABLE quotes ADD COLUMN address TEXT NOT NULL DEFAULT ''");
       } catch (e) {
         if (!/duplicate column/i.test(String(e && e.message))) throw e;
       }
@@ -199,7 +206,7 @@ export function quotesSummaryCsv(rows) {
   const head = [
     '报价号', '时间', '更新时间', '状态', '币种',
     '商品小计', '估算总额', '品项数', '总件数',
-    '目的国', 'WhatsApp', '查看次数', '付款页打开', '清单', '备注',
+    '目的国', 'WhatsApp', '收货地址', '查看次数', '付款页打开', '清单', '备注',
   ];
   const out = [head.join(',')];
   for (const r of rows) {
@@ -220,6 +227,7 @@ export function quotesSummaryCsv(rows) {
       r.units,
       r.country,
       r.phone || '',
+      r.address || '',
       r.hits,
       r.pay_views,
       list,

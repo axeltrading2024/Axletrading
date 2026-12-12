@@ -317,6 +317,23 @@
     pay_wa_other: { en: 'Hi Eddy, I would like to pay by bank transfer or USDT instead of Alipay. My quote is {q}.', es: 'Hola Eddy, prefiero pagar por transferencia o USDT en vez de Alipay. Mi cotización es {q}.' , fr: 'Bonjour Eddy, je préfère payer par virement ou USDT plutôt qu’Alipay. Mon devis est {q}.' },
     pay_wa_other_generic: { en: 'Hi Eddy, I would like to pay by bank transfer or USDT.', es: 'Hola Eddy, quiero pagar por transferencia o USDT.' , fr: 'Bonjour Eddy, je voudrais payer par virement bancaire ou USDT.' },
 
+    /* ---- 支付页收货信息表单（2026-12-12）---- */
+    pay_ship_phone: { en: 'WhatsApp number', es: 'Número de WhatsApp' , fr: 'Numéro WhatsApp' },
+    pay_ship_name: { en: 'Full name', es: 'Nombre completo' , fr: 'Nom complet' },
+    pay_ship_name_ph: { en: 'Anna K.', es: 'Anna K.' , fr: 'Anna K.' },
+    pay_ship_addr: { en: 'Street address', es: 'Dirección' , fr: 'Adresse' },
+    pay_ship_addr_ph: { en: '12 Rue Example, Apt 3', es: 'Calle Ejemplo 12, Piso 3' , fr: '12 Rue Exemple, Appt 3' },
+    pay_ship_city: { en: 'City', es: 'Ciudad' , fr: 'Ville' },
+    pay_ship_city_ph: { en: 'Madrid', es: 'Madrid' , fr: 'Paris' },
+    pay_ship_zip: { en: 'ZIP code', es: 'Código postal' , fr: 'Code postal' },
+    pay_ship_country: { en: 'Country', es: 'País' , fr: 'Pays' },
+    pay_ship_country_ph: { en: 'Spain', es: 'España' , fr: 'France' },
+    pay_ship_invalid: { en: 'Enter a valid number with country code', es: 'Introduce un número válido con código de país' , fr: 'Saisissez un numéro valide avec l’indicatif du pays' },
+    pay_ship_btn: { en: 'Send details on WhatsApp', es: 'Enviar datos por WhatsApp' , fr: 'Envoyer les détails sur WhatsApp' },
+    pay_ship_privacy: { en: 'Only for your payment code and shipping.', es: 'Solo para tu código de pago y el envío.' , fr: 'Uniquement pour votre code de paiement et la livraison.' },
+    pay_ship_ok: { en: 'Saved — continue in WhatsApp.', es: 'Guardado — continúa en WhatsApp.' , fr: 'Enregistré — continuez sur WhatsApp.' },
+    pay_wa_ship: { en: 'Ship to: {addr}.', es: 'Enviar a: {addr}.' , fr: 'Livrer à : {addr}.' },
+
     /* ---------------- About 页（静态文案） ---------------- */
     about_hero: { en: 'Premium quality, factory pricing', es: 'Calidad premium, precio de fábrica' , fr: 'Qualité premium, prix d’usine' },
     about_lede: { en: 'EddySupply is the wholesale catalog of <strong>Axeltrading</strong>, run by Eddy. We help overseas retailers, Amazon sellers and dropshippers source trending products — electronics, perfumes, watches and accessories — with clear photos, honest specs and fast, direct communication on WhatsApp. No middlemen, no marketplace fees, no guesswork.',
