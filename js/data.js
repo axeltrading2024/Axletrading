@@ -1403,7 +1403,7 @@ window.PRODUCTS = [
     "id": "patek-aquanaut-steel",
     "name": "Patek Philippe Aquanaut Steel Bracelet",
     "brand": "Patek Philippe",
-    "price": "€180",
+    "price": "€145",
     "note": "Steel bracelet · Rose gold option",
     "desc": "Aquanaut case on a steel bracelet instead of the strap — dressier, same silhouette.",
     "collection": "watches",
