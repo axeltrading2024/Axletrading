@@ -2202,6 +2202,44 @@ window.PRODUCTS = [
     ]
   },
   {
+    "id": "g-6",
+    "name": "Garmin smart watch",
+    "brand": "Garmin",
+    "price": "€35",
+    "note": "explore nature and daliy routine",
+    "desc": "",
+    "collection": "other",
+    "subcategory": "smart-watch",
+    "weight": 0.35,
+    "images": [
+      "img/prod/gal/g-6-g1.jpg",
+      "img/prod/gal/g-6-g2.jpg",
+      "img/prod/gal/g-6-g3.jpg"
+    ],
+    "variants": [
+      {
+        "name": "Fenix 8-47mm-black",
+        "price": "€35",
+        "image": "img/prod/var/g-6-fenix-8-47mm-black.jpg"
+      },
+      {
+        "name": "Fenix 8-47mm-orange",
+        "price": "€35",
+        "image": "img/prod/var/g-6-fenix-8-47mm-orange.jpg"
+      },
+      {
+        "name": "tactix8-51mm-balck",
+        "price": "€40",
+        "image": "img/prod/var/g-6-tactix8-51mm.jpg"
+      },
+      {
+        "name": "tactix8-51mm-Green",
+        "price": "€40",
+        "image": "img/prod/var/g-6-tactix8-51mm-green.jpg"
+      }
+    ]
+  },
+  {
     "id": "n",
     "name": "NFC card",
     "brand": "Custom",
@@ -4726,44 +4764,6 @@ window.PRODUCTS = [
         "name": "black-white",
         "price": "",
         "image": "img/prod/var/b-3-black-white.jpg"
-      }
-    ]
-  },
-  {
-    "id": "g-6",
-    "name": "Garmin smart watch",
-    "brand": "Garmin",
-    "price": "€35",
-    "note": "explore nature and daliy routine",
-    "desc": "",
-    "collection": "other",
-    "subcategory": "smart-watch",
-    "weight": 0.35,
-    "images": [
-      "img/prod/gal/g-6-g1.jpg",
-      "img/prod/gal/g-6-g2.jpg",
-      "img/prod/gal/g-6-g3.jpg"
-    ],
-    "variants": [
-      {
-        "name": "Fenix 8-47mm-black",
-        "price": "€35",
-        "image": "img/prod/var/g-6-fenix-8-47mm-black.jpg"
-      },
-      {
-        "name": "Fenix 8-47mm-orange",
-        "price": "€35",
-        "image": "img/prod/var/g-6-fenix-8-47mm-orange.jpg"
-      },
-      {
-        "name": "tactix8-51mm-balck",
-        "price": "€40",
-        "image": "img/prod/var/g-6-tactix8-51mm.jpg"
-      },
-      {
-        "name": "tactix8-51mm-Green",
-        "price": "€40",
-        "image": "img/prod/var/g-6-tactix8-51mm-green.jpg"
       }
     ]
   }
