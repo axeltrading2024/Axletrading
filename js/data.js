@@ -1003,47 +1003,47 @@ window.PRODUCTS = [
     "variants": [
       {
         "name": "Style-1",
-        "price": "",
+        "price": "€65",
         "image": "img/prod/var/ap-royal-oak-2.jpg"
       },
       {
         "name": "Style-2",
-        "price": "",
+        "price": "€65",
         "image": "img/prod/var/ap-royal-oak-1.jpg"
       },
       {
         "name": "Style-3",
-        "price": "",
+        "price": "€65",
         "image": "img/prod/var/ap-royal-oak-3.jpg"
       },
       {
         "name": "Style-4",
-        "price": "",
+        "price": "€65",
         "image": "img/prod/var/ap-royal-oak-4.jpg"
       },
       {
         "name": "Style-5",
-        "price": "",
+        "price": "€65",
         "image": "img/prod/var/ap-royal-oak-5.jpg"
       },
       {
         "name": "Style-6",
-        "price": "",
+        "price": "€580",
         "image": "img/prod/var/ap-royal-oak-6.jpg"
       },
       {
         "name": "Style-7",
-        "price": "",
+        "price": "€580",
         "image": "img/prod/var/ap-royal-oak-7.jpg"
       },
       {
         "name": "Style-8",
-        "price": "",
+        "price": "€350",
         "image": "img/prod/var/ap-royal-oak-8.jpg"
       },
       {
         "name": "Style-9",
-        "price": "",
+        "price": "€350",
         "image": "img/prod/var/ap-royal-oak-9.jpg"
       }
     ]
@@ -1248,7 +1248,7 @@ window.PRODUCTS = [
     "id": "patek-nautilus",
     "name": "Patek Philippe Nautilus",
     "brand": "Patek Philippe",
-    "price": "€145",
+    "price": "€180",
     "note": "Automatic · Standard box included",
     "desc": "One Nautilus, 17 colourways — bracelet metal and dial colour are the only difference. Every unit ships in the standard presentation box.",
     "collection": "watches",
@@ -1359,7 +1359,7 @@ window.PRODUCTS = [
     "id": "patek-aquanaut-5167",
     "name": "Patek Philippe Aquanaut Style",
     "brand": "Patek Philippe",
-    "price": "€145",
+    "price": "€180",
     "note": "Tropical strap · Steel case",
     "desc": "Rounded octagonal bezel, embossed dial and a soft tropical strap — the everyday Patek look.",
     "collection": "watches",
@@ -1403,7 +1403,7 @@ window.PRODUCTS = [
     "id": "patek-aquanaut-steel",
     "name": "Patek Philippe Aquanaut Steel Bracelet",
     "brand": "Patek Philippe",
-    "price": "€145",
+    "price": "€180",
     "note": "Steel bracelet · Rose gold option",
     "desc": "Aquanaut case on a steel bracelet instead of the strap — dressier, same silhouette.",
     "collection": "watches",
@@ -1457,7 +1457,7 @@ window.PRODUCTS = [
     "id": "patek-aquanaut-rose",
     "name": "Patek Philippe Aquanaut Rose Gold",
     "brand": "Patek Philippe",
-    "price": "€145",
+    "price": "€180",
     "note": "Rose gold case · Colour strap",
     "desc": "Rose gold case with matching colour strap — green, brown and blue are the ones customers ask for.",
     "collection": "watches",
