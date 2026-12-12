@@ -1067,47 +1067,47 @@ window.PRODUCTS = [
     "variants": [
       {
         "name": "Style-1",
-        "price": "",
+        "price": "€65",
         "image": "img/prod/var/c-2-1.jpg"
       },
       {
         "name": "Style-2",
-        "price": "",
+        "price": "€65",
         "image": "img/prod/var/c-2-style-2.jpg"
       },
       {
         "name": "Style-3",
-        "price": "",
+        "price": "€65",
         "image": "img/prod/var/c-2-3.jpg"
       },
       {
         "name": "Style-4",
-        "price": "",
+        "price": "€350",
         "image": "img/prod/var/c-2-4.jpg"
       },
       {
         "name": "Style-5",
-        "price": "",
+        "price": "€350",
         "image": "img/prod/var/c-2-5.jpg"
       },
       {
         "name": "Style-6",
-        "price": "",
+        "price": "€550",
         "image": "img/prod/var/c-2-6.jpg"
       },
       {
         "name": "Style-7",
-        "price": "",
+        "price": "€450",
         "image": "img/prod/var/c-2-7.jpg"
       },
       {
         "name": "Style-8",
-        "price": "",
+        "price": "€350",
         "image": "img/prod/var/c-2-8.jpg"
       },
       {
         "name": "Style-9",
-        "price": "",
+        "price": "€115",
         "image": "img/prod/var/c-2-9.jpg"
       }
     ]
