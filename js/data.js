@@ -4708,6 +4708,7 @@ window.PRODUCTS = [
     "note": "",
     "desc": "",
     "collection": "perfumes",
+    "weight": 2,
     "images": [
       "img/prod/gal/b-2-g1.jpg",
       "img/prod/gal/b-2-g2.jpg",
