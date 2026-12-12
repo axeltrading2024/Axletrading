@@ -1907,6 +1907,11 @@ window.PRODUCTS = [
         "image": "img/prod/var/rayban-meta-rayban-meta-gen2.jpg"
       },
       {
+        "name": "Rayban meta gen3",
+        "price": "€90",
+        "image": "img/prod/var/rayban-meta-rayban-meta-gen3.jpg"
+      },
+      {
         "name": "MT5",
         "price": "€60",
         "image": "img/prod/var/rayban-meta-mt5.jpg"
