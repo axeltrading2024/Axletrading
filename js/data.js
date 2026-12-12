@@ -1359,7 +1359,7 @@ window.PRODUCTS = [
     "id": "patek-aquanaut-5167",
     "name": "Patek Philippe Aquanaut Style",
     "brand": "Patek Philippe",
-    "price": "€180",
+    "price": "€168",
     "note": "Tropical strap · Steel case",
     "desc": "Rounded octagonal bezel, embossed dial and a soft tropical strap — the everyday Patek look.",
     "collection": "watches",
