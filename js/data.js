@@ -4734,7 +4734,8 @@ window.PRODUCTS = [
     "price": "€65",
     "note": "",
     "desc": "",
-    "collection": "perfumes",
+    "collection": "sunglasses",
+    "subcategory": "luxury-bags",
     "moq": "1",
     "weight": 2,
     "images": [
