@@ -478,7 +478,8 @@
       });
 
       /* 收货信息：把号码 + 地址写到这张报价单上，并带着地址跳 WhatsApp。
-         校验只强制手机号（走全站 phone.js），地址字段留空也能提交，避免劝退。 */
+         所有字段都是选填：客户主动 DM Eddy，WhatsApp 自带对方号码，
+         号码无效或留空也不拦——能直接 DM 最重要，别用校验把人挡在门外。 */
       (function initShip() {
         var form = document.getElementById('payShipForm');
         var phoneEl = document.getElementById('shipPhone');
@@ -517,7 +518,8 @@
         form.addEventListener('submit', function (ev) {
           ev.preventDefault();
           var phone = normalize(phoneEl.value);
-          if (!phone) { phoneEl.focus(); showErr(true); return; }
+          /* 号码非必填：无效/留空也照常提交、照常 DM Eddy。
+             只有合法号码才写库（后端本来也只认合法号），但绝不因此拦住跳转。 */
           showErr(false);
 
           var addr = {
