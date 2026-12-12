@@ -1889,6 +1889,11 @@ window.PRODUCTS = [
     "collection": "other",
     "subcategory": "ai-glasses",
     "weight": 0.4,
+    "images": [
+      "img/prod/gal/rayban-meta-g1.jpg",
+      "img/prod/gal/rayban-meta-g3.jpg",
+      "img/prod/gal/rayban-meta-g2.jpg"
+    ],
     "keywords": [
       "rayban",
       "meta",
@@ -1897,14 +1902,14 @@ window.PRODUCTS = [
     ],
     "variants": [
       {
+        "name": "Rayban meta gen2",
+        "price": "€75",
+        "image": "img/prod/var/rayban-meta-rayban-meta-gen2.jpg"
+      },
+      {
         "name": "MT5",
         "price": "€60",
         "image": "img/prod/var/rayban-meta-mt5.jpg"
-      },
-      {
-        "name": "Rayban meta gen2",
-        "price": "",
-        "image": ""
       }
     ]
   },
@@ -2180,28 +2185,6 @@ window.PRODUCTS = [
     ]
   },
   {
-    "id": "s",
-    "name": "security camera",
-    "brand": "EddySupply",
-    "price": "€59",
-    "note": "dual lens dual views-AI alert",
-    "desc": "",
-    "collection": "other",
-    "subcategory": "other-products",
-    "weight": 0.4,
-    "keywords": [
-      "camera",
-      "security"
-    ],
-    "variants": [
-      {
-        "name": "dual lens",
-        "price": "",
-        "image": ""
-      }
-    ]
-  },
-  {
     "id": "g-6",
     "name": "Garmin smart watch",
     "brand": "Garmin",
@@ -2236,6 +2219,28 @@ window.PRODUCTS = [
         "name": "tactix8-51mm-Green",
         "price": "€40",
         "image": "img/prod/var/g-6-tactix8-51mm-green.jpg"
+      }
+    ]
+  },
+  {
+    "id": "s",
+    "name": "security camera",
+    "brand": "EddySupply",
+    "price": "€59",
+    "note": "dual lens dual views-AI alert",
+    "desc": "",
+    "collection": "other",
+    "subcategory": "other-products",
+    "weight": 0.4,
+    "keywords": [
+      "camera",
+      "security"
+    ],
+    "variants": [
+      {
+        "name": "dual lens",
+        "price": "",
+        "image": ""
       }
     ]
   },
