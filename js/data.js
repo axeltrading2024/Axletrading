@@ -1457,7 +1457,7 @@ window.PRODUCTS = [
     "id": "patek-aquanaut-rose",
     "name": "Patek Philippe Aquanaut Rose Gold",
     "brand": "Patek Philippe",
-    "price": "€180",
+    "price": "€145",
     "note": "Rose gold case · Colour strap",
     "desc": "Rose gold case with matching colour strap — green, brown and blue are the ones customers ask for.",
     "collection": "watches",
