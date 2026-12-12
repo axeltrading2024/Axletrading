@@ -895,6 +895,16 @@
 
 .qsub { font-size: 12px; color: var(--muted-foreground); }
 
+/* 估算总额未含运费：金额用红字 + 红标签，提醒别当成交价 */
+.qamt.is-nofreight { color: oklch(52% 0.19 25); }
+.q-nofreight {
+  display: inline-flex; align-items: center;
+  padding: 2px 8px; border-radius: 999px;
+  background: oklch(95% 0.035 25);
+  color: oklch(50% 0.19 25);
+  font-size: 11.5px; font-weight: 600;
+}
+
 /* 只有金额、没有清单：提示这是付款链接被直接打开，别当成正常报价单 */
 .qsub-warn {
   display: inline-flex;

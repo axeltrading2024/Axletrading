@@ -4336,6 +4336,11 @@ body.search-open { overflow: hidden; }
   font-size: 15px;
 }
 
+/* 运费另报（Quoted separately）：红字提醒这价不含运费，避免客户误以为是到手价 */
+.shared-banner .shared-total b.is-nofreight {
+  color: oklch(50% 0.19 25);
+}
+
 /* 报价单：暂估总价同样用浅灰底带收口，和抽屉里保持同一套视觉语言 */
 .shared-banner .shared-total.is-grand {
   margin-top: 12px;

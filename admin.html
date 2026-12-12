@@ -2795,6 +2795,10 @@
       /* 没有明细的两种来源：① 客户直接打开了付款链接（链接里只有单号+金额）
          ② 客户点付款时那条记录没送到（旧缓存/断网），只留下打开记录 */
       var noItems = !items.length;
+      /* 无运费：估算总额 = 商品小计（有运费时 est_total 会大于 items_total）。
+         用户选择了「运费另报」，后台用红字提醒：这个价不含运费，别当成交价。 */
+      var noFreight = Number(r.est_total) > 0 &&
+        Math.abs(Number(r.est_total) - Number(r.items_total)) < 0.01;
 
       /* 分销来源：已归因的直接显示佣金；没归因的给个下拉，供客户「报名字」的单手动指认 */
       var opts = ['<option value="">— 无来源 —</option>'];
@@ -2819,7 +2823,8 @@
         '</div>' +
         '<div class="qhead">' +
           '<code class="qref">' + esc(r.ref) + '</code>' +
-          '<b class="qamt">' + (Number(r.est_total) > 0 ? money(r.est_total, r.currency) : '<span class="qnone">没有金额</span>') + '</b>' +
+          '<b class="qamt' + (noFreight ? ' is-nofreight' : '') + '">' + (Number(r.est_total) > 0 ? money(r.est_total, r.currency) : '<span class="qnone">没有金额</span>') + '</b>' +
+          (noFreight ? '<span class="q-nofreight" title="估算总额等于商品小计，这单没有算运费">未含运费</span>' : '') +
           (Number(r.items_total) > 0 && Math.abs(Number(r.items_total) - Number(r.est_total)) > 0.01
             ? '<span class="qsub">商品 ' + money(r.items_total, r.currency) + '</span>'
             : '') +

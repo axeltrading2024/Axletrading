@@ -2868,7 +2868,12 @@
         lblEl.textContent = window.T('quote_freight');
       }
     }
-    if (fEl) fEl.textContent = b.freightTxt;
+    if (fEl) {
+      fEl.textContent = b.freightTxt;
+      /* 运费另报（Quoted separately）时用红字提醒：这个估算价不含运费 */
+      var noFreight = !sharedShip || sharedShip.quoteOnly;
+      if (fEl.classList) fEl.classList.toggle('is-nofreight', noFreight);
+    }
     if (eEl) eEl.textContent = b.totalTxt;
     if (noteEl) {
       noteEl.textContent = b.note || '';
