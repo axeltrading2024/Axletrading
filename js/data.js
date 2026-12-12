@@ -4699,6 +4699,32 @@ window.PRODUCTS = [
         "image": "img/prod/var/p1035.jpg"
       }
     ]
+  },
+  {
+    "id": "b-2",
+    "name": "Burberry style bag",
+    "brand": "",
+    "price": "€65",
+    "note": "",
+    "desc": "",
+    "collection": "perfumes",
+    "images": [
+      "img/prod/gal/b-2-g1.jpg",
+      "img/prod/gal/b-2-g2.jpg",
+      "img/prod/gal/b-2-g3.jpg"
+    ],
+    "variants": [
+      {
+        "name": "brown-white",
+        "price": "",
+        "image": "img/prod/var/b-2-brown-white.jpg"
+      },
+      {
+        "name": "black-white",
+        "price": "",
+        "image": "img/prod/var/b-2-black-white.jpg"
+      }
+    ]
   }
 ];
 
