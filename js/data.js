@@ -1135,52 +1135,52 @@ window.PRODUCTS = [
     "variants": [
       {
         "name": "Style -PRX-1",
-        "price": "",
+        "price": "€65",
         "image": "img/prod/var/t-2-1.jpg"
       },
       {
         "name": "Style -PRX-2",
-        "price": "",
+        "price": "€65",
         "image": "img/prod/var/t-2-2.jpg"
       },
       {
         "name": "Style -PRX-3",
-        "price": "",
+        "price": "€65",
         "image": "img/prod/var/t-2-3.jpg"
       },
       {
         "name": "Style -PRX-4",
-        "price": "",
+        "price": "€65",
         "image": "img/prod/var/t-2-4.jpg"
       },
       {
         "name": "Style-5",
-        "price": "",
+        "price": "€85",
         "image": "img/prod/var/t-2-5.jpg"
       },
       {
         "name": "Style-6",
-        "price": "",
+        "price": "€120",
         "image": "img/prod/var/t-2-6.jpg"
       },
       {
         "name": "Style-7",
-        "price": "",
+        "price": "€85",
         "image": "img/prod/var/t-2-7.jpg"
       },
       {
         "name": "Style-8",
-        "price": "",
+        "price": "€85",
         "image": "img/prod/var/t-2-8.jpg"
       },
       {
         "name": "Style-9",
-        "price": "",
+        "price": "€85",
         "image": "img/prod/var/t-2-9.jpg"
       },
       {
         "name": "Style-10",
-        "price": "",
+        "price": "€65",
         "image": "img/prod/var/t-2-10.jpg"
       }
     ]
