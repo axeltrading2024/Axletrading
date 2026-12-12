@@ -1248,7 +1248,7 @@ window.PRODUCTS = [
     "id": "patek-nautilus",
     "name": "Patek Philippe Nautilus",
     "brand": "Patek Philippe",
-    "price": "€180",
+    "price": "€145",
     "note": "Automatic · Standard box included",
     "desc": "One Nautilus, 17 colourways — bracelet metal and dial colour are the only difference. Every unit ships in the standard presentation box.",
     "collection": "watches",
