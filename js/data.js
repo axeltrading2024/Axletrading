@@ -8,7 +8,7 @@
  */
 
 window.SITE_CONFIG = {
-  "brand": "Axeltrading",
+  "brand": "EddySupply",
   "tagline": "Premium quality at factory pricing",
   "contactName": "Eddy",
   "whatsapp": "8615875209571",

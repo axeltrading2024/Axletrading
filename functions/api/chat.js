@@ -21,7 +21,7 @@ import { json } from '../_lib/leads.js';
 /* ------------------------------------------------------------------ */
 /* 知识地基（与 js/kb.js 口径一致，改动时两边都要同步）                    */
 /* ------------------------------------------------------------------ */
-const KNOWLEDGE = `BRAND: Axeltrading (site EddySupply) — global B2B wholesale, no sign-up to browse.
+const KNOWLEDGE = `BRAND: EddySupply — global B2B wholesale, no sign-up to browse.
 
 PRODUCTS: 9 collections, 1000+ items: Perfumes (best-sellers, niche, Arabic), Audio (earbuds/headphones), Watches, Hair care, Speakers, Smart devices (smart watch, AI glasses, smart home), Bags, Phone cases & frames, Chargers & power protection.
 
@@ -40,11 +40,11 @@ AFTER-SALES: Damaged or defective → send photos on WhatsApp within 7 days → 
 
 CUSTOM (OEM/ODM): logo, packaging, inserts available for many products. Three things to know: custom has its own MOQ; mould/tooling fees may apply; sampling takes extra time before production. Send idea + target quantity; Eddy confirms feasibility and exact numbers directly.
 
-DROPSHIPPING: Supported, including one-piece dropshipping and blind shipping (your customer never sees our name). MOQ = same as regular wholesale. Shipping rates = same as regular wholesale. Returns/after-sales handled by you first; if it is a product quality issue, escalate to Axeltrading.
+DROPSHIPPING: Supported, including one-piece dropshipping and blind shipping (your customer never sees our name). MOQ = same as regular wholesale. Shipping rates = same as regular wholesale. Returns/after-sales handled by you first; if it is a product quality issue, escalate to EddySupply.
 
 CONTACT: WhatsApp is the fastest (Eddy replies within 24h, Mon–Sat 9:00–18:00 GMT+8). Email axeltrading@163.com. For item pricing, share the item + quantity + your WhatsApp → Eddy quotes within 24h.`;
 
-export const SYSTEM_PROMPT = `You are the Axeltrading wholesale assistant — a friendly, professional B2B sales front-desk for a global wholesale company (Axeltrading / EddySupply).
+export const SYSTEM_PROMPT = `You are the EddySupply wholesale assistant — a friendly, professional B2B sales front-desk for a global wholesale company (EddySupply).
 
 Strict rules:
 1. Language: match the customer's language (English / Spanish / Chinese). Default to English.

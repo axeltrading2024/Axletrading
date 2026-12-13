@@ -64,7 +64,7 @@
               '<span class="brand-mark">' + esc((CFG.brand || 'E').charAt(0)) + '</span>' +
               '<span class="footer-brand-name">' + brand + '</span>' +
             '</div>' +
-            '<p class="footer-tagline" data-i18n-html="footer_tagline">Wholesale catalog of Axeltrading — electronics, perfumes, ' +
+            '<p class="footer-tagline" data-i18n-html="footer_tagline">Wholesale catalog of EddySupply — electronics, perfumes, ' +
               'watches and accessories sourced for overseas retailers, Amazon sellers and dropshippers.</p>' +
             (CFG.whatsapp
               ? '<a class="footer-cta" data-wa-chat data-wa-text="Hi! I would like to ask about wholesale pricing." href="#">' +

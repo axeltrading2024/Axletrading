@@ -24,7 +24,7 @@
 
     /* ---------------- 品牌与联络 ---------------- */
     brand: {
-      name: 'Axeltrading',
+      name: 'EddySupply',
       site: 'EddySupply',
       url: 'https://eddytrading.com',
     },
@@ -41,11 +41,11 @@
 
     /* ---------------- 界面文案 ---------------- */
     ui: {
-      title: { en: 'Axeltrading Assistant', es: 'Asistente Axeltrading' },
+      title: { en: 'EddySupply Assistant', es: 'Asistente EddySupply' },
       status: { en: 'Online · replies within 24h', es: 'En línea · respuesta en 24 h' },
       welcome: {
-        en: "Hi! I'm the Axeltrading assistant. Ask me about products, MOQ, pricing, shipping or payment — or pick a topic below.",
-        es: '¡Hola! Soy el asistente de Axeltrading. Pregúntame por productos, MOQ, precios, envío o pago — o elige un tema abajo.',
+        en: "Hi! I'm the EddySupply assistant. Ask me about products, MOQ, pricing, shipping or payment — or pick a topic below.",
+        es: '¡Hola! Soy el asistente de EddySupply. Pregúntame por productos, MOQ, precios, envío o pago — o elige un tema abajo.',
       },
       /* 产品页「Quick answer」按钮到达时的随和招呼（替代偏机械的初始 welcome） */
       greetProduct: {
@@ -211,8 +211,8 @@
           '代发', '一件代发', '无痕发货', '铺货', '分销',
         ],
         answer: {
-          en: 'Yes, we support dropshipping — including one-piece dropshipping and blind shipping, so your customer never sees our name on the parcel.\n\n• MOQ is the same as for regular wholesale orders\n• Shipping rates are the same as for regular wholesale orders\n• Returns and after-sales are handled by you first; if it turns out to be a product quality issue, escalate it to Axeltrading and we\'ll take it from there\n\nTell Eddy your niche and monthly volume and he\'ll share the listing data and the practical details.',
-          es: 'Sí, trabajamos con dropshipping — incluido el envío a una unidad y el blind shipping, para que tu cliente nunca vea nuestro nombre en el paquete.\n\n• El MOQ es el mismo que en los pedidos mayoristas habituales\n• Las tarifas de envío son las mismas que en los pedidos mayoristas habituales\n• Las devoluciones y la postventa las gestionas tú primero; si al final resulta que es un problema de calidad del producto, escálalo a Axeltrading y lo asumimos desde ahí\n\nDile a Eddy tu nicho y el volumen mensual y te compartirá los datos de publicación y los detalles prácticos.',
+          en: 'Yes, we support dropshipping — including one-piece dropshipping and blind shipping, so your customer never sees our name on the parcel.\n\n• MOQ is the same as for regular wholesale orders\n• Shipping rates are the same as for regular wholesale orders\n• Returns and after-sales are handled by you first; if it turns out to be a product quality issue, escalate it to EddySupply and we\'ll take it from there\n\nTell Eddy your niche and monthly volume and he\'ll share the listing data and the practical details.',
+          es: 'Sí, trabajamos con dropshipping — incluido el envío a una unidad y el blind shipping, para que tu cliente nunca vea nuestro nombre en el paquete.\n\n• El MOQ es el mismo que en los pedidos mayoristas habituales\n• Las tarifas de envío son las mismas que en los pedidos mayoristas habituales\n• Las devoluciones y la postventa las gestionas tú primero; si al final resulta que es un problema de calidad del producto, escálalo a EddySupply y lo asumimos desde ahí\n\nDile a Eddy tu nicho y el volumen mensual y te compartirá los datos de publicación y los detalles prácticos.',
         },
       },
       {

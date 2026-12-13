@@ -2730,7 +2730,7 @@
   /* 跟进话术：带报价号+金额，发给客户本人。用留的号码打开 wa.me，方向反过来（我找他）。 */
   function followupFor(r) {
     var amt = Number(r.est_total) > 0 ? money(r.est_total, r.currency) : '';
-    return 'Hi, this is Eddy from Axeltrading — following up on your quote ' + (r.ref || '') +
+    return 'Hi, this is Eddy from EddySupply — following up on your quote ' + (r.ref || '') +
       (amt ? ' (' + amt + ')' : '') +
       '. I have your payment code and official quote sheet ready. Reply here and I will send them right away.';
   }
