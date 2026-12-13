@@ -3080,6 +3080,9 @@
             ref: payload.ref,
             cur: payload.currency,
             total: payload.est_total,
+            /* items_total 必须单独存「商品小计」，不能用 total(含运费)：
+               付款页补明细时会把它写回后台 items_total，写错会让后台误判「未含运费」 */
+            items_total: payload.items_total,
             ts: Date.now(),
             items: payload.items.slice(0, 60),
           }));

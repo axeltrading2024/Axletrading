@@ -1356,46 +1356,85 @@ window.PRODUCTS = [
     ]
   },
   {
-    "id": "patek-aquanaut-5167",
+    "id": "patek-aquanaut",
     "name": "Patek Philippe Aquanaut Style",
     "brand": "Patek Philippe",
     "price": "€145",
-    "note": "Tropical strap · Steel case",
-    "desc": "Rounded octagonal bezel, embossed dial and a soft tropical strap — the everyday Patek look.",
+    "note": "Tropical rubber strap · Steel / Rose gold case",
+    "desc": "Rounded octagonal case on a soft tropical rubber strap — steel or rose gold case, 11 colourways.",
     "collection": "watches",
     "subcategory": "patek-style",
     "weight": 1,
     "images": [
       "img/prod/gal/patek-aquanaut-5167-g1.jpg",
       "img/prod/gal/patek-aquanaut-5167-g2.jpg",
-      "img/prod/gal/patek-aquanaut-5167-g3.jpg"
+      "img/prod/gal/patek-aquanaut-rose-g1.jpg"
     ],
     "keywords": [
       "patek",
+      "patek philippe",
       "aquanaut",
       "rubber strap",
+      "tropical strap",
+      "rose gold",
+      "steel",
       "luxury watch"
     ],
     "variants": [
       {
-        "name": "Black",
+        "name": "Classic · Black",
         "price": "",
         "image": "img/prod/var/patek-aquanaut-5167-black.jpg"
       },
       {
-        "name": "Blue",
+        "name": "Classic · Blue",
         "price": "",
         "image": "img/prod/var/patek-aquanaut-5167-blue.jpg"
       },
       {
-        "name": "White",
+        "name": "Classic · White",
         "price": "",
         "image": "img/prod/var/patek-aquanaut-5167-white.jpg"
       },
       {
-        "name": "Pink strap",
+        "name": "Classic · Pink",
         "price": "",
         "image": "img/prod/var/patek-aquanaut-5167-pink-strap.jpg"
+      },
+      {
+        "name": "Steel · Green",
+        "price": "",
+        "image": "img/prod/var/patek-aquanaut-rose-steel-green.jpg"
+      },
+      {
+        "name": "Gold · White",
+        "price": "",
+        "image": "img/prod/var/patek-aquanaut-rose-gold-white.jpg"
+      },
+      {
+        "name": "Rose gold · Black",
+        "price": "",
+        "image": "img/prod/var/patek-aquanaut-rose-rose-black.jpg"
+      },
+      {
+        "name": "Steel · Green strap",
+        "price": "",
+        "image": "img/prod/var/patek-aquanaut-rose-steel-black-green.jpg"
+      },
+      {
+        "name": "Rose gold · Brown",
+        "price": "",
+        "image": "img/prod/var/patek-aquanaut-rose-rose-brown.jpg"
+      },
+      {
+        "name": "Rose gold · Blue",
+        "price": "",
+        "image": "img/prod/var/patek-aquanaut-rose-rose-blue.jpg"
+      },
+      {
+        "name": "Steel · Blue",
+        "price": "",
+        "image": "img/prod/var/patek-aquanaut-rose-steel-blue.jpg"
       }
     ]
   },
@@ -1450,66 +1489,6 @@ window.PRODUCTS = [
         "name": "Rose gold · Black",
         "price": "",
         "image": "img/prod/var/patek-aquanaut-steel-rose-black.jpg"
-      }
-    ]
-  },
-  {
-    "id": "patek-aquanaut-rose",
-    "name": "Patek Philippe Aquanaut Rose Gold",
-    "brand": "Patek Philippe",
-    "price": "€145",
-    "note": "Rose gold case · Colour strap",
-    "desc": "Rose gold case with matching colour strap — green, brown and blue are the ones customers ask for.",
-    "collection": "watches",
-    "subcategory": "patek-style",
-    "weight": 1,
-    "images": [
-      "img/prod/gal/patek-aquanaut-rose-g1.jpg",
-      "img/prod/gal/patek-aquanaut-rose-g2.jpg",
-      "img/prod/gal/patek-aquanaut-rose-g3.jpg"
-    ],
-    "keywords": [
-      "patek",
-      "aquanaut",
-      "rose gold",
-      "colour strap",
-      "luxury watch"
-    ],
-    "variants": [
-      {
-        "name": "Steel · Green",
-        "price": "",
-        "image": "img/prod/var/patek-aquanaut-rose-steel-green.jpg"
-      },
-      {
-        "name": "Gold · White",
-        "price": "",
-        "image": "img/prod/var/patek-aquanaut-rose-gold-white.jpg"
-      },
-      {
-        "name": "Rose gold · Black",
-        "price": "",
-        "image": "img/prod/var/patek-aquanaut-rose-rose-black.jpg"
-      },
-      {
-        "name": "Steel · Green strap",
-        "price": "",
-        "image": "img/prod/var/patek-aquanaut-rose-steel-black-green.jpg"
-      },
-      {
-        "name": "Rose gold · Brown",
-        "price": "",
-        "image": "img/prod/var/patek-aquanaut-rose-rose-brown.jpg"
-      },
-      {
-        "name": "Rose gold · Blue",
-        "price": "",
-        "image": "img/prod/var/patek-aquanaut-rose-rose-blue.jpg"
-      },
-      {
-        "name": "Steel · Blue",
-        "price": "",
-        "image": "img/prod/var/patek-aquanaut-rose-steel-blue.jpg"
       }
     ]
   },

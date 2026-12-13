@@ -208,6 +208,19 @@ function csvCell(v) {
   return /[",\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
 }
 
+/** 明细商品小计（不含运费）：优先用折后 lineTotal，退回 单价×数量。
+ *  不能用 items_total —— 付款页补明细时曾把它写成含运费总额，字段不可信。 */
+export function goodsSumFromItems(items) {
+  let s = 0;
+  for (const it of items || []) {
+    const lt = numberFromPrice(it.lineTotal);
+    if (lt != null && lt > 0) { s += lt; continue; }
+    const pv = numberFromPrice(it.price);
+    if (pv != null) s += pv * (Number(it.qty) || 0);
+  }
+  return Math.round(s * 100) / 100;
+}
+
 /** 汇总表：一行 = 一张报价单 */
 export function quotesSummaryCsv(rows) {
   const head = [
@@ -228,7 +241,7 @@ export function quotesSummaryCsv(rows) {
       r.updated_at,
       QUOTE_STATUS_LABEL[r.status] || r.status,
       r.currency,
-      r.items_total,
+      goodsSumFromItems(items),
       r.est_total,
       r.n_items,
       r.units,

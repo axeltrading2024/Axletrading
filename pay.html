@@ -300,7 +300,16 @@
             if (snap && snap.ref === q && Array.isArray(snap.items) &&
                 (Date.now() - (Number(snap.ts) || 0)) < 86400000) {
               snapItems = snap.items.slice(0, 60);
-              snapTotal = Number(snap.total) || 0;
+              /* 商品小计优先取 items_total（新快照才有）；老快照只有 total(含运费)，
+                 退回按明细的 lineTotal/price×qty 重算，绝不能把含运费总额当商品小计写回 */
+              snapTotal = Number(snap.items_total) || 0;
+              if (!snapTotal) {
+                snapTotal = snapItems.reduce(function (s, it) {
+                  var lt = parseFloat(String(it.lineTotal || '').replace(/[^0-9.\-]/g, ''));
+                  if (isFinite(lt) && lt > 0) return s + lt;
+                  return s + (Number(it.price) || 0) * (Number(it.qty) || 0);
+                }, 0);
+              }
             }
           } catch (e3) {}
 
@@ -321,6 +330,7 @@
                 try {
                   localStorage.setItem('edsup_quote_snap', JSON.stringify({
                     ref: q, cur: dat.currency || cur, total: snapTotal,
+                    items_total: Number(dat.items_total) || snapTotal,
                     ts: Date.now(), items: snapItems
                   }));
                 } catch (e4) {}
