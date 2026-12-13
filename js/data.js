@@ -1403,7 +1403,7 @@ window.PRODUCTS = [
     "id": "patek-aquanaut-steel",
     "name": "Patek Philippe Aquanaut Steel Bracelet",
     "brand": "Patek Philippe",
-    "price": "€145",
+    "price": "€155",
     "note": "Steel bracelet · Rose gold option",
     "desc": "Aquanaut case on a steel bracelet instead of the strap — dressier, same silhouette.",
     "collection": "watches",
@@ -1889,11 +1889,6 @@ window.PRODUCTS = [
     "collection": "other",
     "subcategory": "ai-glasses",
     "weight": 0.4,
-    "images": [
-      "img/prod/gal/rayban-meta-g1.jpg",
-      "img/prod/gal/rayban-meta-g3.jpg",
-      "img/prod/gal/rayban-meta-g2.jpg"
-    ],
     "keywords": [
       "rayban",
       "meta",
@@ -1902,19 +1897,14 @@ window.PRODUCTS = [
     ],
     "variants": [
       {
-        "name": "Rayban meta gen2",
-        "price": "€75",
-        "image": "img/prod/var/rayban-meta-rayban-meta-gen2.jpg"
-      },
-      {
-        "name": "Rayban meta gen3",
-        "price": "€90",
-        "image": "img/prod/var/rayban-meta-rayban-meta-gen3.jpg"
-      },
-      {
         "name": "MT5",
         "price": "€60",
         "image": "img/prod/var/rayban-meta-mt5.jpg"
+      },
+      {
+        "name": "Rayban meta gen2",
+        "price": "",
+        "image": ""
       }
     ]
   },
@@ -2186,44 +2176,6 @@ window.PRODUCTS = [
         "name": "partybox 320",
         "price": "€225",
         "image": "img/prod/var/boom-tower-partybox-320.jpg"
-      }
-    ]
-  },
-  {
-    "id": "g-6",
-    "name": "Garmin smart watch",
-    "brand": "Garmin",
-    "price": "€35",
-    "note": "explore nature and daliy routine",
-    "desc": "",
-    "collection": "other",
-    "subcategory": "smart-watch",
-    "weight": 0.35,
-    "images": [
-      "img/prod/gal/g-6-g1.jpg",
-      "img/prod/gal/g-6-g2.jpg",
-      "img/prod/gal/g-6-g3.jpg"
-    ],
-    "variants": [
-      {
-        "name": "Fenix 8-47mm-black",
-        "price": "€35",
-        "image": "img/prod/var/g-6-fenix-8-47mm-black.jpg"
-      },
-      {
-        "name": "Fenix 8-47mm-orange",
-        "price": "€35",
-        "image": "img/prod/var/g-6-fenix-8-47mm-orange.jpg"
-      },
-      {
-        "name": "tactix8-51mm-balck",
-        "price": "€40",
-        "image": "img/prod/var/g-6-tactix8-51mm.jpg"
-      },
-      {
-        "name": "tactix8-51mm-Green",
-        "price": "€40",
-        "image": "img/prod/var/g-6-tactix8-51mm-green.jpg"
       }
     ]
   },
