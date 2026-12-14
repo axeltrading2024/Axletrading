@@ -1859,6 +1859,44 @@ window.PRODUCTS = [
     ]
   },
   {
+    "id": "g-6",
+    "name": "Garmin",
+    "brand": "Garmin",
+    "price": "€35",
+    "note": "explore the nature and daily routine",
+    "desc": "",
+    "collection": "other",
+    "subcategory": "smart-watch",
+    "weight": 0.35,
+    "images": [
+      "img/prod/gal/g-6-g1.jpg",
+      "img/prod/gal/g-6-g2.jpg",
+      "img/prod/gal/g-6-g3.jpg"
+    ],
+    "variants": [
+      {
+        "name": "fenix8-47mm-black",
+        "price": "€35",
+        "image": "img/prod/var/g-6-fenix8-47mm-balck.jpg"
+      },
+      {
+        "name": "fenix8-47mm-orange",
+        "price": "€35",
+        "image": "img/prod/var/g-6-fenix8-47mm-orange.jpg"
+      },
+      {
+        "name": "tactix8-51mm-black",
+        "price": "€40",
+        "image": "img/prod/var/g-6-tactix8-51mm-balck.jpg"
+      },
+      {
+        "name": "tactix8-51mm-green",
+        "price": "€40",
+        "image": "img/prod/var/g-6-tactix8-51mm-green.jpg"
+      }
+    ]
+  },
+  {
     "id": "rayban-meta",
     "name": "Ray-Ban Meta AI Glasses",
     "brand": "Ray-Ban",
@@ -2155,44 +2193,6 @@ window.PRODUCTS = [
         "name": "partybox 320",
         "price": "€225",
         "image": "img/prod/var/boom-tower-partybox-320.jpg"
-      }
-    ]
-  },
-  {
-    "id": "g-6",
-    "name": "Garmin",
-    "brand": "Garmin",
-    "price": "€35",
-    "note": "explore the nature and daily routine",
-    "desc": "",
-    "collection": "other",
-    "subcategory": "smart-watch",
-    "weight": 0.35,
-    "images": [
-      "img/prod/gal/g-6-g1.jpg",
-      "img/prod/gal/g-6-g2.jpg",
-      "img/prod/gal/g-6-g3.jpg"
-    ],
-    "variants": [
-      {
-        "name": "fenix8-47mm-black",
-        "price": "€35",
-        "image": "img/prod/var/g-6-fenix8-47mm-balck.jpg"
-      },
-      {
-        "name": "fenix8-47mm-orange",
-        "price": "€35",
-        "image": "img/prod/var/g-6-fenix8-47mm-orange.jpg"
-      },
-      {
-        "name": "tactix8-51mm-black",
-        "price": "€40",
-        "image": "img/prod/var/g-6-tactix8-51mm-balck.jpg"
-      },
-      {
-        "name": "tactix8-51mm-green",
-        "price": "€40",
-        "image": "img/prod/var/g-6-tactix8-51mm-green.jpg"
       }
     ]
   },
