@@ -4763,7 +4763,7 @@ window.PRODUCTS = [
       {
         "name": "taxtic 8-51mm-green",
         "price": "€40",
-        "image": ""
+        "image": "img/prod/var/g-6-taxtic-8-51mm-green.jpg"
       }
     ]
   }
