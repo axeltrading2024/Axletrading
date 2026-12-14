@@ -4725,7 +4725,7 @@ window.PRODUCTS = [
     ],
     "variants": [
       {
-        "name": "fenix8-47mm-balck",
+        "name": "fenix8-47mm-black",
         "price": "€35",
         "image": "img/prod/var/g-6-fenix8-47mm-balck.jpg"
       },
@@ -4735,7 +4735,7 @@ window.PRODUCTS = [
         "image": "img/prod/var/g-6-fenix8-47mm-orange.jpg"
       },
       {
-        "name": "tactix8-51mm-balck",
+        "name": "tactix8-51mm-black",
         "price": "€40",
         "image": "img/prod/var/g-6-tactix8-51mm-balck.jpg"
       },
