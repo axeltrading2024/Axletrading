@@ -8,7 +8,7 @@
  */
 
 window.SITE_CONFIG = {
-  "brand": "EddySupply",
+  "brand": "Axeltrading",
   "tagline": "Premium quality at factory pricing",
   "contactName": "Eddy",
   "whatsapp": "8615875209571",
@@ -1356,85 +1356,46 @@ window.PRODUCTS = [
     ]
   },
   {
-    "id": "patek-aquanaut",
+    "id": "patek-aquanaut-5167",
     "name": "Patek Philippe Aquanaut Style",
     "brand": "Patek Philippe",
     "price": "€145",
-    "note": "Tropical rubber strap · Steel / Rose gold case",
-    "desc": "Rounded octagonal case on a soft tropical rubber strap — steel or rose gold case, 11 colourways.",
+    "note": "Tropical strap · Steel case",
+    "desc": "Rounded octagonal bezel, embossed dial and a soft tropical strap — the everyday Patek look.",
     "collection": "watches",
     "subcategory": "patek-style",
     "weight": 1,
     "images": [
       "img/prod/gal/patek-aquanaut-5167-g1.jpg",
       "img/prod/gal/patek-aquanaut-5167-g2.jpg",
-      "img/prod/gal/patek-aquanaut-rose-g1.jpg"
+      "img/prod/gal/patek-aquanaut-5167-g3.jpg"
     ],
     "keywords": [
       "patek",
-      "patek philippe",
       "aquanaut",
       "rubber strap",
-      "tropical strap",
-      "rose gold",
-      "steel",
       "luxury watch"
     ],
     "variants": [
       {
-        "name": "Classic · Black",
+        "name": "Black",
         "price": "",
         "image": "img/prod/var/patek-aquanaut-5167-black.jpg"
       },
       {
-        "name": "Classic · Blue",
+        "name": "Blue",
         "price": "",
         "image": "img/prod/var/patek-aquanaut-5167-blue.jpg"
       },
       {
-        "name": "Classic · White",
+        "name": "White",
         "price": "",
         "image": "img/prod/var/patek-aquanaut-5167-white.jpg"
       },
       {
-        "name": "Classic · Pink",
+        "name": "Pink strap",
         "price": "",
         "image": "img/prod/var/patek-aquanaut-5167-pink-strap.jpg"
-      },
-      {
-        "name": "Steel · Green",
-        "price": "",
-        "image": "img/prod/var/patek-aquanaut-rose-steel-green.jpg"
-      },
-      {
-        "name": "Gold · White",
-        "price": "",
-        "image": "img/prod/var/patek-aquanaut-rose-gold-white.jpg"
-      },
-      {
-        "name": "Rose gold · Black",
-        "price": "",
-        "image": "img/prod/var/patek-aquanaut-rose-rose-black.jpg"
-      },
-      {
-        "name": "Steel · Green strap",
-        "price": "",
-        "image": "img/prod/var/patek-aquanaut-rose-steel-black-green.jpg"
-      },
-      {
-        "name": "Rose gold · Brown",
-        "price": "",
-        "image": "img/prod/var/patek-aquanaut-rose-rose-brown.jpg"
-      },
-      {
-        "name": "Rose gold · Blue",
-        "price": "",
-        "image": "img/prod/var/patek-aquanaut-rose-rose-blue.jpg"
-      },
-      {
-        "name": "Steel · Blue",
-        "price": "",
-        "image": "img/prod/var/patek-aquanaut-rose-steel-blue.jpg"
       }
     ]
   },
@@ -1442,7 +1403,7 @@ window.PRODUCTS = [
     "id": "patek-aquanaut-steel",
     "name": "Patek Philippe Aquanaut Steel Bracelet",
     "brand": "Patek Philippe",
-    "price": "€155",
+    "price": "€145",
     "note": "Steel bracelet · Rose gold option",
     "desc": "Aquanaut case on a steel bracelet instead of the strap — dressier, same silhouette.",
     "collection": "watches",
@@ -1489,6 +1450,66 @@ window.PRODUCTS = [
         "name": "Rose gold · Black",
         "price": "",
         "image": "img/prod/var/patek-aquanaut-steel-rose-black.jpg"
+      }
+    ]
+  },
+  {
+    "id": "patek-aquanaut-rose",
+    "name": "Patek Philippe Aquanaut Rose Gold",
+    "brand": "Patek Philippe",
+    "price": "€145",
+    "note": "Rose gold case · Colour strap",
+    "desc": "Rose gold case with matching colour strap — green, brown and blue are the ones customers ask for.",
+    "collection": "watches",
+    "subcategory": "patek-style",
+    "weight": 1,
+    "images": [
+      "img/prod/gal/patek-aquanaut-rose-g1.jpg",
+      "img/prod/gal/patek-aquanaut-rose-g2.jpg",
+      "img/prod/gal/patek-aquanaut-rose-g3.jpg"
+    ],
+    "keywords": [
+      "patek",
+      "aquanaut",
+      "rose gold",
+      "colour strap",
+      "luxury watch"
+    ],
+    "variants": [
+      {
+        "name": "Steel · Green",
+        "price": "",
+        "image": "img/prod/var/patek-aquanaut-rose-steel-green.jpg"
+      },
+      {
+        "name": "Gold · White",
+        "price": "",
+        "image": "img/prod/var/patek-aquanaut-rose-gold-white.jpg"
+      },
+      {
+        "name": "Rose gold · Black",
+        "price": "",
+        "image": "img/prod/var/patek-aquanaut-rose-rose-black.jpg"
+      },
+      {
+        "name": "Steel · Green strap",
+        "price": "",
+        "image": "img/prod/var/patek-aquanaut-rose-steel-black-green.jpg"
+      },
+      {
+        "name": "Rose gold · Brown",
+        "price": "",
+        "image": "img/prod/var/patek-aquanaut-rose-rose-brown.jpg"
+      },
+      {
+        "name": "Rose gold · Blue",
+        "price": "",
+        "image": "img/prod/var/patek-aquanaut-rose-rose-blue.jpg"
+      },
+      {
+        "name": "Steel · Blue",
+        "price": "",
+        "image": "img/prod/var/patek-aquanaut-rose-steel-blue.jpg"
       }
     ]
   },
@@ -4705,6 +4726,44 @@ window.PRODUCTS = [
         "name": "black-white",
         "price": "",
         "image": "img/prod/var/b-3-black-white.jpg"
+      }
+    ]
+  },
+  {
+    "id": "g-6",
+    "name": "Garmin",
+    "brand": "Garmin",
+    "price": "€35",
+    "note": "explore the nature and daily routine",
+    "desc": "",
+    "collection": "other",
+    "subcategory": "smart-watch",
+    "weight": 0.35,
+    "images": [
+      "img/prod/gal/g-6-g1.jpg",
+      "img/prod/gal/g-6-g2.jpg",
+      "img/prod/gal/g-6-g3.jpg"
+    ],
+    "variants": [
+      {
+        "name": "Fenix 8-47mm-black",
+        "price": "€35",
+        "image": "img/prod/var/g-6-fenix-8-47mm-black.jpg"
+      },
+      {
+        "name": "Fenix 8-47mm-orange",
+        "price": "€35",
+        "image": "img/prod/var/g-6-fenix-8-47mm-orange.jpg"
+      },
+      {
+        "name": "taxtic 8-51mm-black",
+        "price": "€40",
+        "image": "img/prod/var/g-6-taxtic-8-51mm-black.jpg"
+      },
+      {
+        "name": "taxtic 8-51mm-green",
+        "price": "€40",
+        "image": ""
       }
     ]
   }
