@@ -1688,7 +1688,7 @@ window.PRODUCTS = [
     ],
     "variants": [
       {
-        "name": "V15 detective",
+        "name": "V15 detect absolute",
         "price": "€160",
         "image": "img/prod/var/dyson-v15-v15-detective.jpg"
       },
