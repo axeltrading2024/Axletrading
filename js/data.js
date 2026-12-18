@@ -1674,7 +1674,7 @@ window.PRODUCTS = [
     "id": "dyson-v15",
     "name": "Dyson V15 detective",
     "brand": "Dyson",
-    "price": "€165",
+    "price": "€160",
     "note": "Cordless · HEPA",
     "desc": "High-torque cordless vacuum with laser dust detection and full-machine HEPA filtration.",
     "collection": "hair-dryers",
@@ -1688,14 +1688,24 @@ window.PRODUCTS = [
     ],
     "variants": [
       {
+        "name": "V15 detective",
+        "price": "€160",
+        "image": "img/prod/var/dyson-v15-v15-detective.jpg"
+      },
+      {
         "name": "V15 submarine",
         "price": "€180",
         "image": "img/prod/var/dyson-v15-v15-submarine.jpg"
       },
       {
-        "name": "V15 detective",
-        "price": "",
-        "image": "img/prod/var/dyson-v15-v15-detective.jpg"
+        "name": "V16 detect absolute",
+        "price": "€165",
+        "image": "img/prod/var/dyson-v15-v16-detect-absolute.jpg"
+      },
+      {
+        "name": "V16 Piston submarine",
+        "price": "€195",
+        "image": "img/prod/var/dyson-v15-v16-detective.jpg"
       }
     ]
   },
