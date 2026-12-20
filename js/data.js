@@ -23,7 +23,7 @@ window.SITE_CONFIG = {
   "greeting": "Hi Eddy! I'd like some information about your products.",
   "inquiryIntro": "Hi Eddy! I'd like a quote for the following:",
   "inquiryOutro": "Please send me pricing, MOQ and shipping details.",
-  "heroBadge": "EddySupply · wholesale supplier",
+  "heroBadge": "wholesale  · dropshipping · Partner program",
   "heroBadgeEs": "EddySupply · proveedor mayorista",
   "heroSingleLine": true,
   "heroTitle": "Premium Quality",
