@@ -27,7 +27,7 @@ window.SITE_CONFIG = {
   "heroBadgeEs": "EddySupply · proveedor mayorista",
   "heroSingleLine": true,
   "heroTitle": "Premium Quality",
-  "heroTitleAccent": "EddySupply",
+  "heroTitleAccent": "Curated Sourcing",
   "heroSubtitle": "Factory pricing—Flexible MOQ—Fast shipping—Friendly support",
   "heroTitleEs": "Calidad Premium",
   "heroTitleAccentEs": "Precio de Fábrica",
