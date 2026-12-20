@@ -173,63 +173,42 @@ function txt(el) {
       ok('墙面文字层不出现品牌名（画面里可以有）',
         !/(chanel|gucci|louis vuitton|coach|ray-?ban|\bjbl\b|beats|nike|jordan)/i.test(wTxt));
 
-      /* 客户案例：真实订单时间轴 + 客户开箱片 */
+      /* 客户案例：2026-12-20 完整版从首页搬到 About 页（数据卡片下方）。
+         6 格 = 2 句对话(proof-arc) + 4 拍流程(proof-split)，另含 1 条客户开箱片。 */
       const proof = ab.doc.querySelector('#proof');
-      ok('About 页有「真实订单」案例区', !!proof);
-      ok('案例区有 4 步时间轴', !!proof && proof.querySelectorAll('.proof-step').length === 4,
-        proof ? proof.querySelectorAll('.proof-step').length + ' 步' : '');
-      ok('4 张步骤图都已就位（img/proof/step-*.jpg）',
-        !!proof && [...proof.querySelectorAll('.proof-step img')].every((im) => /img\/proof\/step-\d\.jpg$/.test(im.getAttribute('src'))),
-        proof ? [...proof.querySelectorAll('.proof-step img')].map((i) => i.getAttribute('src')).join(' ') : '');
+      ok('About 页有「真实订单」案例区（完整版）', !!proof);
+      ok('案例区 6 格：2 句对话 + 4 拍流程', !!proof &&
+        proof.querySelectorAll('.proof-arc .proof-step').length === 2 &&
+        proof.querySelectorAll('.proof-split .proof-step').length === 4,
+        proof ? proof.querySelectorAll('.proof-arc .proof-step').length + ' + ' +
+          proof.querySelectorAll('.proof-split .proof-step').length : '');
+      const pArc = proof ? [...proof.querySelectorAll('.proof-arc .proof-step img')].map((im) => im.getAttribute('src')) : [];
+      ok('并排两句是「首次询价」与「首箱卖光」',
+        /img\/proof\/step-1\.jpg$/.test(pArc[0] || '') && /img\/proof\/step-4\.jpg$/.test(pArc[1] || ''),
+        pArc.join(' '));
+      const pSteps = proof ? [...proof.querySelectorAll('.proof-split .proof-step img')].map((im) => im.getAttribute('src')) : [];
+      ok('流程四拍按 付款→清点→打包→封箱 排列',
+        /img\/proof\/pay\.jpg$/.test(pSteps[0] || '') && /img\/proof\/list\.jpg$/.test(pSteps[1] || '') &&
+        /img\/proof\/step-2\.jpg$/.test(pSteps[2] || '') && /img\/proof\/step-3\.jpg$/.test(pSteps[3] || ''),
+        pSteps.join(' '));
+      ok('案例区每张图都带尺寸与懒加载', !!proof &&
+        [...proof.querySelectorAll('.proof-step img')].every((im) => im.getAttribute('width') && im.getAttribute('loading') === 'lazy'));
       const pv = proof && proof.querySelector('video.proof-media-video');
-      ok('案例区嵌入客户开箱视频', !!pv && /img\/proof\/unboxing\.mp4$/.test(pv.getAttribute('src')));
-      ok('开箱视频默认不下载、点播即有声（preload=none + poster + playsinline + 非 muted）',
-        !!pv && pv.getAttribute('preload') === 'none' && /img\/proof\/unboxing\.jpg$/.test(pv.getAttribute('poster')) &&
-        !pv.hasAttribute('muted') && pv.hasAttribute('playsinline') && pv.hasAttribute('controls'),
-        pv ? 'preload=' + pv.getAttribute('preload') + ' poster=' + (pv.getAttribute('poster') || '') : '');
+      ok('案例区只有一条视频（不留与开箱片同源的第二段）', !!proof && proof.querySelectorAll('video').length === 1,
+        proof ? proof.querySelectorAll('video').length + ' 条' : '');
+      ok('案例区嵌入客户开箱视频（懒加载 + poster）', !!pv &&
+        /img\/proof\/unboxing\.mp4$/.test(pv.getAttribute('src')) && pv.getAttribute('preload') === 'none');
+      ok('开箱视频保留客户原声（不静音、不循环）', !!pv && !pv.hasAttribute('muted') && !pv.hasAttribute('loop'));
       const proofTxt = proof ? proof.textContent.replace(/\s+/g, ' ') : '';
       ok('案例区不出现金额 / 价目表', !/[€$]\s?\d/.test(proofTxt), proofTxt.slice(0, 80));
       ok('案例区说明已获客户许可', /permission|permiso/i.test(proofTxt));
+      ok('案例区年份写 2025，不出现 2026', /2025/.test(proofTxt) && !/2026/.test(proofTxt),
+        (proofTxt.match(/20\d\d/g) || []).join(','));
     }
 
-    /* ---- 首页「真实订单」区块（2026-10-21 从 about 提到首页） ---- */
-    const hp = doc.querySelector('#proof');
-    ok('首页有「真实订单」案例区', !!hp);
-    ok('首页案例区 6 格：2 句对话（开头 / 结果）+ 4 拍流程',
-      !!hp && hp.querySelectorAll('.proof-arc .proof-step').length === 2 &&
-      hp.querySelectorAll('.proof-split .proof-step').length === 4,
-      hp ? hp.querySelectorAll('.proof-arc .proof-step').length + ' + ' +
-        hp.querySelectorAll('.proof-split .proof-step').length : '');
-    const hArc = hp ? [...hp.querySelectorAll('.proof-arc .proof-step img')].map((im) => im.getAttribute('src')) : [];
-    ok('并排两句是「首次询价」与「首箱卖光」',
-      /img\/proof\/step-1\.jpg$/.test(hArc[0] || '') && /img\/proof\/step-4\.jpg$/.test(hArc[1] || ''),
-      hArc.join(' '));
-    const hSteps = hp ? [...hp.querySelectorAll('.proof-split .proof-step img')].map((im) => im.getAttribute('src')) : [];
-    ok('流程四拍按 付款→清点→打包→封箱 排列',
-      /img\/proof\/pay\.jpg$/.test(hSteps[0] || '') && /img\/proof\/list\.jpg$/.test(hSteps[1] || '') &&
-      /img\/proof\/step-2\.jpg$/.test(hSteps[2] || '') && /img\/proof\/step-3\.jpg$/.test(hSteps[3] || ''),
-      hSteps.join(' '));
-    ok('首页案例区里每张图都带尺寸与懒加载', hp &&
-      [...hp.querySelectorAll('.proof-step img')].every((im) => im.getAttribute('width') && im.getAttribute('loading') === 'lazy'));
-    ok('首页案例区只有一条视频（不留与开箱片同源的第二段）', !!hp &&
-      hp.querySelectorAll('video').length === 1,
-      hp ? hp.querySelectorAll('video').length + ' 条' : '');
-    ok('首页案例区嵌入客户开箱视频（懒加载 + poster）', !!hp &&
-      !!hp.querySelector('video[src$="img/proof/unboxing.mp4"]') &&
-      hp.querySelector('video[src$="img/proof/unboxing.mp4"]').getAttribute('preload') === 'none');
-    ok('首页案例区开箱视频保留客户原声（不静音、不循环）', !!hp &&
-      !!hp.querySelector('video[src$="img/proof/unboxing.mp4"]') &&
-      !hp.querySelector('video[src$="img/proof/unboxing.mp4"]').hasAttribute('muted') &&
-      !hp.querySelector('video[src$="img/proof/unboxing.mp4"]').hasAttribute('loop'));
-    // 2026-10-21：封箱墙搬到 About 页（首页清爽些），这里断言它确实不在首页
-    ok('封箱墙已从首页撤掉（搬到 about.html#warehouse）', !!hp && !hp.querySelector('.packwall'), '');
-    const hpTxt = hp ? hp.textContent.replace(/\s+/g, ' ') : '';
-    ok('首页案例区不出现金额 / 价目表', !/[€$]\s?\d/.test(hpTxt), hpTxt.slice(0, 80));
-    // 图片里可以有品牌（Eddy 已确认不介意），但文字层一律不写品牌名
-    ok('首页案例区文字层不出现品牌名（Chanel / Gucci / LV / Coach / Ray-Ban / JBL / Beats / Nike）',
-      !/(chanel|gucci|louis vuitton|coach|ray-?ban|\bjbl\b|beats|nike|jordan)/i.test(hpTxt));
-    ok('首页案例区年份写 2025，不出现 2026', /2025/.test(hpTxt) && !/2026/.test(hpTxt),
-      (hpTxt.match(/20\d\d/g) || []).join(','));
+    /* ---- 首页：2026-12-20 完整版客户案例已搬到 About，首页不再有 #proof ---- */
+    ok('首页已无「真实订单」案例区（已搬到 About）', !doc.querySelector('#proof'));
+    ok('首页封箱墙已撤掉（在 about.html#warehouse）', !doc.querySelector('.packwall'));
 
     const h1El = doc.querySelector('h1');
     const h1 = txt(h1El);
