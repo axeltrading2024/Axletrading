@@ -5554,3 +5554,39 @@ body.ask-lock .ask-tab {
   .partner-band .pb-inner { padding: 24px 22px; }
   .partner-band .pb-btn { width: 100%; justify-content: center; }
 }
+
+/* ============================================================
+ *  首页首屏整合：Popular 改「纯图片卡」（2026-12-20 定稿）
+ *  - 只展示产品图 + POPULAR/Video/styles 角标，去掉品牌/名称/价格/卖点/加购按钮
+ *  - 理由：首页固定价与询价报价易混淆；纯图更干净、显示质量高
+ *  - 图片区本身是 <a href="product.html?id=...">，点图直达产品页下单/询价
+ *  - 严格只用首页作用域 body[data-page="home"]，其他页面卡片完全不受影响
+ *  - DOM / 轮播 JS / i18n 不变
+ * ============================================================ */
+body[data-page="home"] .hero-inner { padding-top: 32px; padding-bottom: 12px; }
+body[data-page="home"] .hero-sub { margin-top: 10px; }
+body[data-page="home"] .hero-strip { margin-top: 16px; }
+body[data-page="home"] .hero-strip-item { height: 64px; }
+body[data-page="home"] #popular { padding-top: 12px; }
+body[data-page="home"] #popular .section-head { margin-bottom: 14px; }
+
+/* 纯图片卡：隐藏文字区，图片区改近正方形大图（原图 800×800，减少 contain 留白），整卡即一个图片链接 */
+body[data-page="home"] #popular .product-card .body { display: none; }
+body[data-page="home"] #popular .product-card .thumb {
+  aspect-ratio: 1.1 / 1;
+  height: auto;
+  padding: 10px;
+}
+body[data-page="home"] #popular .product-card .thumb img {
+  object-fit: contain;
+}
+
+@media (max-width: 639px) {
+  body[data-page="home"] .hero-inner { padding-top: 24px; padding-bottom: 8px; }
+  body[data-page="home"] .hero-sub { margin-top: 8px; }
+  body[data-page="home"] .hero-strip { margin-top: 12px; }
+  body[data-page="home"] .hero-strip-item { height: 56px; width: 84px; }
+  body[data-page="home"] #popular { padding-top: 10px; }
+  body[data-page="home"] #popular .section-head { margin-bottom: 12px; }
+  body[data-page="home"] #popular .product-card .thumb { aspect-ratio: 1 / 1; padding: 8px; }
+}

@@ -215,8 +215,6 @@
     hero_strip_what: { en: 'What we ship', es: 'Lo que enviamos' , fr: 'Ce que nous expédions' },
     hero_strip_collections: { en: '{n} collections · 1000+ products', es: '{n} colecciones · 1000+ productos' , fr: '{n} collections · plus de 1000 produits' },
     home_most_asked: { en: 'Most asked', es: 'Lo más pedido' , fr: 'Les plus demandés' },
-    home_popular_sub: { en: 'The ones customers ask about the most on WhatsApp.',
-                          es: 'Los que más nos piden por WhatsApp.' , fr: 'Ce que nos clients nous demandent le plus sur WhatsApp.' },
     home_explore: { en: 'Explore', es: 'Explora' , fr: 'Explorer' },
     home_browse_title: { en: '9 Collections', es: '9 Colecciones' , fr: '9 Collections' },
     home_who: { en: 'Who we are', es: 'Quiénes somos' , fr: 'Qui nous sommes' },
