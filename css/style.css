@@ -5589,6 +5589,13 @@ body[data-page="home"] .hero-inner {
   padding-top: 20px;
   padding-bottom: 12px;
 }
+/* hero-inner 改 flex 后，带 margin-inline:auto 的子项会塌缩成内容宽度，
+   搜索框从 576px 缩到 300px、副标题从 576px 缩到 516px，与标题比例失调。
+   显式 width:100% 恢复原始宽度（max-width 仍生效），修复比例失调。 */
+body[data-page="home"] .hero-inner > .search-shell { width: 100%; }
+body[data-page="home"] .hero-inner > .hero-sub { width: 100%; }
+/* 同理 badge 原为 inline-flex 小胶囊，flex column 下被撑满整行，align-self:center 恢复内容宽度并居中 */
+body[data-page="home"] .hero-inner > .hero-badge { align-self: center; }
 body[data-page="home"] .hero-sub { margin-top: 10px; }
 body[data-page="home"] .hero-strip { margin-top: 16px; }
 body[data-page="home"] .hero-strip-item { height: 64px; }
