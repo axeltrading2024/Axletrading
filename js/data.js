@@ -15,7 +15,7 @@ window.SITE_CONFIG = {
   "whatsappDisplay": "+86 158 7520 9571",
   "whatsappInquiry": "8615875209571",
   "whatsappInquiryDisplay": "+86 158 7520 9571",
-  "contactEmail": "axeltrading@163.com",
+  "contactEmail": "eddysupply@163.com",
   "phoneBackup": "+49 152 2490 1963",
   "tradePayment": "T/T · Alipay · USDT · Western Union · Remitly",
   "tradeShipping": "Express 8–10 days · sea 20 kg+ · DDP US/Europe, DAP elsewhere",
