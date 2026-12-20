@@ -28,7 +28,7 @@ window.SITE_CONFIG = {
   "heroSingleLine": true,
   "heroTitle": "Premium Quality",
   "heroTitleAccent": "EddySupply",
-  "heroSubtitle": "Premium quality at factory pricing — flexible MOQ, tiered pricing, fast shipping",
+  "heroSubtitle": "Premium quality at factory pricing — flexible MOQ, tiered pricing, fast shipping!",
   "heroTitleEs": "Calidad Premium",
   "heroTitleAccentEs": "Precio de Fábrica",
   "heroSubtitleEs": "Calidad premium a precio de fábrica — MOQ flexible, precios escalonados, envío rápido y cotización por WhatsApp en 24 horas.",
