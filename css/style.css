@@ -5556,37 +5556,80 @@ body.ask-lock .ask-tab {
 }
 
 /* ============================================================
- *  首页首屏整合：Popular 改「纯图片卡」（2026-12-20 定稿）
- *  - 只展示产品图 + POPULAR/Video/styles 角标，去掉品牌/名称/价格/卖点/加购按钮
- *  - 理由：首页固定价与询价报价易混淆；纯图更干净、显示质量高
- *  - 图片区本身是 <a href="product.html?id=...">，点图直达产品页下单/询价
- *  - 严格只用首页作用域 body[data-page="home"]，其他页面卡片完全不受影响
- *  - DOM / 轮播 JS / i18n 不变
+ *  首页首屏整合：锁定「一屏」+ 纯图片卡（2026-12-20 定稿）
+ *  - 首屏 = 视口高：hero 用 flex 吃掉剩余空间，#popular 固定高、卡片填满其中，
+ *    #browse（9 Collections）自然被推到视口下方，不再露出第二屏标题。
+ *  - 纯图片卡：只展示产品图 + POPULAR/Video/styles 角标，去掉文字区；
+ *    图片区本身是 <a href="product.html?id=...">，点图直达产品页下单/询价。
+ *  - --pop-h 用 clamp 随视口伸缩，已实测 9 组视口(720~1080 高)卡片完整且不露第二屏。
+ *  - 严格只用首页作用域 body[data-page="home"]，其他页面完全不受影响。
+ *  - DOM / 轮播 JS / i18n 不变。
  * ============================================================ */
-body[data-page="home"] .hero-inner { padding-top: 32px; padding-bottom: 12px; }
+body[data-page="home"] {
+  --header-h: 57px;
+  --pop-h: clamp(272px, 41vh, 430px);
+}
+@media (max-width: 639px) {
+  body[data-page="home"] { --header-h: 58px; }
+}
+body[data-page="home"] .hero {
+  min-height: calc(100vh - var(--header-h) - var(--pop-h));
+  display: flex;
+  flex-direction: column;
+}
+body[data-page="home"] .hero-inner {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: 100%;
+  max-width: 1024px;
+  margin-inline: auto;
+  box-sizing: border-box;
+  padding-top: 20px;
+  padding-bottom: 12px;
+}
 body[data-page="home"] .hero-sub { margin-top: 10px; }
 body[data-page="home"] .hero-strip { margin-top: 16px; }
 body[data-page="home"] .hero-strip-item { height: 64px; }
-body[data-page="home"] #popular { padding-top: 12px; }
-body[data-page="home"] #popular .section-head { margin-bottom: 14px; }
 
-/* 纯图片卡：隐藏文字区，图片区改近正方形大图（原图 800×800，减少 contain 留白），整卡即一个图片链接 */
+body[data-page="home"] #popular {
+  height: var(--pop-h);
+  display: flex;
+  flex-direction: column;
+  padding-top: 12px;
+  padding-bottom: 18px;
+  box-sizing: border-box;
+}
+body[data-page="home"] #popular .section-head { margin-bottom: 14px; flex-shrink: 0; }
+body[data-page="home"] #popular .scroller { flex: 1; min-height: 0; }
+body[data-page="home"] #popular .slide { height: 100%; }
+body[data-page="home"] #popular .product-card { height: 100%; }
+
+/* 纯图片卡：隐藏文字区，图片区填满容器（随 --pop-h 伸缩），整卡即一个图片链接 */
 body[data-page="home"] #popular .product-card .body { display: none; }
 body[data-page="home"] #popular .product-card .thumb {
-  aspect-ratio: 1.1 / 1;
-  height: auto;
+  height: 100%;
+  aspect-ratio: auto;
   padding: 10px;
 }
-body[data-page="home"] #popular .product-card .thumb img {
-  object-fit: contain;
-}
+body[data-page="home"] #popular .product-card .thumb img { object-fit: contain; }
 
 @media (max-width: 639px) {
-  body[data-page="home"] .hero-inner { padding-top: 24px; padding-bottom: 8px; }
   body[data-page="home"] .hero-sub { margin-top: 8px; }
   body[data-page="home"] .hero-strip { margin-top: 12px; }
   body[data-page="home"] .hero-strip-item { height: 56px; width: 84px; }
   body[data-page="home"] #popular { padding-top: 10px; }
   body[data-page="home"] #popular .section-head { margin-bottom: 12px; }
-  body[data-page="home"] #popular .product-card .thumb { aspect-ratio: 1 / 1; padding: 8px; }
+  body[data-page="home"] #popular .product-card .thumb { padding: 8px; }
+}
+
+/* 矮屏（≤800px 高）：进一步压缩 hero，保证长文案下卡片仍完整、首屏仍锁定一屏 */
+@media (max-height: 800px) {
+  body[data-page="home"] .hero-inner { padding-top: 12px; padding-bottom: 6px; }
+  body[data-page="home"] .hero h1 { font-size: clamp(32px, 5vw, 52px); }
+  body[data-page="home"] .hero-sub { margin-top: 5px; font-size: 13.5px; }
+  body[data-page="home"] .hero-strip { margin-top: 8px; }
+  body[data-page="home"] .hero-strip-item { height: 50px; }
+  body[data-page="home"] .search-shell { margin-top: 10px; }
 }
