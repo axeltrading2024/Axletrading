@@ -15,7 +15,7 @@ window.SITE_CONFIG = {
   "whatsappDisplay": "+86 158 7520 9571",
   "whatsappInquiry": "8615875209571",
   "whatsappInquiryDisplay": "+86 158 7520 9571",
-  "contactEmail": "eddysupply@163.com",
+  "contactEmail": "axeltrading@163.com",
   "phoneBackup": "+49 152 2490 1963",
   "tradePayment": "T/T · Alipay · USDT · Western Union · Remitly",
   "tradeShipping": "Express 8–10 days · sea 20 kg+ · DDP US/Europe, DAP elsewhere",
@@ -23,12 +23,12 @@ window.SITE_CONFIG = {
   "greeting": "Hi Eddy! I'd like some information about your products.",
   "inquiryIntro": "Hi Eddy! I'd like a quote for the following:",
   "inquiryOutro": "Please send me pricing, MOQ and shipping details.",
-  "heroBadge": "wholesale  · dropshipping · Partner program",
+  "heroBadge": "EddySupply · wholesale supplier",
   "heroBadgeEs": "EddySupply · proveedor mayorista",
   "heroSingleLine": true,
   "heroTitle": "Premium Quality",
-  "heroTitleAccent": "Curated Sourcing",
-  "heroSubtitle": "Factory pricing—Flexible MOQ—Fast shipping—Friendly support",
+  "heroTitleAccent": "Factory Pricing",
+  "heroSubtitle": "Premium quality at factory pricing — flexible MOQ, tiered pricing, fast shipping, and a quote on WhatsApp within 24 hours.",
   "heroTitleEs": "Calidad Premium",
   "heroTitleAccentEs": "Precio de Fábrica",
   "heroSubtitleEs": "Calidad premium a precio de fábrica — MOQ flexible, precios escalonados, envío rápido y cotización por WhatsApp en 24 horas.",
@@ -36,7 +36,7 @@ window.SITE_CONFIG = {
   "heroTitleFr": "Qualité Premium",
   "heroTitleAccentFr": "Prix d’Usine",
   "heroSubtitleFr": "Qualité premium au prix d’usine — MOQ flexible, tarifs par volume, expédition rapide et devis sur WhatsApp sous 24 heures.",
-  "searchPlaceholder": "search product,brand,category...",
+  "searchPlaceholder": "Search product, brand, category…",
   "searchPlaceholderEs": "Busca producto, marca o categoría…",
   "searchPlaceholderFr": "Rechercher produit, marque, catégorie…",
   "seoDescription": "Discover wholesale electronics, perfumes, watches and accessories from EddySupply — then order in one tap on WhatsApp."
@@ -1674,7 +1674,7 @@ window.PRODUCTS = [
     "id": "dyson-v15",
     "name": "Dyson V15 detective",
     "brand": "Dyson",
-    "price": "€160",
+    "price": "€165",
     "note": "Cordless · HEPA",
     "desc": "High-torque cordless vacuum with laser dust detection and full-machine HEPA filtration.",
     "collection": "hair-dryers",
@@ -1688,24 +1688,14 @@ window.PRODUCTS = [
     ],
     "variants": [
       {
-        "name": "V15 detect absolute",
-        "price": "€160",
-        "image": "img/prod/var/dyson-v15-v15-detective.jpg"
-      },
-      {
         "name": "V15 submarine",
         "price": "€180",
         "image": "img/prod/var/dyson-v15-v15-submarine.jpg"
       },
       {
-        "name": "V16 detect absolute",
-        "price": "€165",
-        "image": "img/prod/var/dyson-v15-v16-detect-absolute.jpg"
-      },
-      {
-        "name": "V16 Piston submarine",
-        "price": "€195",
-        "image": "img/prod/var/dyson-v15-v16-detective.jpg"
+        "name": "V15 detective",
+        "price": "",
+        "image": "img/prod/var/dyson-v15-v15-detective.jpg"
       }
     ]
   },
@@ -1869,44 +1859,6 @@ window.PRODUCTS = [
     ]
   },
   {
-    "id": "g-6",
-    "name": "Garmin",
-    "brand": "Garmin",
-    "price": "€35",
-    "note": "explore the nature and daily routine",
-    "desc": "",
-    "collection": "other",
-    "subcategory": "smart-watch",
-    "weight": 0.35,
-    "images": [
-      "img/prod/gal/g-6-g1.jpg",
-      "img/prod/gal/g-6-g2.jpg",
-      "img/prod/gal/g-6-g3.jpg"
-    ],
-    "variants": [
-      {
-        "name": "fenix8-47mm-black",
-        "price": "€35",
-        "image": "img/prod/var/g-6-fenix8-47mm-balck.jpg"
-      },
-      {
-        "name": "fenix8-47mm-orange",
-        "price": "€35",
-        "image": "img/prod/var/g-6-fenix8-47mm-orange.jpg"
-      },
-      {
-        "name": "tactix8-51mm-black",
-        "price": "€40",
-        "image": "img/prod/var/g-6-tactix8-51mm-balck.jpg"
-      },
-      {
-        "name": "tactix8-51mm-green",
-        "price": "€40",
-        "image": "img/prod/var/g-6-tactix8-51mm-green.jpg"
-      }
-    ]
-  },
-  {
     "id": "rayban-meta",
     "name": "Ray-Ban Meta AI Glasses",
     "brand": "Ray-Ban",
@@ -1916,11 +1868,6 @@ window.PRODUCTS = [
     "collection": "other",
     "subcategory": "ai-glasses",
     "weight": 0.4,
-    "images": [
-      "img/prod/gal/rayban-meta-g1.jpg",
-      "img/prod/gal/rayban-meta-g2.jpg",
-      "img/prod/gal/rayban-meta-g3.jpg"
-    ],
     "keywords": [
       "rayban",
       "meta",
@@ -1929,19 +1876,14 @@ window.PRODUCTS = [
     ],
     "variants": [
       {
-        "name": "Rayban meta gen2",
-        "price": "€75",
-        "image": "img/prod/var/rayban-meta-rayban-meta-gen2.jpg"
-      },
-      {
-        "name": "Rayban meta gen3",
-        "price": "€90",
-        "image": "img/prod/var/rayban-meta-rayban-meta-gen3.jpg"
-      },
-      {
         "name": "MT5",
         "price": "€60",
         "image": "img/prod/var/rayban-meta-mt5.jpg"
+      },
+      {
+        "name": "Rayban meta gen2",
+        "price": "",
+        "image": ""
       }
     ]
   },
@@ -4765,6 +4707,44 @@ window.PRODUCTS = [
         "image": "img/prod/var/b-3-black-white.jpg"
       }
     ]
+  },
+  {
+    "id": "g-6",
+    "name": "Garmin",
+    "brand": "Garmin",
+    "price": "€35",
+    "note": "explore the nature and daily routine",
+    "desc": "",
+    "collection": "other",
+    "subcategory": "smart-watch",
+    "weight": 0.35,
+    "images": [
+      "img/prod/gal/g-6-g1.jpg",
+      "img/prod/gal/g-6-g2.jpg",
+      "img/prod/gal/g-6-g3.jpg"
+    ],
+    "variants": [
+      {
+        "name": "fenix8-47mm-black",
+        "price": "€35",
+        "image": "img/prod/var/g-6-fenix8-47mm-balck.jpg"
+      },
+      {
+        "name": "fenix8-47mm-orange",
+        "price": "€35",
+        "image": "img/prod/var/g-6-fenix8-47mm-orange.jpg"
+      },
+      {
+        "name": "tactix8-51mm-black",
+        "price": "€40",
+        "image": "img/prod/var/g-6-tactix8-51mm-balck.jpg"
+      },
+      {
+        "name": "tactix8-51mm-green",
+        "price": "€40",
+        "image": "img/prod/var/g-6-tactix8-51mm-green.jpg"
+      }
+    ]
   }
 ];
 
@@ -4783,10 +4763,16 @@ window.SHIPPING_RATES = {
   roundKg: 1,
   zones: [
     {
-      id: "NA", en: "North America (US · CA · MX)", es: "Norteamérica (EE. UU. · CA · MX)",
-      base: 40, perKg: 15, currency: "USD",
+      id: "US", en: "United States & Mexico", es: "EE. UU. y México",
+      base: 40, perKg: 25, currency: "USD",
       transit: { en: "7–12 business days", es: "7–12 días hábiles" },
-      countries: ["US", "CA", "MX"]
+      countries: ["US", "MX"]
+    },
+    {
+      id: "CA", en: "Canada", es: "Canadá",
+      base: 40, perKg: 20, currency: "USD",
+      transit: { en: "7–12 business days", es: "7–12 días hábiles" },
+      countries: ["CA"]
     },
     {
       id: "EU", en: "Europe (EU · UK · NO · SE · DK)", es: "Europa (UE · Reino Unido · NO · SE · DK)",

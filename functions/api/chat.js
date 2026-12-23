@@ -31,7 +31,7 @@ SHIPPING: Worldwide. Freight = first-kg rate + per-kg rate on chargeable weight 
 - Express air (DHL/UPS/FedEx): ~8–10 working days
 - Perfumes & battery items: dedicated sensitive-goods line ~18–22 days
 - Sea freight: from 20 kg, ~50 days, lowest $/kg
-Rates: Europe €30 first kg + €10/kg · North America $40 + $15/kg · Australia & NZ $30 + $10/kg · other destinations quoted per shipment.
+Rates: Europe €30 first kg + €10/kg · United States & Mexico $40 first kg + $25/kg · Canada $40 first kg + $20/kg · Australia & NZ $30 + $10/kg · other destinations quoted per shipment.
 Duties: DDP to US & Europe (we clear, invoice = landed price); elsewhere DAP (buyer pays duties). In-stock ships 24–48h after payment. Transit times are carrier estimates, not guaranteed.
 
 PAYMENT: T/T bank transfer (bulk, formal invoice); Alipay (small/repeat orders); USDT / Western Union / Remitly (fast, good for samples). Pay only to the account printed on the invoice. Production/picking starts after payment clears.
