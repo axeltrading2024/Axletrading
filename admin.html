@@ -8,7 +8,7 @@
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' data-page-node-id="t6XAGsRWkKEXlbLtVOx2r6"><rect width='32' height='32' rx='8' fill='%231a1a1a' data-page-node-id="7AgeebvZf8DrIh6FxdMtFh"/><text x='16' y='23' font-family='Georgia,serif' font-size='20' fill='white' text-anchor='middle' data-page-node-id="Z2BW1XHCIDr1WeGjhy5CDb">E</text></svg>">
   <link rel="stylesheet" href="css/fonts.css" data-page-node-id="vHiajpwZa7NVHWkWxzIyCr">
   <link rel="stylesheet" href="css/style.css" data-page-node-id="M3GIMG63aRn01JIZh69XkL">
-  <link rel="stylesheet" href="css/admin.css?v=20261210a" data-page-node-id="nYYnyNwGucAWRVklHVDzz8">
+  <link rel="stylesheet" href="css/admin.css?v=20261223a" data-page-node-id="nYYnyNwGucAWRVklHVDzz8">
 </head>
 <body class="admin-body" data-page-node-id="0baWuAdflBIfniqUXGhVrM">
 
@@ -104,6 +104,14 @@
       </div>
 
       <div class="leads-filters" data-quotes-filters></div>
+
+      <div class="quotes-age-legend">
+        <span>新旧订单</span>
+        <i class="q-age-dot q-age-0"></i>今天
+        <i class="q-age-dot q-age-1"></i>昨天
+        <i class="q-age-dot q-age-2"></i>前天
+        <em>三天以前为白色</em>
+      </div>
 
       <div class="leads-list" data-quotes-list>
         <p class="leads-empty">还没有连接。填好口令点「连接并刷新」。</p>
@@ -2529,7 +2537,7 @@
   'use strict';
 
   var KEY = 'edsup_leads_key';   /* 和客户留言共用一个口令，填一次两处都通 */
-  var PAGE = 20;
+  var PAGE = 10;
   var STATUSES = [
     ['new', '新清单'],
     ['quoted', '已报价'],
@@ -2587,6 +2595,18 @@
     var p = function (n) { return n < 10 ? '0' + n : '' + n; };
     return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + ' ' +
       p(d.getHours()) + ':' + p(d.getMinutes());
+  }
+
+  /* 最近三日按浏览器本地日期分档：0=今天 1=昨天 2=前天，三天以前不着色 */
+  function ageClass(iso) {
+    if (!iso) return '';
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return '';
+    var now = new Date();
+    var today = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+    var thatDay = new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
+    var diff = Math.round((today - thatDay) / 86400000);
+    return diff >= 0 && diff <= 2 ? ' q-age-' + diff : '';
   }
 
   function parseItems(row) {
@@ -2824,7 +2844,7 @@
             cLabel(r.commission_status) + '</p>'
           : '');
 
-      html += '<article class="lead quote-card" data-quote-card="' + r.id + '">' +
+      html += '<article class="lead quote-card' + ageClass(r.created_at) + '" data-quote-card="' + r.id + '">' +
         '<div class="lead-top">' +
           '<span class="lead-time">#' + r.id + ' · ' + esc(fmtTime(r.created_at)) + '</span>' +
           '<span class="lead-state lead-state-' + esc(r.status) + '">' + esc(LABEL[r.status] || r.status) + '</span>' +

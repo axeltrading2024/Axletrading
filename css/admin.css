@@ -865,6 +865,37 @@
 .qkpi.is-hot b { color: #a35a00; }
 .qkpi.is-win b { color: #17703a; }
 
+/* 报价单双列：只作用于报价单容器，客户留言列表共用 .leads-list 不受影响 */
+[data-quotes-list] {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+}
+
+@media (max-width: 900px) {
+  [data-quotes-list] { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* 最近三日三色：4px 左边框 + 极淡底色，状态胶囊语义保持不变 */
+.quote-card.q-age-0 { border-left: 4px solid #e5635b; background: #fff8f7; }
+.quote-card.q-age-1 { border-left: 4px solid #e5a039; background: #fffbf3; }
+.quote-card.q-age-2 { border-left: 4px solid #4e9bd8; background: #f5faff; }
+
+.quotes-age-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 0 14px 12px;
+  font-size: 11.5px;
+  color: var(--muted-foreground);
+}
+.quotes-age-legend span { font-weight: 600; margin-right: 2px; }
+.quotes-age-legend em { font-style: normal; opacity: .7; margin-left: 4px; }
+.q-age-dot { display: inline-block; width: 9px; height: 9px; border-radius: 3px; margin-left: 6px; }
+.q-age-dot.q-age-0 { background: #e5635b; }
+.q-age-dot.q-age-1 { background: #e5a039; }
+.q-age-dot.q-age-2 { background: #4e9bd8; }
+
 .quote-card { position: relative; }
 
 .qhead {
