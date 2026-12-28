@@ -4771,22 +4771,24 @@ window.PRODUCTS = [
 window.SHIPPING_RATES = {
   divisor: 6000,
   roundKg: 1,
+  /* 旺季（含首尾，按北京时间 UTC+8）：perKg；其余月份：offPerKg（未配置则沿用 perKg） */
+  peakSeason: { from: "10-01", to: "12-30" },
   zones: [
     {
       id: "US", en: "United States & Mexico", es: "EE. UU. y México",
-      base: 40, perKg: 25, currency: "USD",
+      base: 40, perKg: 25, offPerKg: 18, currency: "USD",
       transit: { en: "7–12 business days", es: "7–12 días hábiles" },
       countries: ["US", "MX"]
     },
     {
       id: "CA", en: "Canada", es: "Canadá",
-      base: 40, perKg: 20, currency: "USD",
+      base: 40, perKg: 20, offPerKg: 15, currency: "USD",
       transit: { en: "7–12 business days", es: "7–12 días hábiles" },
       countries: ["CA"]
     },
     {
       id: "EU", en: "Europe (EU · UK · NO · SE · DK)", es: "Europa (UE · Reino Unido · NO · SE · DK)",
-      base: 30, perKg: 10, currency: "EUR",
+      base: 30, perKg: 12, offPerKg: 10, currency: "EUR",
       transit: { en: "5–8 business days", es: "5–8 días hábiles" },
       countries: ["GB", "DE", "FR", "ES", "IT", "NL", "BE", "AT", "SE", "NO", "DK",
                   "FI", "IE", "PT", "PL", "CZ", "GR", "HU", "RO", "TR"]
@@ -4804,11 +4806,34 @@ window.SHIPPING_RATES = {
 
 window.TIER_PRICING = {
   enabled: true,
+  /* 默认阶梯：香水 / 手表 / 包包 / 家电 以外的品类沿用这套（暂不动） */
   tiers: [
     { min: 1,   max: 99,  factor: 1.00 },
     { min: 100, max: 499, factor: 0.95 },
     { min: 500, max: null, factor: 0.90 }
-  ]
+  ],
+  /* 2026-12-28 Eddy 定：香水 / 手表 / 包包 / 家电 改用四档阶梯
+     1–11 原价 · 12–47 −10% · 48–143 −15% · 144+ −20% */
+  sets: {
+    fourTier: [
+      { min: 1,   max: 11,  factor: 1.00 },
+      { min: 12,  max: 47,  factor: 0.90 },
+      { min: 48,  max: 143, factor: 0.85 },
+      { min: 144, max: null, factor: 0.80 }
+    ]
+  },
+  /* 按分类挂四档：香水 perfumes、手表 watches、家电 hair-dryers */
+  collectionSets: {
+    perfumes: "fourTier",
+    watches: "fourTier",
+    "hair-dryers": "fourTier"
+  },
+  /* 包包挂在 Fashion Accessories(sunglasses) 下，和墨镜、腰带混卖，只能按商品 id 单独指定 */
+  productSets: {
+    "g": "fourTier", "l": "fourTier", "g-2": "fourTier", "l-5": "fourTier", "p-3": "fourTier",
+    "chanel-bag": "fourTier", "coach-bag": "fourTier", "goyard-bag": "fourTier",
+    "herm-s-bag": "fourTier", "louis-vuitton-bag": "fourTier", "prada-bag": "fourTier", "b-3": "fourTier"
+  }
 };
 
 window.FX_RATES = {

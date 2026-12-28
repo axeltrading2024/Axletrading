@@ -125,23 +125,25 @@
    * 但购物车/报价/付款此前仍按原价×数量算，口径不一致。
    * 这里把「按数量取折后单价」收敛成单一函数，所有合计/明细都走它，
    * 避免每个地方各写一遍、再次出现「看得见算不着」。
-   * TIER_PRICING 由 data.js 提供；关闭(enabled:false)时 factor=1 等价原价。 */
+   * TIER_PRICING 由 data.js 提供；关闭(enabled:false)时 factor=1 等价原价。
+   * 2026-12-28：阶梯按商品走 —— 每个函数都带可选 pid（商品 id）；
+   * 香水/手表/包包/家电走 TIER_PRICING.sets.fourTier，其余品类仍走默认 tiers。 */
 
   /** 折后单价（数值）。价格无法解析返回 null；未达阶梯档返回原价 */
-  function unitPriceNum(priceStr, qty) {
-    var r = tierCalc(priceStr, qty);
+  function unitPriceNum(priceStr, qty, pid) {
+    var r = tierCalc(priceStr, qty, pid);
     return r.noPrice ? null : r.unit;
   }
 
   /** 折后行合计（数值）= 折后单价 × 数量；价格无法解析返回 null */
-  function lineTotalNum(priceStr, qty) {
-    var r = tierCalc(priceStr, qty);
+  function lineTotalNum(priceStr, qty, pid) {
+    var r = tierCalc(priceStr, qty, pid);
     return r.noPrice ? null : r.total;
   }
 
   /** 该数量是否享受折扣（factor<1）*/
-  function hasVolumeDiscount(priceStr, qty) {
-    var r = tierCalc(priceStr, qty);
+  function hasVolumeDiscount(priceStr, qty, pid) {
+    var r = tierCalc(priceStr, qty, pid);
     return !r.noPrice && r.factor < 1;
   }
 
@@ -480,7 +482,7 @@
       var symbol = '';
       var sum = 0;
       this.items.forEach(function (it) {
-        var line = lineTotalNum(it.price, it.qty);   // 阶梯折后行合计
+        var line = lineTotalNum(it.price, it.qty, it.id);   // 阶梯折后行合计
         if (line === null) return;
         if (!symbol) symbol = priceSymbol(it.price);
         sum += line;
@@ -527,7 +529,7 @@
             '<p class="note">' + esc(p.note) + '</p>' +
           '</div>' +
           '<button type="button" class="add btn btn-sm btn-outline add-btn" data-add="' + esc(p.id) + '">' +
-            '<span class="ico">' + ICON.plus + '</span><span class="lbl" data-i18n="add_to_inquiry">Add to Inquiry</span>' +
+            '<span class="ico">' + ICON.plus + '</span><span class="lbl" data-i18n="add_to_inquiry">Add to Cart</span>' +
           '</button>' +
         '</div>' +
       '</article>';
@@ -616,8 +618,8 @@
               ICON.search +
             '</button>' +
             '<span class="lang-switch" data-lang-switch></span>' +
-            '<button type="button" class="inquiry-toggle" data-open-inquiry aria-label="Open inquiry list">' +
-              '<span class="inq-ico">' + ICON.basket + '</span><span class="inq-label" data-i18n="inquiry">Inquiry</span><span class="inquiry-count" data-inquiry-count>0</span>' +
+            '<button type="button" class="inquiry-toggle" data-open-inquiry aria-label="Open cart">' +
+              '<span class="inq-ico">' + ICON.basket + '</span><span class="inq-label" data-i18n="inquiry">Cart</span><span class="inquiry-count" data-inquiry-count>0</span>' +
             '</button>' +
             '<button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu">' +
               ICON.menu +
@@ -653,7 +655,7 @@
       '<aside class="drawer" data-drawer aria-hidden="true">' +
         '<div class="drawer-head">' +
           '<div>' +
-            '<h2 data-i18n="drawer_title">Inquiry list</h2>' +
+            '<h2 data-i18n="drawer_title">Shopping Cart</h2>' +
             '<div class="count-row">' +
               '<p class="count" data-drawer-count>0 items</p>' +
               '<p class="est-wt" data-drawer-est-wt hidden></p>' +
@@ -683,7 +685,7 @@
       '<aside class="inquiry-panel" data-inquiry-panel aria-hidden="true">' +
         '<div class="inquiry-panel-head">' +
           '<div>' +
-            '<h2 data-i18n="inquiry_title">Inquiry</h2>' +
+            '<h2 data-i18n="inquiry_title">Request a quote</h2>' +
             '<p class="count" data-i18n="inquiry_sub">Tell us what you need — we reply within 24h.</p>' +
           '</div>' +
           '<button type="button" class="inquiry-close" data-close-inquiry-form aria-label="Close">' + ICON.close + '</button>' +
@@ -738,9 +740,9 @@
         '</div>' +
       '</div>' +
       /* 右下角黑底悬浮购物车：随时可打开询价清单 */
-      '<button type="button" class="cart-fab" data-open-inquiry aria-label="Open inquiry list">' +
+      '<button type="button" class="cart-fab" data-open-inquiry aria-label="Open cart">' +
         '<span class="cart-fab-ico">' + ICON.basketLine + '</span>' +
-        '<span class="cart-fab-text" data-i18n="inquiry">Inquiry</span>' +
+        '<span class="cart-fab-text" data-i18n="inquiry">Cart</span>' +
         '<span class="inquiry-count" data-inquiry-count>0</span>' +
       '</button>' +
       '<div class="toast" data-toast></div>';
@@ -1153,7 +1155,7 @@
   function cartSum() {
     var sum = 0, has = false, cur = '';
     Store.items.forEach(function (it) {
-      var line = lineTotalNum(it.price, it.qty);   // 阶梯折后行合计
+      var line = lineTotalNum(it.price, it.qty, it.id);   // 阶梯折后行合计
       if (line === null) return;
       sum += line;
       has = true;
@@ -1437,8 +1439,8 @@
       var key = itemKey(it);
       var minQ = minQtyOf(it);
       var atMin = minQ > 1 && it.qty <= minQ;   // 已到起订量 → 减号锁定
-      var discounted = hasVolumeDiscount(it.price, it.qty);
-      var lineTotal = discounted ? money(lineTotalNum(it.price, it.qty), priceSymbol(it.price)) : '';
+      var discounted = hasVolumeDiscount(it.price, it.qty, it.id);
+      var lineTotal = discounted ? money(lineTotalNum(it.price, it.qty, it.id), priceSymbol(it.price)) : '';
       return '' +
         '<div class="inq-item">' +
           '<img src="' + esc(it.image) + '" alt="' + esc(it.name) + '">' +
@@ -1446,7 +1448,7 @@
             '<p class="i-name">' + esc(it.name) + (it.variant ? ' <span class="i-var">· ' + esc(it.variant) + '</span>' : '') + '</p>' +
             '<p class="i-brand">' + esc(it.brand) + '</p>' +
             (discounted
-              ? '<p class="i-price"><span class="i-was">' + esc(it.price) + '</span> <span class="i-now">' + esc(money(unitPriceNum(it.price, it.qty), priceSymbol(it.price))) + '</span> <span class="i-line">' + esc(lineTotal) + '</span><span class="i-voltag">' + esc(window.T('volume_off', { n: Math.round((1 - tierCalc(it.price, it.qty).factor) * 100) })) + '</span></p>'
+              ? '<p class="i-price"><span class="i-was">' + esc(it.price) + '</span> <span class="i-now">' + esc(money(unitPriceNum(it.price, it.qty, it.id), priceSymbol(it.price))) + '</span> <span class="i-line">' + esc(lineTotal) + '</span><span class="i-voltag">' + esc(window.T('volume_off', { n: Math.round((1 - tierCalc(it.price, it.qty, it.id).factor) * 100) })) + '</span></p>'
               : '<p class="i-price">' + esc(it.price) + '</p>') +
             '<div class="qty">' +
               '<button type="button" data-qty="' + esc(key) + '" data-delta="-1" aria-label="Decrease"' +
@@ -2202,9 +2204,9 @@
             : '') +
           '<div class="detail-actions">' +
             '<button type="button" class="btn btn-dark" data-add="' + esc(p.id) + '"' + (variants ? ' data-variant="' + esc(variants[0].name) + '"' : '') + '>' +
-              '<span class="ico">' + ICON.plus + '</span><span class="lbl" data-i18n="add_to_inquiry">Add to Inquiry</span>' +
+              '<span class="ico">' + ICON.plus + '</span><span class="lbl" data-i18n="add_to_inquiry">Add to Cart</span>' +
             '</button>' +
-            '<button type="button" class="btn btn-outline" data-open-inquiry data-i18n="review_list">Review inquiry list</button>' +
+            '<button type="button" class="btn btn-outline" data-open-inquiry data-i18n="review_list">Checkout</button>' +
             /* 产品页的「问 AI」入口：唤起自动接待挂件并把当前产品带进去，
                买家不用自己再打一遍产品名；挂件不可用时回退到询盘表单（见 bindGlobal） */
             '<button type="button" class="btn btn-outline btn-ai" data-ai-quick>' +
@@ -2538,15 +2540,30 @@
      （改数字只改 data.js，页面立刻跟着变）
      ================================================================ */
 
-  /** 当前生效的阶梯档位；data.js 里 TIER_PRICING.enabled = false 即整体关闭 */
-  function tierList() {
+  /** 该商品挂在哪个阶梯组（TIER_PRICING.productSets / collectionSets）；没有则返回 null */
+  function tierSetFor(pid) {
     var t = window.TIER_PRICING;
-    return (t && t.enabled && t.tiers && t.tiers.length) ? t.tiers : null;
+    if (!t || !t.enabled || !t.sets || !pid) return null;
+    var p = getProduct(pid);
+    if (!p) return null;
+    var name = (t.productSets && t.productSets[p.id]) ||
+               (t.collectionSets && t.collectionSets[p.collection]);
+    return (name && t.sets[name] && t.sets[name].length) ? t.sets[name] : null;
+  }
+
+  /** 当前生效的阶梯档位；带 pid 时优先用该商品所属组的阶梯，否则用默认 tiers。
+   *  data.js 里 TIER_PRICING.enabled = false 即整体关闭 */
+  function tierList(pid) {
+    var t = window.TIER_PRICING;
+    if (!(t && t.enabled)) return null;
+    var set = tierSetFor(pid);
+    if (set) return set;
+    return (t.tiers && t.tiers.length) ? t.tiers : null;
   }
 
   /** 数量落在哪一档 */
-  function tierFor(qty) {
-    var list = tierList();
+  function tierFor(qty, pid) {
+    var list = tierList(pid);
     if (!list) return null;
     for (var i = 0; i < list.length; i++) {
       var t = list[i];
@@ -2602,11 +2619,11 @@
    * 按数量算单价 / 总价 / 省下多少钱
    * 返回 { noPrice:true, qty } 表示该价格无法解析
    */
-  function tierCalc(priceStr, qty) {
+  function tierCalc(priceStr, qty, pid) {
     var pr = parsePrice(priceStr);
     var q = Math.max(1, parseInt(qty, 10) || 1);
     if (!pr) return { noPrice: true, qty: q };
-    var t = tierFor(q);
+    var t = tierFor(q, pid);
     var f = t ? t.factor : 1;
     var unit = pr.value * f;
     return {
@@ -2616,9 +2633,9 @@
     };
   }
 
-  /** 收起时那行摘要用的数字：几档、最多省几个点 */
-  function tierSummaryVars() {
-    var list = tierList();
+  /** 收起时那行摘要用的数字：几档、最多省几个点（带 pid 时按该商品的阶梯算） */
+  function tierSummaryVars(pid) {
+    var list = tierList(pid);
     if (!list) return null;
     var maxOff = 0;
     for (var i = 0; i < list.length; i++) {
@@ -2633,11 +2650,11 @@
    * 收起时那行摘要（3 tiers · up to −10%）也够说明「量大有折」。
    */
   function tierBoxHTML(p) {
-    var list = tierList();
+    var list = tierList(p && p.id);
     if (!list || !p) return '';
     var pr = parsePrice(p.price);
     if (!pr) return '';
-    var sv = tierSummaryVars();
+    var sv = tierSummaryVars(p.id);
     var sum = sv && sv.p > 0 ? window.T('tier_sum', sv) : window.T('tier_sum_flat', { n: list.length });
     var rows = list.map(function (t, i) {
       var label = (t.max === null || t.max === undefined) ? (t.min + '+') : (t.min + '–' + t.max);
@@ -2646,7 +2663,7 @@
         '<td>' + esc(money(pr.value * t.factor, pr.symbol)) + off + '</td></tr>';
     }).join('');
     return '' +
-      '<div class="tier-box" data-tier-box data-tier-base="' + esc(p.price) + '">' +
+      '<div class="tier-box" data-tier-box data-tier-base="' + esc(p.price) + '" data-tier-pid="' + esc(p.id) + '">' +
         '<button class="tier-head" type="button" data-tier-toggle aria-expanded="false" aria-controls="tier-body">' +
           '<span class="tier-title" data-i18n="tier_title">Volume pricing</span>' +
           '<span class="tier-sum" data-tier-sum>' + esc(sum) + '</span>' +
@@ -2679,8 +2696,9 @@
     if (!box) return;
     if (basePrice) box.setAttribute('data-tier-base', basePrice);
     var base = box.getAttribute('data-tier-base') || '';
+    var pid = box.getAttribute('data-tier-pid') || param('id') || '';
     var input = $('[data-tier-qty]', box);
-    var r = tierCalc(base, input ? input.value : 1);
+    var r = tierCalc(base, input ? input.value : 1, pid);
     var unitEl = $('[data-tier-unit]', box);
     var totalEl = $('[data-tier-total]', box);
     var savedEl = $('[data-tier-saved]', box);
@@ -2694,7 +2712,8 @@
     if (unitEl) unitEl.textContent = money(r.unit, r.sym);
     if (totalEl) totalEl.textContent = money(r.total, r.sym);
     if (savedEl) savedEl.textContent = r.saved > 0.005 ? window.T('tier_saved', { v: money(r.saved, r.sym) }) : '';
-    var idx = tierList().indexOf(r.tier);
+    var tl = tierList(pid);
+    var idx = tl ? tl.indexOf(r.tier) : -1;
     $$('[data-tier-row]', box).forEach(function (tr) {
       tr.classList.toggle('is-hit', parseInt(tr.getAttribute('data-tier-row'), 10) === idx);
     });
@@ -2732,7 +2751,7 @@
     /* 摘要带变量（档数 / 折扣），data-i18n 覆盖不到，切语言时自己重算 */
     window.addEventListener('i18n:change', function () {
       var el = $('[data-tier-sum]', box);
-      var sv = tierSummaryVars();
+      var sv = tierSummaryVars(box.getAttribute('data-tier-pid') || param('id') || '');
       if (!el || !sv) return;
       el.textContent = sv.p > 0 ? window.T('tier_sum', sv) : window.T('tier_sum_flat', { n: sv.n });
     });
@@ -2758,8 +2777,23 @@
     return null;
   }
 
+  /** 当前运费季节（按北京时间 UTC+8，避免不同时区买家看到不同费率） */
+  function shipSeasonMmdd() {
+    var d = new Date(Date.now() + 8 * 3600 * 1000);
+    return ('0' + (d.getUTCMonth() + 1)).slice(-2) + '-' + ('0' + d.getUTCDate()).slice(-2);
+  }
+
+  /** 旺季（peakSeason 含首尾）用 perKg，其余月份用 offPerKg（未配置则沿用 perKg） */
+  function shipPerKg(z) {
+    var R = window.SHIPPING_RATES;
+    var p = R && R.peakSeason;
+    var mmdd = shipSeasonMmdd();
+    if (p && p.from && p.to && mmdd >= p.from && mmdd <= p.to) return z.perKg;
+    return z.offPerKg != null ? z.offPerKg : z.perKg;
+  }
+
   /**
-   * 运费估算：首重 1kg 固定价 + 每多 1kg 的续重价
+   * 运费估算：首重 1kg 固定价 + 每多 1kg 的续重价（旺/淡季自动切换）
    * 计费重量 = 实重与体积重【取大】→ 向上取整到整公斤
    * 未开通的国家返回 { quoteOnly:true }；数据不足返回 null
    */
@@ -2770,7 +2804,8 @@
     if (act < 0) act = 0;
     var vol = volumeKg(l, w, h);
     var charge = Math.max(act, vol);
-    if (!z || !(z.base >= 0) || !(z.perKg >= 0)) {
+    var perKg = z ? shipPerKg(z) : null;
+    if (!z || !(z.base >= 0) || !(perKg >= 0)) {
       return { quoteOnly: true, iso: iso, actual: act, vol: vol, charge: charge };
     }
     if (!(charge > 0)) return null;
@@ -2781,8 +2816,8 @@
     return {
       zone: z, quoteOnly: false, actual: act, vol: vol,
       charge: charge, bill: bill, extra: extra,
-      base: z.base, perKg: z.perKg,
-      cost: z.base + extra * z.perKg,
+      base: z.base, perKg: perKg,
+      cost: z.base + extra * perKg,
       currency: z.currency || 'USD'
     };
   }
@@ -2792,7 +2827,7 @@
   function sharedSum() {
     var sum = 0, has = false, cur = '';
     sharedItems.forEach(function (it) {
-      var line = lineTotalNum(it.price, it.qty);   // 阶梯折后行合计
+      var line = lineTotalNum(it.price, it.qty, it.id);   // 阶梯折后行合计
       if (line !== null) {
         sum += line;
         has = true;
@@ -2817,9 +2852,9 @@
     body.innerHTML = sharedItems.map(function (it, idx) {
       var minQ = minQtyOf(it);
       var atMin = minQ > 1 && it.qty <= minQ;
-      var discounted = hasVolumeDiscount(it.price, it.qty);
-      var lineTotal = discounted ? money(lineTotalNum(it.price, it.qty), priceSymbol(it.price)) : '';
-      var unitNow = discounted ? money(unitPriceNum(it.price, it.qty), priceSymbol(it.price)) : '';
+      var discounted = hasVolumeDiscount(it.price, it.qty, it.id);
+      var lineTotal = discounted ? money(lineTotalNum(it.price, it.qty, it.id), priceSymbol(it.price)) : '';
+      var unitNow = discounted ? money(unitPriceNum(it.price, it.qty, it.id), priceSymbol(it.price)) : '';
       return '' +
         '<div class="inq-item">' +
           '<img src="' + esc(it.image) + '" alt="' + esc(it.name) + '">' +
@@ -2832,7 +2867,7 @@
                 ? ('<span class="i-was">' + esc(it.price) + '</span> <span class="i-now">' + esc(unitNow) + '</span>' + (it.qty > 1 ? ' × ' + it.qty : ''))
                 : ('<span>' + esc(it.price) + (it.qty > 1 ? ' × ' + it.qty : '') + '</span>')) +
               ((it.qty > 1 || discounted) && lineTotal ? '<span class="i-line">' + esc(lineTotal) + '</span>' : '') +
-              (discounted ? '<span class="i-voltag">' + esc(window.T('volume_off', { n: Math.round((1 - tierCalc(it.price, it.qty).factor) * 100) })) + '</span>' : '') +
+              (discounted ? '<span class="i-voltag">' + esc(window.T('volume_off', { n: Math.round((1 - tierCalc(it.price, it.qty, it.id).factor) * 100) })) + '</span>' : '') +
             '</p>' +
             '<div class="qty">' +
               '<button type="button" data-sqty="' + idx + '" data-delta="-1" aria-label="Decrease"' +
@@ -3051,7 +3086,7 @@
         items_total: sum ? sum.sum : 0,
         est_total: est && est.amount != null ? est.amount : (sum ? sum.sum : 0),
         items: items.map(function (it) {
-          var tr = tierCalc(it.price, it.qty);
+          var tr = tierCalc(it.price, it.qty, it.id);
           return {
             id: it.id, name: it.name, brand: it.brand,
             variant: it.variant || '', qty: it.qty, price: it.price,
@@ -3116,9 +3151,9 @@
     rows.push(['Product', 'Variant', 'Qty', 'Unit price', 'Line total']);
     sharedItems.forEach(function (it) {
       var sym = priceSymbol(it.price);
-      var lt = lineTotalNum(it.price, it.qty);
-      var discounted = hasVolumeDiscount(it.price, it.qty);
-      var unitTxt = discounted ? money(unitPriceNum(it.price, it.qty), sym) : it.price;
+      var lt = lineTotalNum(it.price, it.qty, it.id);
+      var discounted = hasVolumeDiscount(it.price, it.qty, it.id);
+      var unitTxt = discounted ? money(unitPriceNum(it.price, it.qty, it.id), sym) : it.price;
       rows.push([it.name, it.variant || '', it.qty, unitTxt, (lt !== null ? money(lt, sym) : '')]);
     });
     var tsv = rows.map(function (r) { return r.join('\t'); }).join('\n');
