@@ -8,7 +8,7 @@
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' data-page-node-id="t6XAGsRWkKEXlbLtVOx2r6"><rect width='32' height='32' rx='8' fill='%231a1a1a' data-page-node-id="7AgeebvZf8DrIh6FxdMtFh"/><text x='16' y='23' font-family='Georgia,serif' font-size='20' fill='white' text-anchor='middle' data-page-node-id="Z2BW1XHCIDr1WeGjhy5CDb">E</text></svg>">
   <link rel="stylesheet" href="css/fonts.css" data-page-node-id="vHiajpwZa7NVHWkWxzIyCr">
   <link rel="stylesheet" href="css/style.css" data-page-node-id="M3GIMG63aRn01JIZh69XkL">
-  <link rel="stylesheet" href="css/admin.css?v=20261223a" data-page-node-id="nYYnyNwGucAWRVklHVDzz8">
+  <link rel="stylesheet" href="css/admin.css?v=20261229h" data-page-node-id="nYYnyNwGucAWRVklHVDzz8">
 </head>
 <body class="admin-body" data-page-node-id="0baWuAdflBIfniqUXGhVrM">
 
@@ -163,7 +163,7 @@
             <select data-pf-status>
               <option value="active">合作中</option>
               <option value="paused">已暂停</option>
-              <option value="archived">已归档</option>
+              <option value="archived">已停用</option>
             </select></label>
           <label class="partner-field"><span>佣金比例 %（仅 Affiliate 轨道；B2B 恒为 0）</span>
             <input data-pf-pct type="number" step="0.5" min="0" max="15" placeholder="5"></label>
@@ -185,7 +185,7 @@
         <p class="leads-empty">还没有连接。填好口令点「连接并刷新」。</p>
       </div>
 
-      <p class="quotes-foot-note">两类账户分开：<b>Affiliate Program</b> 走 <code>?pf=码</code>，终端客直购按货值返佣 10%（不含运费）；<b>B2B account（Reselling / Dropshipping）</b> 走 <code>?acct=码</code>，前台一律原价，只有带专属账户码进站才显示账户阶梯价（转售按单笔数量、代发按当月累计已付款件数，北京时间次月 1 日归零），<b>返佣恒为 0</b>。<br>已建账户要改轨道或作废：点卡上「编辑 / 改佣金」改「账户轨道」，作废把「状态」设为「已归档」，旧链接立即失效。客户在 WhatsApp 里「报名字」的单，到上面报价单卡片里手动选一次来源即可。</p>
+      <p class="quotes-foot-note">两类账户分开：<b>Affiliate Program</b> 走 <code>?pf=码</code>，终端客直购按货值返佣 10%（不含运费）；<b>B2B account（Reselling / Dropshipping）</b> 走 <code>?acct=码</code>，前台一律原价，只有带专属账户码进站才显示账户阶梯价（转售按单笔数量、代发按当月累计已付款件数，北京时间次月 1 日归零），<b>返佣恒为 0</b>。<br>已建账户要改轨道或作废：点卡上「编辑 / 改佣金」改「账户轨道」，作废把「状态」设为「已停用」，旧链接立即失效。客户在 WhatsApp 里「报名字」的单，到上面报价单卡片里手动选一次来源即可。</p>
     </section>
 
     <!-- 合作申请：join.html 招募页收上来的，通过后一键建 pf 码 -->
@@ -464,7 +464,7 @@
 
   </main>
 
-  <script src="js/data.js?v=20261229g"></script>
+  <script src="js/data.js?v=20261229h"></script>
   <script>
 /* ============================================================
  *  产品管理后台逻辑（admin.html）
@@ -3129,7 +3129,7 @@
 
   var KEY = 'edsup_leads_key';
   var CS_LABEL = { none: '未成交', pending: '待结算', settled: '已结算', void: '已作废' };
-  var ST_LABEL = { active: '合作中', paused: '已暂停', archived: '已归档' };
+  var ST_LABEL = { active: '合作中', paused: '已暂停', archived: '已停用' };
 
   var state = { rows: [], totals: {}, editing: null, key: '' };
 
@@ -3271,7 +3271,7 @@
       var s = p.stats || {};
       var track = p.track || 'affiliate';
       var isB2B = track !== 'affiliate';
-      var facts = [TRACK_LABEL[track] || track];
+      var facts = ['<span class="partner-track-tag">' + esc(TRACK_LABEL[track] || track) + '</span>'];
       if (p.platform) facts.push(esc(p.platform));
       if (p.handle) facts.push(esc(p.handle));
       if (p.country) facts.push(esc(p.country));
@@ -3286,7 +3286,7 @@
       }
       if (Number(p.first_order_fixed) > 0) facts.push('首单固定 ' + money(p.first_order_fixed));
 
-      html += '<article class="lead partner-card" data-partner-card="' + p.id + '">' +
+      html += '<article class="lead partner-card ' + (isB2B ? 'track-b2b' : 'track-affiliate') + '" data-partner-card="' + p.id + '">' +
         '<div class="lead-top">' +
           '<span class="lead-time">' + esc(p.name || p.code) + ' · <code>' + esc(p.code) + '</code></span>' +
           '<span class="lead-state lead-state-' + (p.status === 'active' ? 'won' : 'lost') + '">' +

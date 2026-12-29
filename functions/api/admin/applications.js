@@ -266,7 +266,7 @@ export async function onRequestPost(context) {
     : 'https://eddytrading.com/?pf=' + code;
 
   /* 5) 互斥规则：同一个人开新账户后，旧账户自动作废（不写进客户话术） */
-  const revoked = await revokePreviousAccounts(env, app, code);
+  const revoked = await revokePreviousAccounts(env, app, code, partnerId);
 
   return json({
     ok: true,
@@ -288,7 +288,7 @@ export async function onRequestPost(context) {
  * 名下所有旧伙伴账户自动归档（status = archived），旧链接立即失效。
  * 只写后台，不出现在发给客户的话术里。
  */
-async function revokePreviousAccounts(env, app, newCode) {
+async function revokePreviousAccounts(env, app, newCode, excludePartnerId) {
   const keys = [];
   const contact = clean(app.contact, 120);
   const email = clean(app.email, 120).toLowerCase();
@@ -296,6 +296,7 @@ async function revokePreviousAccounts(env, app, newCode) {
   if (email && email !== contact) keys.push(email);
   if (!keys.length) return [];
 
+  const skipId = Number(excludePartnerId) || 0;
   const ids = new Set();
   for (const k of keys) {
     const r1 = await env.DB.prepare(
@@ -307,8 +308,9 @@ async function revokePreviousAccounts(env, app, newCode) {
       .catch(() => null);
     ((r1 && r1.results) || []).forEach((row) => ids.add(Number(row.partner_id)));
 
-    const r2 = await env.DB.prepare('SELECT id FROM partners WHERE note LIKE ?')
-      .bind('%联系：' + k + '%')
+    /* 排除本次刚建的新账户，否则 note 里的联系方式会把新账户自己归档 */
+    const r2 = await env.DB.prepare('SELECT id FROM partners WHERE note LIKE ? AND id != ?')
+      .bind('%联系：' + k + '%', skipId)
       .all()
       .catch(() => null);
     ((r2 && r2.results) || []).forEach((row) => ids.add(Number(row.id)));
@@ -317,7 +319,7 @@ async function revokePreviousAccounts(env, app, newCode) {
   const revoked = [];
   const now = new Date().toISOString();
   for (const pid of ids) {
-    if (!pid) continue;
+    if (!pid || pid === skipId) continue;
     const row = await env.DB.prepare('SELECT id, code, status, note FROM partners WHERE id = ?')
       .bind(pid)
       .first()

@@ -681,6 +681,20 @@
   background: var(--card);
 }
 
+/* 两类账户颜色区分：Affiliate 靛蓝 / B2B（Reselling & Dropshipping）琥珀橙 */
+.partner-card { position: relative; padding-left: 18px; overflow: hidden; }
+.partner-card::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 4px;
+}
+.partner-card.track-affiliate::before { background: #5b67f6; }
+.partner-card.track-b2b::before { background: #d97706; }
+.partner-track-tag { font-weight: 700; }
+.partner-card.track-affiliate .partner-track-tag { color: #4f5bd5; }
+.partner-card.track-b2b .partner-track-tag { color: #b45309; }
+
 .lead-top {
   display: flex;
   align-items: center;
