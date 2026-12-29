@@ -22,14 +22,14 @@
     nav_partner: { en: 'Partners', es: 'Socios' , fr: 'Partenaires' },
     footer_partner: { en: 'Partner program', es: 'Programa de socios' , fr: 'Programme partenaires' },
     band_title: {
-      en: 'Two ways to grow <em>with EddySupply.</em>',
-      es: 'Dos formas de crecer <em>con EddySupply.</em>',
-      fr: 'Deux façons de grandir <em>avec EddySupply.</em>'
+      en: 'Two paths to grow <em>with EddySupply.</em>',
+      es: 'Dos caminos para crecer <em>con EddySupply.</em>',
+      fr: 'Deux chemins pour grandir <em>avec EddySupply.</em>'
     },
     band_sub: {
-      en: 'Have a budget and want to resell? Apply for a B2B account with account-only tier pricing. Prefer to stay asset-light and focus on marketing? Join the affiliate program and earn 10% on direct orders. Choose your track on the next page.',
-      es: '¿Tienes presupuesto y quieres revender? Solicita una cuenta B2B con precios por tramo exclusivos para tu cuenta. ¿Prefieres operar sin inventario y centrarte en marketing? Únete al programa de afiliados y gana un 10% en pedidos directos. Elige tu modalidad en la siguiente página.',
-      fr: 'Vous avez un budget et souhaitez revendre ? Demandez un compte B2B avec des tarifs par palier réservés à votre compte. Vous préférez rester léger et vous concentrer sur le marketing ? Rejoignez le programme d\'affiliation et gagnez 10% sur les commandes directes. Choisissez votre formule sur la page suivante.'
+      en: '<ul><li><b>Resell with budget:</b> Apply for a B2B account &amp; unlock exclusive tiered pricing.</li><li><b>Asset-light marketing:</b> Join our affiliate program, earn 10% commission on direct orders.</li></ul><p class="pb-next">Select your path on the next page.</p>',
+      es: '<ul><li><b>Revender con presupuesto:</b> Solicita una cuenta B2B y desbloquea precios por tramo exclusivos.</li><li><b>Marketing sin inventario:</b> Únete a nuestro programa de afiliados y gana un 10% de comisión en pedidos directos.</li></ul><p class="pb-next">Elige tu camino en la siguiente página.</p>',
+      fr: '<ul><li><b>Revendre avec un budget :</b> Demandez un compte B2B et débloquez des tarifs par palier exclusifs.</li><li><b>Marketing sans stock :</b> Rejoignez notre programme d\'affiliation et percevez 10% de commission sur les commandes directes.</li></ul><p class="pb-next">Choisissez votre voie sur la page suivante.</p>'
     },
     band_cta: {
       en: 'Work with us',
