@@ -27,9 +27,49 @@
       fr: 'Deux chemins pour grandir <em>avec EddySupply.</em>'
     },
     band_sub: {
-      en: '<ul><li><b>Resell with budget:</b> Apply for a B2B account &amp; unlock exclusive tiered pricing.</li><li><b>Asset-light marketing:</b> Join our affiliate program, earn 10% commission on direct orders.</li></ul><p class="pb-next">Select your path on the next page.</p>',
-      es: '<ul><li><b>Revender con presupuesto:</b> Solicita una cuenta B2B y desbloquea precios por tramo exclusivos.</li><li><b>Marketing sin inventario:</b> Únete a nuestro programa de afiliados y gana un 10% de comisión en pedidos directos.</li></ul><p class="pb-next">Elige tu camino en la siguiente página.</p>',
-      fr: '<ul><li><b>Revendre avec un budget :</b> Demandez un compte B2B et débloquez des tarifs par palier exclusifs.</li><li><b>Marketing sans stock :</b> Rejoignez notre programme d\'affiliation et percevez 10% de commission sur les commandes directes.</li></ul><p class="pb-next">Choisissez votre voie sur la page suivante.</p>'
+      en: '<ul><li><b>Resell / Dropshipping:</b> Apply for a B2B account &amp; unlock exclusive tiered pricing.</li><li><b>Asset-light marketing:</b> Join our affiliate program, earn commission on direct orders.</li></ul><p class="pb-next">Select your path on the next page.</p>',
+      es: '<ul><li><b>Revender / Dropshipping:</b> Solicita una cuenta B2B y desbloquea precios por tramo exclusivos.</li><li><b>Marketing sin inventario:</b> Únete a nuestro programa de afiliados y gana comisión en pedidos directos.</li></ul><p class="pb-next">Elige tu camino en la siguiente página.</p>',
+      fr: '<ul><li><b>Revendre / Dropshipping :</b> Demandez un compte B2B et débloquez des tarifs par palier exclusifs.</li><li><b>Marketing sans stock :</b> Rejoignez notre programme d\'affiliation et percevez une commission sur les commandes directes.</li></ul><p class="pb-next">Choisissez votre voie sur la page suivante.</p>'
+    },
+    join_path_1: {
+      en: '<b>Resell / Dropshipping:</b> Apply for a B2B account &amp; unlock exclusive tiered pricing.',
+      es: '<b>Revender / Dropshipping:</b> Solicita una cuenta B2B y desbloquea precios por tramo exclusivos.',
+      fr: '<b>Revendre / Dropshipping :</b> Demandez un compte B2B et débloquez des tarifs par palier exclusifs.'
+    },
+    join_path_2: {
+      en: '<b>Asset-light marketing:</b> Join our affiliate program, earn commission on direct orders.',
+      es: '<b>Marketing sin inventario:</b> Únete a nuestro programa de afiliados y gana comisión en pedidos directos.',
+      fr: '<b>Marketing sans stock :</b> Rejoignez notre programme d\'affiliation et percevez une commission sur les commandes directes.'
+    },
+    join_next: {
+      en: 'Select your path below.',
+      es: 'Elige tu camino a continuación.',
+      fr: 'Choisissez votre voie ci-dessous.'
+    },
+    join_title_b2b: {
+      en: 'B2B account',
+      es: 'Cuenta B2B',
+      fr: 'Compte B2B'
+    },
+    join_desc_b2b: {
+      en: 'Reselling / Dropshipping with exclusive tier pricing',
+      es: 'Revender / Dropshipping con precios por tramo exclusivos',
+      fr: 'Revendre / Dropshipping avec des tarifs par palier exclusifs'
+    },
+    join_title_affiliate: {
+      en: 'Affiliate Program',
+      es: 'Programa de afiliados',
+      fr: 'Programme d\'affiliation'
+    },
+    join_desc_affiliate: {
+      en: 'no stock, no upfront cost · earn commission on direct orders',
+      es: 'sin stock ni inversión inicial · gana comisión en pedidos directos',
+      fr: 'sans stock ni frais de départ · percevez une commission sur les commandes directes'
+    },
+    join_sub_reselling: {
+      en: 'Reselling',
+      es: 'Revender',
+      fr: 'Revendre'
     },
     band_cta: {
       en: 'Work with us',

@@ -20,7 +20,7 @@ export const APP_STATUSES = ['new', 'contacted', 'approved', 'rejected'];
 export const APP_TRACKS = ['affiliate', 'wholesale', 'dropship'];
 export const APP_TRACK_LABEL = {
   affiliate: 'Affiliate · 返佣',
-  wholesale: 'Wholesale · 批发账户',
+  wholesale: 'Reselling · 转售账户',
   dropship: 'Dropship · 代发账户',
 };
 
@@ -184,7 +184,9 @@ export function buildApplication(body, request) {
   if (name.length < 1) return { ok: false, error: 'need_name' };
   /* 联系方式：WhatsApp 必填且要像号码；邮箱栏填了就得像邮箱 */
   if (!looksLikeContact(contact)) return { ok: false, error: 'need_contact' };
-  if (email && !/^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/.test(email)) {
+  /* 2026-12-29 Eddy 定：所有合作申请 email 必填，便于后续身份识别与互斥作废 */
+  if (!email) return { ok: false, error: 'need_email' };
+  if (!/^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/.test(email)) {
     return { ok: false, error: 'bad_email' };
   }
 
@@ -201,7 +203,7 @@ export function buildApplication(body, request) {
     if (company) bits.push('Company: ' + company);
     if (shopUrl) bits.push('Shop: ' + shopUrl);
     if (monthlyVolume) bits.push('Est. monthly volume: ' + monthlyVolume);
-    const head = '[' + (track === 'dropship' ? 'Dropship B2B' : 'Wholesale B2B') + ']' +
+    const head = '[' + (track === 'dropship' ? 'Dropship B2B' : 'Reselling B2B') + ']' +
       (bits.length ? ' ' + bits.join(' | ') : '');
     pitch = pitch ? head + '\n' + pitch : head;
   }

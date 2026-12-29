@@ -156,7 +156,7 @@
           <label class="partner-field"><span>账户轨道</span>
             <select data-pf-track>
               <option value="affiliate">Partner 联盟（终端直购返佣）</option>
-              <option value="wholesale">Wholesale 批发账户（单笔数量档）</option>
+              <option value="wholesale">Reselling 转售账户（单笔数量档）</option>
               <option value="dropship">Dropship 代发账户（月度累计档）</option>
             </select></label>
           <label class="partner-field"><span>状态</span>
@@ -185,7 +185,7 @@
         <p class="leads-empty">还没有连接。填好口令点「连接并刷新」。</p>
       </div>
 
-      <p class="quotes-foot-note">三类账户分开：<b>Partner</b> 走 <code>?pf=码</code>，终端客直购按货值返佣 10%（不含运费）；<b>Wholesale / Dropship</b> 走 <code>?acct=码</code>，前台一律原价，只有带专属账户码进站才显示账户阶梯价（批发按单笔数量、代发按当月累计已付款件数，北京时间次月 1 日归零），<b>返佣恒为 0</b>。<br>客户在 WhatsApp 里「报名字」的单，到上面报价单卡片里手动选一次来源即可。</p>
+      <p class="quotes-foot-note">三类账户分开：<b>Partner</b> 走 <code>?pf=码</code>，终端客直购按货值返佣 10%（不含运费）；<b>Reselling / Dropshipping</b> 走 <code>?acct=码</code>，前台一律原价，只有带专属账户码进站才显示账户阶梯价（转售按单笔数量、代发按当月累计已付款件数，北京时间次月 1 日归零），<b>返佣恒为 0</b>。<br>客户在 WhatsApp 里「报名字」的单，到上面报价单卡片里手动选一次来源即可。</p>
     </section>
 
     <!-- 合作申请：join.html 招募页收上来的，通过后一键建 pf 码 -->
@@ -207,7 +207,7 @@
         <p class="leads-empty">还没有连接。填好口令点「连接并刷新」。</p>
       </div>
 
-      <p class="quotes-foot-note">点「通过并建码」，系统按申请时选的轨道自动建码：Affiliate 建 <code>?pf=码</code> + 4 位 PIN + 默认 <b>10%</b> 佣金；Wholesale / Dropship 建 <code>?acct=码</code> + 佣金 <b>0%</b>，并各生成一段可粘贴的话术。<br>申请表在 <code>join.html</code>（单表单先选轨道）；也可在「分销伙伴」面板用 <code>+ 新增伙伴</code> 手动建码。</p>
+      <p class="quotes-foot-note">点「通过并建码」，系统按申请时选的轨道自动建码：Affiliate 建 <code>?pf=码</code> + 4 位 PIN + 默认 <b>10%</b> 佣金；Reselling / Dropshipping 建 <code>?acct=码</code> + 佣金 <b>0%</b>，并各生成一段可粘贴的话术。<br>申请表在 <code>join.html</code>（单表单先选轨道）；也可在「分销伙伴」面板用 <code>+ 新增伙伴</code> 手动建码。</p>
     </section>
 
     <div class="admin-layout" data-page-node-id="QyiPXiHFeJ3iJhWp2RRwPQ">
@@ -464,7 +464,7 @@
 
   </main>
 
-  <script src="js/data.js?v=20261229e"></script>
+  <script src="js/data.js?v=20261229f"></script>
   <script>
 /* ============================================================
  *  产品管理后台逻辑（admin.html）
@@ -3167,7 +3167,7 @@
   }
   var TRACK_LABEL = {
     affiliate: 'Partner 返佣',
-    wholesale: 'Wholesale 批发账户',
+    wholesale: 'Reselling 转售账户',
     dropship: 'Dropship 代发账户',
   };
   function linkFor(code, track) {
@@ -3611,7 +3611,6 @@
       '· Public catalogue prices stay the same for everyone; your link unlocks account-only tier pricing inside your account.',
       '· ' + (isDs ? 'Your account tier is based on paid units accumulated during the calendar month — it resets on the 1st of each month.' : 'Your account tier is based on the quantity in each single order.'),
       '· Tiers at 12 / 48 / 144 pcs — perfumes, watches, bags & home appliances: −10% / −15% / −20%; all other products: −3% / −5% / −10%. Below the threshold, standard price applies.',
-      '· No partner commission on B2B orders — the account price is already your margin; you set your own retail price.',
     ].join('\n');
   }
   function messageFor(a) {
@@ -3709,7 +3708,7 @@
     var html = '';
     state.rows.forEach(function (a) {
       var facts = [];
-      var trackLabel = { affiliate: 'Affiliate · 10% 返佣', wholesale: 'Wholesale · B2B 单笔阶梯', dropship: 'Dropship · B2B 月度累计' }[a.track || 'affiliate'] || 'Affiliate';
+      var trackLabel = { affiliate: 'Affiliate · 10% 返佣', wholesale: 'Reselling · B2B 单笔阶梯', dropship: 'Dropshipping · B2B 月度累计' }[a.track || 'affiliate'] || 'Affiliate';
       facts.push('<b>' + trackLabel + '</b>');
       if (a.company) facts.push(esc(a.company));
       if (a.shop_url) facts.push(esc(a.shop_url));

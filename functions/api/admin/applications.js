@@ -260,6 +260,9 @@ export async function onRequestPost(context) {
     ? 'https://eddytrading.com/?acct=' + encodeURIComponent(code) + '&track=' + encodeURIComponent(track)
     : 'https://eddytrading.com/?pf=' + code;
 
+  /* 5) 互斥规则：同一个人开新账户后，旧账户自动作废（不写进客户话术） */
+  const revoked = await revokePreviousAccounts(env, app, code);
+
   return json({
     ok: true,
     id: partnerId,
@@ -270,7 +273,61 @@ export async function onRequestPost(context) {
     link: link,
     dash: isB2B ? '' : 'https://eddytrading.com/partner.html',
     text: isB2B ? messageForB2B(app, code, track) : messageFor(app, code, pin, pct),
+    revoked: revoked,
   });
+}
+
+/**
+ * 2026-12-29 Eddy 定：Affiliate Program 与 B2B account 二选一；
+ * B2B 内 Reselling 与 Dropshipping 也二选一。同一联系方式/邮箱的新申请通过后，
+ * 名下所有旧伙伴账户自动归档（status = archived），旧链接立即失效。
+ * 只写后台，不出现在发给客户的话术里。
+ */
+async function revokePreviousAccounts(env, app, newCode) {
+  const keys = [];
+  const contact = clean(app.contact, 120);
+  const email = clean(app.email, 120).toLowerCase();
+  if (contact) keys.push(contact);
+  if (email && email !== contact) keys.push(email);
+  if (!keys.length) return [];
+
+  const ids = new Set();
+  for (const k of keys) {
+    const r1 = await env.DB.prepare(
+      "SELECT partner_id FROM partner_applications WHERE status = 'approved' " +
+      "AND partner_id > 0 AND id != ? AND (contact = ? OR (email != '' AND lower(email) = ?))"
+    )
+      .bind(app.id, k, k)
+      .all()
+      .catch(() => null);
+    ((r1 && r1.results) || []).forEach((row) => ids.add(Number(row.partner_id)));
+
+    const r2 = await env.DB.prepare('SELECT id FROM partners WHERE note LIKE ?')
+      .bind('%联系：' + k + '%')
+      .all()
+      .catch(() => null);
+    ((r2 && r2.results) || []).forEach((row) => ids.add(Number(row.id)));
+  }
+
+  const revoked = [];
+  const now = new Date().toISOString();
+  for (const pid of ids) {
+    if (!pid) continue;
+    const row = await env.DB.prepare('SELECT id, code, status, note FROM partners WHERE id = ?')
+      .bind(pid)
+      .first()
+      .catch(() => null);
+    if (!row || row.status === 'archived') continue;
+    const note = String(row.note || '').slice(0, 560) + ' ｜已作废：新账户 ' + newCode + ' 开通';
+    await env.DB.prepare(
+      "UPDATE partners SET status = 'archived', note = ?, updated_at = ? WHERE id = ? AND status != 'archived'"
+    )
+      .bind(note, now, pid)
+      .run()
+      .catch(() => {});
+    if (row.code) revoked.push(row.code);
+  }
+  return revoked;
 }
 
 /** B2B 账户开通话术：阶梯价走账户链接，不叠 10% 返佣 */
@@ -290,7 +347,6 @@ function messageForB2B(app, code, track) {
     '· Public catalogue prices stay the same for everyone; your link unlocks account-only tier pricing inside your account.',
     '· ' + mode,
     '· Tiers at 12 / 48 / 144 pcs — perfumes, watches, bags & home appliances: −10% / −15% / −20%; all other products: −3% / −5% / −10%. Below the threshold, standard price applies.',
-    '· No partner commission on B2B orders — the account price is already your margin; you set your own retail price.',
     '· Send us the product, quantity and shipping address; we confirm goods + freight, then pack and ship (neutral packing available for dropship).',
   ].join('\n');
 }

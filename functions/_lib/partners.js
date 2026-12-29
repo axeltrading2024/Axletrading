@@ -30,7 +30,7 @@ export const PARTNER_STATUSES = ['active', 'paused', 'archived'];
 export const PARTNER_TRACKS = ['affiliate', 'wholesale', 'dropship'];
 export const PARTNER_TRACK_LABEL = {
   affiliate: 'Affiliate · 返佣',
-  wholesale: 'Wholesale · 批发账户（单笔数量）',
+  wholesale: 'Reselling · 转售账户（单笔数量）',
   dropship: 'Dropship · 代发账户（月度累计）',
 };
 
