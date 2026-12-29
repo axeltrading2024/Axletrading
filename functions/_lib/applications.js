@@ -16,6 +16,19 @@ import { clean, nowIso, isoAgo, sha256Hex, looksLikeContact } from './leads.js';
 
 export const APP_STATUSES = ['new', 'contacted', 'approved', 'rejected'];
 
+/** 2026-12-29：单表单第一题选轨道；affiliate 拿 10% 返佣，wholesale/dropship 走 B2B 账户阶梯价 */
+export const APP_TRACKS = ['affiliate', 'wholesale', 'dropship'];
+export const APP_TRACK_LABEL = {
+  affiliate: 'Affiliate · 返佣',
+  wholesale: 'Wholesale · 批发账户',
+  dropship: 'Dropship · 代发账户',
+};
+
+export function normAppTrack(v) {
+  const s = clean(v, 20).toLowerCase();
+  return APP_TRACKS.indexOf(s) > -1 ? s : 'affiliate';
+}
+
 export const APP_STATUS_LABEL = {
   new: '待处理',
   contacted: '已联系',
@@ -117,6 +130,20 @@ export async function ensureApplicationSchema(env) {
       await env.DB.exec(
         'CREATE INDEX IF NOT EXISTS idx_pa_ip ON partner_applications(ip_hash)'
       );
+      /* 单表单轨道与 B2B 字段：老表幂等补列 */
+      const cols = [
+        ["track", "TEXT NOT NULL DEFAULT 'affiliate'"],
+        ["company", "TEXT NOT NULL DEFAULT ''"],
+        ["shop_url", "TEXT NOT NULL DEFAULT ''"],
+        ["monthly_volume", "TEXT NOT NULL DEFAULT ''"],
+      ];
+      for (const [name, type] of cols) {
+        try {
+          await env.DB.exec('ALTER TABLE partner_applications ADD COLUMN ' + name + ' ' + type);
+        } catch (e) {
+          if (!/duplicate column/i.test(String(e && e.message))) throw e;
+        }
+      }
     })().catch((e) => {
       appSchemaReady = null;
       throw e;
@@ -162,11 +189,30 @@ export function buildApplication(body, request) {
   }
 
   const handle = clean(body.handle, 80);
-  const pitch = clean(body.pitch, 1000);
+  let pitch = clean(body.pitch, 1000);
+  const track = normAppTrack(body.track);
+  const company = clean(body.company, 120);
+  const shopUrl = clean(body.shop_url || body.shopUrl, 200);
+  const monthlyVolume = clean(body.monthly_volume || body.monthlyVolume, 80);
+
+  /* B2B 申请把关键字段也写进自我介绍开头，后台旧版卡片无需改版即可看到 */
+  if (track !== 'affiliate') {
+    const bits = [];
+    if (company) bits.push('Company: ' + company);
+    if (shopUrl) bits.push('Shop: ' + shopUrl);
+    if (monthlyVolume) bits.push('Est. monthly volume: ' + monthlyVolume);
+    const head = '[' + (track === 'dropship' ? 'Dropship B2B' : 'Wholesale B2B') + ']' +
+      (bits.length ? ' ' + bits.join(' | ') : '');
+    pitch = pitch ? head + '\n' + pitch : head;
+  }
 
   const data = {
     created_at: nowIso(),
     status: 'new',
+    track: track,
+    company: company,
+    shop_url: shopUrl,
+    monthly_volume: monthlyVolume,
     name: name,
     contact_type: /^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/.test(contact) ? 'email' : 'whatsapp',
     contact: contact,
@@ -202,7 +248,11 @@ export async function notifyApplication(env, a) {
   const platform = PLATFORM_LABEL[a.platform] || a.platform;
   const who = a.handle ? platform + ' ' + a.handle : platform;
   const lines = [
+    '轨道：' + (APP_TRACK_LABEL[a.track] || 'Affiliate · 返佣'),
     '称呼：' + (a.name || '-'),
+    '公司：' + (a.company || '-'),
+    '店铺：' + (a.shop_url || '-'),
+    '预计月量：' + (a.monthly_volume || '-'),
     '联系方式：' + (a.contact_type === 'email' ? '邮箱 ' : 'WhatsApp ') + a.contact,
     '邮箱：' + (a.email || '-'),
     '平台账号：' + who,
@@ -225,7 +275,7 @@ export async function notifyApplication(env, a) {
     body: JSON.stringify({
       from: env.NOTIFY_FROM || 'EddySupply <onboarding@resend.dev>',
       to: [env.NOTIFY_TO],
-      subject: '新合作申请 · ' + (a.name || '未填称呼') + ' · ' + who,
+      subject: '新合作申请[' + (APP_TRACK_LABEL[a.track] || 'Affiliate') + '] · ' + (a.name || '未填称呼') + ' · ' + who,
       text: lines.join('\n'),
     }),
   });

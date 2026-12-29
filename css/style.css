@@ -4034,11 +4034,28 @@ body.search-open { overflow: hidden; }
 .tier-box.is-discount .tier-out b { color: var(--accent-brand); }
 
 .tier-saved,
-.tier-moq {
+.tier-moq,
+.tier-acct-note {
   margin: 0;
   padding: 0 14px;
   font-size: 11.5px;
   line-height: 1.5;
+}
+
+.tier-acct-note { color: var(--accent-brand); font-weight: 600; padding-top: 8px; }
+.tier-acct-note[hidden] { display: none; }
+
+/* B2B 账户条：仅带 ?acct= 进站时出现在购物车抽屉顶部 */
+.inq-acct-bar {
+  margin: 0 0 10px;
+  padding: 9px 12px;
+  border-radius: 8px;
+  background: rgba(201, 162, 75, .12);
+  border: 1px solid rgba(201, 162, 75, .38);
+  color: #e0c483;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.45;
 }
 
 .tier-saved { color: var(--accent-brand); font-weight: 600; }
@@ -5533,7 +5550,7 @@ body.ask-lock .ask-tab {
   background: radial-gradient(120% 140% at 10% 0%, #1d332a 0%, #122019 60%, #0c1710 100%);
   color: #f7f5f0; border-radius: var(--radius-lg); padding: 30px 34px;
 }
-.partner-band .pb-copy { min-width: 260px; }
+.partner-band .pb-copy { min-width: 260px; flex: 1 1 520px; }
 .partner-band h2 {
   margin: 0 0 7px; font-family: var(--font-display); font-weight: 400;
   font-size: clamp(24px, 2.8vw, 32px); line-height: 1.18; letter-spacing: -.012em;
@@ -5550,8 +5567,10 @@ body.ask-lock .ask-tab {
 }
 .partner-band .pb-btn:hover { background: #e0c483; transform: translateY(-1px); }
 .partner-band .pb-btn svg { width: 15px; height: 15px; }
+.partner-band .pb-actions { display: flex; flex-direction: column; gap: 10px; flex-shrink: 0; }
 @media (max-width: 640px) {
   .partner-band .pb-inner { padding: 24px 22px; }
+  .partner-band .pb-actions { width: 100%; }
   .partner-band .pb-btn { width: 100%; justify-content: center; }
 }
 

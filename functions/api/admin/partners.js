@@ -20,6 +20,8 @@ import {
   normPin,
   makePin,
   normPartnerStatus,
+  normTrack,
+  bjMonthKey,
   PARTNER_STATUSES,
 } from '../../_lib/partners.js';
 
@@ -88,6 +90,9 @@ export async function onRequestGet(context) {
       platform: p.platform,
       handle: p.handle,
       country: p.country,
+      track: p.track || 'affiliate',
+      month_key: p.month_key || '',
+      month_units: Number(p.month_units) || 0,
       commission_pct: Number(p.commission_pct) || 0,
       first_order_fixed: Number(p.first_order_fixed) || 0,
       first_gift: p.first_gift || '',
@@ -117,7 +122,10 @@ function pickFields(body) {
   if (body.platform != null) out.platform = clean(body.platform, 40);
   if (body.handle != null) out.handle = clean(body.handle, 80);
   if (body.country != null) out.country = clean(body.country, 8).toUpperCase();
+  if (body.track != null) out.track = normTrack(body.track);
   if (body.commission_pct != null) out.commission_pct = normPct(body.commission_pct);
+  /* B2B 账户（批发/代发）不拿返佣，花名册里commission_pct 一律锁 0 */
+  if (out.track && out.track !== 'affiliate') out.commission_pct = 0;
   if (body.first_order_fixed != null) out.first_order_fixed = normFixed(body.first_order_fixed);
   if (body.first_gift != null) out.first_gift = clean(body.first_gift, 80);
   /* PIN：传 4 位数字则改，传空串表示清除（网红就不再能查业绩） */
@@ -163,7 +171,7 @@ export async function onRequestPost(context) {
   const now = new Date().toISOString();
   const cols = [
     'code', 'name', 'platform', 'handle', 'country',
-    'commission_pct', 'first_order_fixed', 'first_gift',
+    'track', 'commission_pct', 'first_order_fixed', 'first_gift',
     'pin',
     'status', 'note', 'created_at', 'updated_at',
   ];
@@ -173,7 +181,8 @@ export async function onRequestPost(context) {
     f.platform || '',
     f.handle || '',
     f.country || '',
-    f.commission_pct == null ? 5 : f.commission_pct,
+    f.track || 'affiliate',
+    f.track && f.track !== 'affiliate' ? 0 : (f.commission_pct == null ? 10 : f.commission_pct),
     f.first_order_fixed == null ? 0 : f.first_order_fixed,
     f.first_gift || '',
     f.pin || makePin(),
@@ -211,6 +220,8 @@ export async function onRequestPatch(context) {
   if (!id) return json({ ok: false, error: 'need_id' }, 422);
 
   const f = pickFields(body);
+  /* 把已有伙伴切成 B2B 轨道时，即使没传 commission_pct 也强制清零 */
+  if (f.track && f.track !== 'affiliate') f.commission_pct = 0;
   const sets = [];
   const args = [];
   Object.keys(f).forEach((k) => {

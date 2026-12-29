@@ -16,13 +16,14 @@ import {
   ensureApplicationSchema,
   APP_STATUSES,
   normAppStatus,
+  normAppTrack,
   suggestCode,
   PLATFORM_LABEL,
   FOLLOWER_LABEL,
   FOCUS_LABEL,
 } from '../../_lib/applications.js';
 
-/** 方案定的默认佣金：不低于 10% */
+/** 2026-12-29 Eddy 定：Partner 返佣维持 10%，仅终端客直购单；B2B 轨道恒 0% */
 const DEFAULT_PCT = 10;
 
 function unauthorized() {
@@ -168,18 +169,25 @@ export async function onRequestPost(context) {
 
   /* 已经建过码：直接把现有结果还回去，不重复建 */
   if (Number(app.partner_id) > 0) {
-    const p = await env.DB.prepare('SELECT id, code, pin FROM partners WHERE id = ?')
+    const p = await env.DB.prepare('SELECT id, code, pin, track, commission_pct FROM partners WHERE id = ?')
       .bind(app.partner_id)
       .first();
     if (p && p.id) {
+      const isB2B = p.track && p.track !== 'affiliate';
       return json({
         ok: true,
         id: Number(p.id),
         code: p.code,
         pin: p.pin,
-        link: 'https://eddytrading.com/?pf=' + p.code,
+        track: p.track || 'affiliate',
+        pct: Number(p.commission_pct) || 0,
+        link: isB2B
+          ? 'https://eddytrading.com/?acct=' + encodeURIComponent(p.code) + '&track=' + encodeURIComponent(p.track)
+          : 'https://eddytrading.com/?pf=' + p.code,
         reused: true,
-        text: messageFor(app, p.code, p.pin),
+        text: isB2B
+          ? messageForB2B(app, p.code, p.track)
+          : messageFor(app, p.code, p.pin, Number(p.commission_pct) || DEFAULT_PCT),
       });
     }
   }
@@ -195,13 +203,18 @@ export async function onRequestPost(context) {
   const dupFinal = await env.DB.prepare('SELECT id FROM partners WHERE code = ?').bind(code).first();
   if (dupFinal && dupFinal.id) return json({ ok: false, error: 'code_exists' }, 409);
 
-  /* 2) PIN：后台可以指定，没指定就随机 */
+  /* 2) 轨道与佣金：申请表选的 track 决定建什么码；B2B 恒 0% 返佣 */
   const pin = clean(body.pin, 4).replace(/\D/g, '').slice(0, 4) || makePin();
-  const pct = body.commission_pct == null ? DEFAULT_PCT : normPct(body.commission_pct);
+  const track = normAppTrack(app.track);
+  const isB2B = track !== 'affiliate';
+  const pct = isB2B ? 0 : (body.commission_pct == null ? DEFAULT_PCT : normPct(body.commission_pct));
 
   /* 3) 写 partners */
   const now = new Date().toISOString();
   const noteBits = [];
+  if (app.company) noteBits.push('Company: ' + app.company);
+  if (app.shop_url) noteBits.push('Shop: ' + app.shop_url);
+  if (app.monthly_volume) noteBits.push('Est. monthly volume: ' + app.monthly_volume);
   if (app.handle) noteBits.push((PLATFORM_LABEL[app.platform] || app.platform) + ' ' + app.handle);
   if (app.followers) noteBits.push(FOLLOWER_LABEL[app.followers] || app.followers);
   if (app.audience) noteBits.push(app.audience);
@@ -212,7 +225,7 @@ export async function onRequestPost(context) {
 
   const pcols = [
     'code', 'name', 'platform', 'handle', 'country',
-    'commission_pct', 'first_order_fixed', 'first_gift',
+    'track', 'commission_pct', 'first_order_fixed', 'first_gift',
     'pin', 'status', 'note', 'created_at', 'updated_at',
   ];
   const pvals = [
@@ -221,6 +234,7 @@ export async function onRequestPost(context) {
     PLATFORM_LABEL[app.platform] || app.platform || '',
     app.handle || '',
     '',
+    track,
     pct,
     0,
     '',
@@ -242,21 +256,49 @@ export async function onRequestPost(context) {
   );
   await ustmt.bind(partnerId, code, now, app.id).run();
 
+  const link = isB2B
+    ? 'https://eddytrading.com/?acct=' + encodeURIComponent(code) + '&track=' + encodeURIComponent(track)
+    : 'https://eddytrading.com/?pf=' + code;
+
   return json({
     ok: true,
     id: partnerId,
     code: code,
     pin: pin,
+    track: track,
     pct: pct,
-    link: 'https://eddytrading.com/?pf=' + code,
-    dash: 'https://eddytrading.com/partner.html',
-    text: messageFor(app, code, pin),
+    link: link,
+    dash: isB2B ? '' : 'https://eddytrading.com/partner.html',
+    text: isB2B ? messageForB2B(app, code, track) : messageFor(app, code, pin, pct),
   });
 }
 
-/** 通过后直接可粘贴给网红的一段英文话术 */
-function messageFor(app, code, pin) {
+/** B2B 账户开通话术：阶梯价走账户链接，不叠 10% 返佣 */
+function messageForB2B(app, code, track) {
   const name = (app && app.name) || 'there';
+  const mode = track === 'dropship'
+    ? 'Your account tier is based on paid units accumulated during the calendar month — it resets on the 1st of each month.'
+    : 'Your account tier is based on the quantity in each single order.';
+  return [
+    'Hi ' + name + ', your B2B account is ready 🎉',
+    '',
+    'Your account code: ' + code,
+    'Your account link: https://eddytrading.com/?acct=' + encodeURIComponent(code) + '&track=' + encodeURIComponent(track),
+    'Please keep this link for your own use — do not share it with end customers.',
+    '',
+    'How it works:',
+    '· Public catalogue prices stay the same for everyone; your link unlocks account-only tier pricing inside your account.',
+    '· ' + mode,
+    '· Tiers at 12 / 48 / 144 pcs — perfumes, watches, bags & home appliances: −10% / −15% / −20%; all other products: −3% / −5% / −10%. Below the threshold, standard price applies.',
+    '· No partner commission on B2B orders — the account price is already your margin; you set your own retail price.',
+    '· Send us the product, quantity and shipping address; we confirm goods + freight, then pack and ship (neutral packing available for dropship).',
+  ].join('\n');
+}
+
+/** 通过后直接可粘贴给网红的一段英文话术 */
+function messageFor(app, code, pin, pct) {
+  const name = (app && app.name) || 'there';
+  const rate = Number(pct) || DEFAULT_PCT;
   return [
     'Hi ' + name + ', you are in 🎉',
     '',
@@ -265,10 +307,11 @@ function messageFor(app, code, pin) {
     'Your PIN: ' + pin + '  →  see your earnings any time at https://eddytrading.com/partner.html',
     '',
     'How it works:',
-    '· 10%+ of the product value on every order your link brings in, shipping never counted.',
+    '· ' + rate + '% of the product value on end-customer orders placed directly on eddytrading.com through your link — shipping never counted.',
     '· The click is tracked for 30 days — post once, it keeps working for a month.',
     '· Paid monthly by bank transfer or Wise, once your total reaches €100.',
-    '· Same prices as everyone else sees. The commission comes from us, not from your audience.',
+    '· Same retail prices as everyone else sees. The commission comes from us, not from your audience.',
+    '· If you buy to resell or dropship, ask us for a B2B account instead — wholesale / dropship accounts use account tier pricing and do not carry partner commission.',
     '',
     'We handle stock, packing, shipping, customs and after-sales. You post, we deliver.',
   ].join('\n');

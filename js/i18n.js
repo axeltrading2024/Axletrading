@@ -22,19 +22,46 @@
     nav_partner: { en: 'Partners', es: 'Socios' , fr: 'Partenaires' },
     footer_partner: { en: 'Partner program', es: 'Programa de socios' , fr: 'Programme partenaires' },
     band_title: {
-      en: 'You have the audience. <em>We have the warehouse.</em>',
-      es: 'Tú tienes la audiencia. <em>Nosotros tenemos el almacén.</em>',
-      fr: 'Vous avez l\'audience. <em>Nous avons l\'entrepôt.</em>'
+      en: 'Two ways to grow <em>with EddySupply.</em>',
+      es: 'Dos formas de crecer <em>con EddySupply.</em>',
+      fr: 'Deux façons de grandir <em>avec EddySupply.</em>'
     },
     band_sub: {
-      en: 'Post our products and earn 10% or more on every order your link brings in — we handle stock, shipping and after-sales.',
-      es: 'Publica nuestros productos y gana un 10% o más en cada pedido que traiga tu enlace — nosotros nos ocupamos del stock, el envío y la posventa.',
-      fr: 'Publiez nos produits et gagnez 10% ou plus sur chaque commande apportée par votre lien — nous gérons le stock, l\'expédition et le service après-vente.'
+      en: 'Have a budget and want to resell? Apply for a B2B account with account-only tier pricing. Prefer to stay asset-light and focus on marketing? Join the affiliate program and earn 10% on direct orders. Choose your track on the next page.',
+      es: '¿Tienes presupuesto y quieres revender? Solicita una cuenta B2B con precios por tramo exclusivos para tu cuenta. ¿Prefieres operar sin inventario y centrarte en marketing? Únete al programa de afiliados y gana un 10% en pedidos directos. Elige tu modalidad en la siguiente página.',
+      fr: 'Vous avez un budget et souhaitez revendre ? Demandez un compte B2B avec des tarifs par palier réservés à votre compte. Vous préférez rester léger et vous concentrer sur le marketing ? Rejoignez le programme d\'affiliation et gagnez 10% sur les commandes directes. Choisissez votre formule sur la page suivante.'
     },
     band_cta: {
-      en: 'Join the partner program',
-      es: 'Únete al programa',
-      fr: 'Rejoindre le programme'
+      en: 'Work with us',
+      es: 'Trabaja con nosotros',
+      fr: 'Travaillez avec nous'
+    },
+    band_b2b_cta: {
+      en: 'Apply for a B2B account',
+      es: 'Solicitar cuenta B2B',
+      fr: 'Demander un compte B2B'
+    },
+    acct_tier_title: { en: 'Account pricing', es: 'Precios de cuenta', fr: 'Tarifs compte' },
+    acct_off: { en: '−{n}% account', es: '−{n}% cuenta', fr: '−{n}% compte' },
+    acct_wholesale_note: {
+      en: 'Account {n} · Wholesale · tier based on this order\'s quantity',
+      es: 'Cuenta {n} · Mayoreo · tramo según la cantidad de este pedido',
+      fr: 'Compte {n} · Grossiste · palier selon la quantité de cette commande'
+    },
+    acct_dropship_note: {
+      en: 'Account {n} · Dropship · {u} pcs paid this month, resets on the 1st',
+      es: 'Cuenta {n} · Dropship · {u} uds pagadas este mes, se reinicia el día 1',
+      fr: 'Compte {n} · Dropship · {u} pièces payées ce mois, remise à zéro le 1er'
+    },
+    acct_bar_wholesale: {
+      en: 'B2B account {n} · Wholesale · account pricing applied',
+      es: 'Cuenta B2B {n} · Mayoreo · precios de cuenta aplicados',
+      fr: 'Compte B2B {n} · Grossiste · tarifs compte appliqués'
+    },
+    acct_bar_dropship: {
+      en: 'B2B account {n} · Dropship · {u} pcs paid this month (resets on the 1st)',
+      es: 'Cuenta B2B {n} · Dropship · {u} uds pagadas este mes (se reinicia el día 1)',
+      fr: 'Compte B2B {n} · Dropship · {u} pièces payées ce mois (remise à zéro le 1er)'
     },
     search_placeholder: { en: 'Search product, brand, category…', es: 'Busca producto, marca o categoría…' , fr: 'Rechercher un produit, une marque, une catégorie…' },
     search_hot: { en: 'Popular:', es: 'Popular:' , fr: 'Populaire :' },

@@ -16,6 +16,7 @@ import {
   normCommissionStatus,
   calcCommission,
   hasWonBefore,
+  bjMonthKey,
 } from '../../_lib/partners.js';
 
 function unauthorized() {
@@ -174,7 +175,8 @@ export async function onRequestPatch(context) {
       if (!partnerRow) return json({ ok: false, error: 'unknown_partner' }, 422);
       pCode = partnerRow.code;
       pName = clean(partnerRow.name, 80);
-      pPct = Number(partnerRow.commission_pct) || 0;
+      pPct = (partnerRow.track && partnerRow.track !== 'affiliate')
+        ? 0 : (Number(partnerRow.commission_pct) || 0);
       pGift = clean(partnerRow.first_gift, 80);
       if (!pAttr) pAttr = now;
     }
@@ -199,7 +201,7 @@ export async function onRequestPatch(context) {
       const isFirst = !(await hasWonBefore(env, pCode, id));
       const r = calcCommission(partnerRow, base, isFirst);
       amt = r.amt;
-      pPct = r.pct;
+      pPct = r.pct;   // B2B 轨道被 calcCommission 硬锁成 0，不显示误导性比例
     }
   } else if (statusChanged && status !== 'won') {
     /* 退回未成交/已放弃，佣金清零，避免旧账挂在那 */
@@ -241,6 +243,30 @@ export async function onRequestPatch(context) {
 
   const stmt = env.DB.prepare('UPDATE quotes SET ' + sets.join(', ') + ' WHERE id = ?');
   const res = await stmt.bind.apply(stmt, args).run();
+
+  /* ---- 5. 代发账户月度累计：只统计已付款(won)订单件数，北京时间次月归零 ---- */
+  if (cur.acct_code && cur.acct_track === 'dropship' && status !== cur.status) {
+    try {
+      const acctRow = await env.DB.prepare('SELECT * FROM partners WHERE code = ?')
+        .bind(cur.acct_code).first();
+      if (acctRow) {
+        const mk = bjMonthKey();
+        const sameMonth = (acctRow.month_key || '') === mk;
+        let units = sameMonth ? (Number(acctRow.month_units) || 0) : 0;
+        const qty = Math.max(0, Number(cur.units) || 0);
+        let touched = true;
+        if (status === 'won') units += qty;
+        else if (status !== 'won' && sameMonth) units = Math.max(0, units - qty);
+        else touched = false;
+        if (touched) {
+          await env.DB.prepare(
+            'UPDATE partners SET month_key = ?, month_units = ?, updated_at = ? WHERE id = ?'
+          ).bind(mk, units, now, acctRow.id).run();
+        }
+      }
+    } catch (e) {}
+  }
+
   return json({
     ok: true,
     changed: (res && res.meta && res.meta.changes) || 0,

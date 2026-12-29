@@ -2,7 +2,7 @@
  * POST /api/partner/apply —— 招募页「申请成为合作伙伴」表单
  *
  * 防垃圾三重（与 /api/inquiry 同一套思路）：
- *   1) 蜜罐字段 company：真人看不见，机器人会填 → 静默返回成功
+ *   1) 蜜罐字段 fax：真人看不见，机器人会填 → 静默返回成功
  *   2) 时间陷阱：表单渲染到提交 < 1.5 秒 → 丢弃
  *   3) 同 IP 10 分钟最多 3 条（IP 只存加盐哈希，不留明文）
  *
@@ -41,7 +41,7 @@ export async function onRequestPost(context) {
   if (!body || typeof body !== 'object') return json({ ok: false, error: 'bad_request' }, 400);
 
   /* ---------- 2. 蜜罐 + 时间陷阱 ---------- */
-  if (clean(body.company, 80)) return json({ ok: true, id: 0 });
+  if (clean(body.fax, 80)) return json({ ok: true, id: 0 });
   const ts = Number(body.ts || 0);
   if (!ts || Date.now() - ts < 1500) return json({ ok: true, id: 0 });
 
@@ -63,7 +63,8 @@ export async function onRequestPost(context) {
 
     /* ---------- 6. 入库 ---------- */
     const cols = [
-      'created_at', 'status', 'name', 'contact_type', 'contact', 'email', 'country',
+      'created_at', 'status', 'track', 'company', 'shop_url', 'monthly_volume',
+      'name', 'contact_type', 'contact', 'email', 'country',
       'platform', 'handle', 'followers', 'audience', 'focus', 'pitch', 'lang',
       'page', 'referrer', 'ua', 'ip_hash',
     ];

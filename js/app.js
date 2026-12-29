@@ -120,6 +120,114 @@
     return pr ? pr.symbol : String(p || '').replace(/[0-9.,\s]/g, '');
   }
 
+  /* ---------------- B2B 账户码（?acct=）：优惠只在账户内显示 ----------------
+   * 2026-12-29 Eddy 定：
+   *   · 公众访客一律原价，无任何阶梯/批发价展示
+   *   · 批发商 wholesale：按单笔下单数量给档
+   *   · 代发商 dropship：按当月累计已付款件数给档，北京时间次月 1 日 00:00 归零
+   *   · 达标从达标那一单起生效，不追溯已付单；与 Partner 返佣互斥 */
+  var ACCT_RE = /^[a-z0-9][a-z0-9\-_]{1,23}$/;
+  var ACCT_TTL_MS = 30 * 24 * 60 * 60 * 1000;
+  var b2bState = null;
+
+  function acctKey() {
+    return (window.B2B_RULES && window.B2B_RULES.acctKey) || 'edsup_acct';
+  }
+  function bjMonthKey() {
+    var tz = (window.B2B_RULES && window.B2B_RULES.resetTzHours) || 8;
+    return new Date(Date.now() + tz * 3600000).toISOString().slice(0, 7);
+  }
+  function b2bSave(o) {
+    b2bState = o;
+    try { localStorage.setItem(acctKey(), JSON.stringify(o)); } catch (e) {}
+  }
+  function b2bAccount() {
+    var R = window.B2B_RULES;
+    if (!(R && R.enabled)) return null;
+    var mk = bjMonthKey();
+    if (b2bState) {
+      if (b2bState.monthKey && b2bState.monthKey !== mk) {
+        b2bState.monthUnits = 0;
+        b2bState.monthKey = mk;
+        try { localStorage.setItem(acctKey(), JSON.stringify(b2bState)); } catch (e) {}
+      }
+      return b2bState;
+    }
+    try {
+      var raw = localStorage.getItem(acctKey());
+      if (!raw) return null;
+      var o = JSON.parse(raw);
+      if (!o || !o.code || !ACCT_RE.test(o.code)) return null;
+      if (o.ts && Date.now() - Number(o.ts) > ACCT_TTL_MS) {
+        localStorage.removeItem(acctKey());
+        return null;
+      }
+      b2bState = {
+        code: o.code,
+        track: o.track === 'dropship' ? 'dropship' : 'wholesale',
+        monthUnits: Math.max(0, parseInt(o.monthUnits, 10) || 0),
+        monthKey: o.monthKey || mk,
+        name: o.name || '',
+        ts: o.ts || Date.now()
+      };
+      return b2bState;
+    } catch (e) { return null; }
+  }
+  /** 进站检查 ?acct=；可选 &track=wholesale|dropship&units=N 便于本地演练 */
+  function b2bCapture() {
+    var R = window.B2B_RULES;
+    if (!(R && R.enabled)) return;
+    var m = /[?&]acct=([^&#]+)/.exec(location.search || '');
+    if (!m) return;
+    var code = decodeURIComponent(m[1]).trim().toLowerCase();
+    if (!ACCT_RE.test(code)) return;
+    var q = function (k) {
+      var r = new RegExp('[?&]' + k + '=([^&#]+)').exec(location.search || '');
+      return r ? decodeURIComponent(r[1]) : '';
+    };
+    b2bSave({
+      code: code,
+      track: q('track') === 'dropship' ? 'dropship' : 'wholesale',
+      monthUnits: Math.max(0, parseInt(q('units'), 10) || 0),
+      monthKey: bjMonthKey(),
+      name: q('name') ? q('name').slice(0, 80) : '',
+      ts: Date.now()
+    });
+  }
+  b2bCapture();
+
+  /** 向服务端同步账户类型与当月已付款累计件数；后端未部署时静默忽略 */
+  function b2bSyncServer() {
+    var a = b2bAccount();
+    if (!a || !window.fetch) return;
+    try {
+      fetch('/api/b2b/account?code=' + encodeURIComponent(a.code), { cache: 'no-store' })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (j) {
+          if (!j || !j.ok || !j.account) {
+            /* 后端明确说不是有效 B2B 账户 → 清掉本地账户态，回退原价 */
+            if (j && (j.error === 'not_b2b' || j.error === 'need_code')) {
+              try { localStorage.removeItem(acctKey()); } catch (e) {}
+              b2bState = null;
+              if (window.refreshB2BUI) window.refreshB2BUI();
+            }
+            return;
+          }
+          var s = j.account;
+          b2bSave({
+            code: a.code,
+            track: s.track === 'dropship' ? 'dropship' : 'wholesale',
+            monthUnits: Math.max(0, parseInt(s.month_units, 10) || 0),
+            monthKey: s.month_key || bjMonthKey(),
+            name: s.name || a.name,
+            ts: Date.now()
+          });
+          if (window.refreshB2BUI) window.refreshB2BUI();
+        })
+        .catch(function () {});
+    } catch (e) {}
+  }
+
   /* ---------------- 阶梯价：全站金额计算统一入口 ----------------
    * 2026-11-23：客户在详情页看到 Volume pricing「量大有折」，
    * 但购物车/报价/付款此前仍按原价×数量算，口径不一致。
@@ -145,6 +253,13 @@
   function hasVolumeDiscount(priceStr, qty, pid) {
     var r = tierCalc(priceStr, qty, pid);
     return !r.noPrice && r.factor < 1;
+  }
+
+  /** 折扣角标文案：公众不出现，B2B 账户内显示「账户价 −N%」 */
+  function volTagText(it) {
+    var r = tierCalc(it.price, it.qty, it.id);
+    var n = Math.round((1 - r.factor) * 100);
+    return window.T(b2bAccount() ? 'acct_off' : 'volume_off', { n: n });
   }
 
   function param(name) {
@@ -1435,7 +1550,14 @@
           : '') + '</div>';
       return;
     }
-    body.innerHTML = Store.items.map(function (it) {
+    var a = b2bAccount();
+    var acctBar = a
+      ? '<div class="inq-acct-bar" data-acct-bar>' + esc(
+          window.T(a.track === 'dropship' ? 'acct_bar_dropship' : 'acct_bar_wholesale',
+            { n: a.name || a.code, u: a.monthUnits || 0 })
+        ) + '</div>'
+      : '';
+    body.innerHTML = acctBar + Store.items.map(function (it) {
       var key = itemKey(it);
       var minQ = minQtyOf(it);
       var atMin = minQ > 1 && it.qty <= minQ;   // 已到起订量 → 减号锁定
@@ -1448,7 +1570,7 @@
             '<p class="i-name">' + esc(it.name) + (it.variant ? ' <span class="i-var">· ' + esc(it.variant) + '</span>' : '') + '</p>' +
             '<p class="i-brand">' + esc(it.brand) + '</p>' +
             (discounted
-              ? '<p class="i-price"><span class="i-was">' + esc(it.price) + '</span> <span class="i-now">' + esc(money(unitPriceNum(it.price, it.qty, it.id), priceSymbol(it.price))) + '</span> <span class="i-line">' + esc(lineTotal) + '</span><span class="i-voltag">' + esc(window.T('volume_off', { n: Math.round((1 - tierCalc(it.price, it.qty, it.id).factor) * 100) })) + '</span></p>'
+              ? '<p class="i-price"><span class="i-was">' + esc(it.price) + '</span> <span class="i-now">' + esc(money(unitPriceNum(it.price, it.qty, it.id), priceSymbol(it.price))) + '</span> <span class="i-line">' + esc(lineTotal) + '</span><span class="i-voltag">' + esc(volTagText(it)) + '</span></p>'
               : '<p class="i-price">' + esc(it.price) + '</p>') +
             '<div class="qty">' +
               '<button type="button" data-qty="' + esc(key) + '" data-delta="-1" aria-label="Decrease"' +
@@ -2543,7 +2665,7 @@
   /** 该商品挂在哪个阶梯组（TIER_PRICING.productSets / collectionSets）；没有则返回 null */
   function tierSetFor(pid) {
     var t = window.TIER_PRICING;
-    if (!t || !t.enabled || !t.sets || !pid) return null;
+    if (!t || !t.sets || !pid) return null;
     var p = getProduct(pid);
     if (!p) return null;
     var name = (t.productSets && t.productSets[p.id]) ||
@@ -2551,11 +2673,11 @@
     return (name && t.sets[name] && t.sets[name].length) ? t.sets[name] : null;
   }
 
-  /** 当前生效的阶梯档位；带 pid 时优先用该商品所属组的阶梯，否则用默认 tiers。
-   *  data.js 里 TIER_PRICING.enabled = false 即整体关闭 */
+  /** 当前生效的阶梯档位：公众一律 null（原价），仅 B2B 账户内启用
+   *  带 pid 时优先用该商品所属组的阶梯，否则用默认 tiers */
   function tierList(pid) {
     var t = window.TIER_PRICING;
-    if (!(t && t.enabled)) return null;
+    if (!t || !b2bAccount()) return null;
     var set = tierSetFor(pid);
     if (set) return set;
     return (t.tiers && t.tiers.length) ? t.tiers : null;
@@ -2623,11 +2745,15 @@
     var pr = parsePrice(priceStr);
     var q = Math.max(1, parseInt(qty, 10) || 1);
     if (!pr) return { noPrice: true, qty: q };
-    var t = tierFor(q, pid);
+    var a = b2bAccount();
+    /* 批发按本单数量；代发按「本月已付款累计 + 本单数量」判定档位，
+       但总价只按本单数量计，不把历史件数算进金额 */
+    var eff = (a && a.track === 'dropship') ? q + (Number(a.monthUnits) || 0) : q;
+    var t = tierFor(eff, pid);
     var f = t ? t.factor : 1;
     var unit = pr.value * f;
     return {
-      sym: pr.symbol, qty: q, tier: t, factor: f,
+      sym: pr.symbol, qty: q, effQty: eff, tier: t, factor: f,
       base: pr.value, unit: unit, total: unit * q,
       saved: (pr.value - unit) * q
     };
@@ -2656,6 +2782,9 @@
     if (!pr) return '';
     var sv = tierSummaryVars(p.id);
     var sum = sv && sv.p > 0 ? window.T('tier_sum', sv) : window.T('tier_sum_flat', { n: list.length });
+    var a = b2bAccount();
+    var title = a ? (window.T('acct_tier_title') || 'Account pricing') : (window.T('tier_title') || 'Volume pricing');
+    var badge = a ? (a.name || a.code) : (window.T('tier_auto') || 'Auto-applied');
     var rows = list.map(function (t, i) {
       var label = (t.max === null || t.max === undefined) ? (t.min + '+') : (t.min + '–' + t.max);
       var off = t.factor < 1 ? '<em class="tier-off">−' + Math.round((1 - t.factor) * 100) + '%</em>' : '';
@@ -2665,9 +2794,9 @@
     return '' +
       '<div class="tier-box" data-tier-box data-tier-base="' + esc(p.price) + '" data-tier-pid="' + esc(p.id) + '">' +
         '<button class="tier-head" type="button" data-tier-toggle aria-expanded="false" aria-controls="tier-body">' +
-          '<span class="tier-title" data-i18n="tier_title">Volume pricing</span>' +
+          '<span class="tier-title">' + esc(title) + '</span>' +
           '<span class="tier-sum" data-tier-sum>' + esc(sum) + '</span>' +
-          '<span class="tier-badge" data-i18n="tier_auto">Auto-applied</span>' +
+          '<span class="tier-badge">' + esc(badge) + '</span>' +
           '<span class="tier-chev" aria-hidden="true">' +
             '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>' +
           '</span>' +
@@ -2684,6 +2813,7 @@
               '<span><span data-i18n="tier_total">Total</span><b data-tier-total>—</b></span>' +
             '</div>' +
           '</div>' +
+          '<p class="tier-acct-note" data-tier-acct hidden></p>' +
           '<p class="tier-saved" data-tier-saved></p>' +
           '<p class="tier-moq" data-tier-moq hidden></p>' +
         '</div></div>' +
@@ -2703,6 +2833,20 @@
     var totalEl = $('[data-tier-total]', box);
     var savedEl = $('[data-tier-saved]', box);
     var moqEl = $('[data-tier-moq]', box);
+    var acctEl = $('[data-tier-acct]', box);
+    if (acctEl) {
+      var a = b2bAccount();
+      if (a && a.track === 'dropship') {
+        acctEl.textContent = window.T('acct_dropship_note', { n: a.name || a.code, u: a.monthUnits || 0 });
+        acctEl.hidden = false;
+      } else if (a) {
+        acctEl.textContent = window.T('acct_wholesale_note', { n: a.name || a.code });
+        acctEl.hidden = false;
+      } else {
+        acctEl.textContent = '';
+        acctEl.hidden = true;
+      }
+    }
     if (r.noPrice) {
       if (unitEl) unitEl.textContent = '—';
       if (totalEl) totalEl.textContent = '—';
@@ -2756,6 +2900,11 @@
       el.textContent = sv.p > 0 ? window.T('tier_sum', sv) : window.T('tier_sum_flat', { n: sv.n });
     });
     updateTierBox();
+    /* 后端同步完账户类型与当月累计后，刷新本页依赖账户态的展示 */
+    window.refreshB2BUI = function () {
+      updateTierBox();
+      renderInquiry();
+    };
   }
 
   /** 体积重（kg）= 长×宽×高(cm) ÷ divisor；三边没填全就返回 0 */
@@ -2853,7 +3002,8 @@
       var minQ = minQtyOf(it);
       var atMin = minQ > 1 && it.qty <= minQ;
       var discounted = hasVolumeDiscount(it.price, it.qty, it.id);
-      var lineTotal = discounted ? money(lineTotalNum(it.price, it.qty, it.id), priceSymbol(it.price)) : '';
+      /* 2026-12-29：前台阶梯价已撤，但数量 > 1 的报价单仍显示「单价 × 数量 = 小计」（按原价） */
+      var lineTotal = it.qty > 1 ? money(lineTotalNum(it.price, it.qty, it.id), priceSymbol(it.price)) : '';
       var unitNow = discounted ? money(unitPriceNum(it.price, it.qty, it.id), priceSymbol(it.price)) : '';
       return '' +
         '<div class="inq-item">' +
@@ -2867,7 +3017,7 @@
                 ? ('<span class="i-was">' + esc(it.price) + '</span> <span class="i-now">' + esc(unitNow) + '</span>' + (it.qty > 1 ? ' × ' + it.qty : ''))
                 : ('<span>' + esc(it.price) + (it.qty > 1 ? ' × ' + it.qty : '') + '</span>')) +
               ((it.qty > 1 || discounted) && lineTotal ? '<span class="i-line">' + esc(lineTotal) + '</span>' : '') +
-              (discounted ? '<span class="i-voltag">' + esc(window.T('volume_off', { n: Math.round((1 - tierCalc(it.price, it.qty, it.id).factor) * 100) })) + '</span>' : '') +
+              (discounted ? '<span class="i-voltag">' + esc(volTagText(it)) + '</span>' : '') +
             '</p>' +
             '<div class="qty">' +
               '<button type="button" data-sqty="' + idx + '" data-delta="-1" aria-label="Decrease"' +
@@ -3052,6 +3202,7 @@
   pfCapture();
   /* 给 pay.html 这类独立页面用：它们不共享本文件的局部作用域 */
   window.eddyPfCode = pfCode;
+  window.eddyAcct = b2bAccount;
 
   /** 浏览器匿名 ID：只用来区分「不同的人拼了同一份清单」，不含任何个人信息 */
   function clientId() {
@@ -3102,9 +3253,16 @@
         referrer: (document.referrer || '').slice(0, 200),
       };
 
-      /* 归因码：有就带上，没有不发这个字段（老后端也不会因此报错） */
+      /* 归因码与 B2B 账户互斥：带 acct 的订单不记 partner 返佣 */
+      var acct = b2bAccount();
       var pf = pfCode();
-      if (pf) payload.pf = pf;
+      if (acct) {
+        payload.acct = acct.code;
+        payload.acct_track = acct.track;
+        payload.acct_month_units = acct.monthUnits || 0;
+      } else if (pf) {
+        payload.pf = pf;
+      }
 
       /* 本地留一份清单快照：付款页只带单号+金额，
          万一这条 POST 被拦（旧缓存里的老 JS、断网、插件拦截），
@@ -3578,6 +3736,7 @@
     syncAddButtons();
     initInquiry();
     initShipping();   // 抽屉里的运费估算（阶梯价在 initProduct 内初始化）
+    b2bSyncServer();  // 有 ?acct= 时向服务端同步账户类型与当月累计
 
     /* ?cart=1：从付款页「Back to cart」回来时，直接把询价篮重新打开
        （篮子空着就不弹，回到目录页正常浏览；开完把参数从地址栏抹掉，刷新不再弹） */

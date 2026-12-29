@@ -2098,7 +2098,6 @@ window.PRODUCTS = [
     "weight": 2.93,
     "video": "img/vid/b.mp4",
     "images": [
-      "img/prod/gal/b-g1.jpg",
       "img/prod/gal/b-g2.jpg",
       "img/prod/gal/b-g3.jpg"
     ],
@@ -4805,12 +4804,15 @@ window.SHIPPING_RATES = {
 };
 
 window.TIER_PRICING = {
-  enabled: true,
-  /* 默认阶梯：香水 / 手表 / 包包 / 家电 以外的品类沿用这套（暂不动） */
+  /* 2026-12-29 Eddy 定：前台撤掉全部阶梯价展示，一律按原价计算；
+     配置保留，仅在 B2B 账户（批发/代发）内启用这套档位 */
+  enabled: false,
+  /* 默认阶梯：香水 / 手表 / 包包 / 家电 以外的品类，12 / 48 / 144 三档 −3% / −5% / −10% */
   tiers: [
-    { min: 1,   max: 99,  factor: 1.00 },
-    { min: 100, max: 499, factor: 0.95 },
-    { min: 500, max: null, factor: 0.90 }
+    { min: 1,   max: 11,  factor: 1.00 },
+    { min: 12,  max: 47,  factor: 0.97 },
+    { min: 48,  max: 143, factor: 0.95 },
+    { min: 144, max: null, factor: 0.90 }
   ],
   /* 2026-12-28 Eddy 定：香水 / 手表 / 包包 / 家电 改用四档阶梯
      1–11 原价 · 12–47 −10% · 48–143 −15% · 144+ −20% */
@@ -4834,6 +4836,20 @@ window.TIER_PRICING = {
     "chanel-bag": "fourTier", "coach-bag": "fourTier", "goyard-bag": "fourTier",
     "herm-s-bag": "fourTier", "louis-vuitton-bag": "fourTier", "prada-bag": "fourTier", "b-3": "fourTier"
   }
+};
+
+/* 2026-12-29 Eddy 定：B2B 账户内优惠规则（公众访客不启用）
+   · wholesale 批发商：按单笔下单数量给档
+   · dropship  代发商：按当月累计已付款件数给档，北京时间次月 1 日 00:00 归零
+   · 达标从达标那一单起生效，不追溯已付款订单；与 Partner 10% 返佣互斥 */
+window.B2B_RULES = {
+  enabled: true,
+  acctKey: "edsup_acct",
+  tracks: {
+    wholesale: "per_order",
+    dropship: "monthly_cumulative"
+  },
+  resetTzHours: 8
 };
 
 window.FX_RATES = {

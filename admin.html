@@ -153,13 +153,19 @@
             <input data-pf-handle placeholder="@anna.k" maxlength="80"></label>
           <label class="partner-field"><span>国家码</span>
             <input data-pf-country placeholder="ES" maxlength="2"></label>
+          <label class="partner-field"><span>账户轨道</span>
+            <select data-pf-track>
+              <option value="affiliate">Partner 联盟（终端直购返佣）</option>
+              <option value="wholesale">Wholesale 批发账户（单笔数量档）</option>
+              <option value="dropship">Dropship 代发账户（月度累计档）</option>
+            </select></label>
           <label class="partner-field"><span>状态</span>
             <select data-pf-status>
               <option value="active">合作中</option>
               <option value="paused">已暂停</option>
               <option value="archived">已归档</option>
             </select></label>
-          <label class="partner-field"><span>佣金比例 %（走货值，不含运费）</span>
+          <label class="partner-field"><span>佣金比例 %（仅 Partner 轨道；B2B 恒为 0）</span>
             <input data-pf-pct type="number" step="0.5" min="0" max="15" placeholder="5"></label>
           <label class="partner-field"><span>首单固定额 €（0 = 不启用，按比例算）</span>
             <input data-pf-fixed type="number" step="1" min="0" max="500" placeholder="0"></label>
@@ -179,7 +185,7 @@
         <p class="leads-empty">还没有连接。填好口令点「连接并刷新」。</p>
       </div>
 
-      <p class="quotes-foot-note">佣金只按<b>商品货值</b>算，不含运费。比例在归因那一刻就快照进单里，之后你改比例，历史单不受影响。<br>链接形如 <code>https://eddytrading.com/?pf=anna</code>，客户点进来 30 天内的单都算她的；客户在 WhatsApp 里「报名字」的单，到上面报价单卡片里手动选一次来源即可。</p>
+      <p class="quotes-foot-note">三类账户分开：<b>Partner</b> 走 <code>?pf=码</code>，终端客直购按货值返佣 10%（不含运费）；<b>Wholesale / Dropship</b> 走 <code>?acct=码</code>，前台一律原价，只有带专属账户码进站才显示账户阶梯价（批发按单笔数量、代发按当月累计已付款件数，北京时间次月 1 日归零），<b>返佣恒为 0</b>。<br>客户在 WhatsApp 里「报名字」的单，到上面报价单卡片里手动选一次来源即可。</p>
     </section>
 
     <!-- 合作申请：join.html 招募页收上来的，通过后一键建 pf 码 -->
@@ -201,7 +207,7 @@
         <p class="leads-empty">还没有连接。填好口令点「连接并刷新」。</p>
       </div>
 
-      <p class="quotes-foot-note">点「通过并建码」，系统会按昵称生成 pf 码（重名自动加 -2）、随机 4 位 PIN、佣金默认 10%，并把一段可粘贴的话术准备好。<br>申请表在 <code>join.html</code>，页面上没有「申请入口」以外的任何东西，网红填完就进这个列表。</p>
+      <p class="quotes-foot-note">点「通过并建码」，系统按申请时选的轨道自动建码：Affiliate 建 <code>?pf=码</code> + 4 位 PIN + 默认 <b>10%</b> 佣金；Wholesale / Dropship 建 <code>?acct=码</code> + 佣金 <b>0%</b>，并各生成一段可粘贴的话术。<br>申请表在 <code>join.html</code>（单表单先选轨道）；也可在「分销伙伴」面板用 <code>+ 新增伙伴</code> 手动建码。</p>
     </section>
 
     <div class="admin-layout" data-page-node-id="QyiPXiHFeJ3iJhWp2RRwPQ">
@@ -458,7 +464,7 @@
 
   </main>
 
-  <script src="js/data.js?v=20261228a"></script>
+  <script src="js/data.js?v=20261229c"></script>
   <script>
 /* ============================================================
  *  产品管理后台逻辑（admin.html）
@@ -545,7 +551,7 @@
   /* 2026-10-21：data.js 尾附的三块配置（运费分区 / 阶梯价 / 汇率）。
      后台一键发布会重新生成 data.js，以前会丢掉它们（新访客就没有阶梯价和运费估算），
      这里作为常量原样拼回生成结果末尾，保证永不丢失。 */
-  var GH_TAIL_BLOCKS = "window.SHIPPING_RATES = {\n  divisor: 6000,\n  roundKg: 1,\n  /* 旺季（含首尾，按北京时间 UTC+8）：perKg；其余月份：offPerKg（未配置则沿用 perKg） */\n  peakSeason: { from: \"10-01\", to: \"12-30\" },\n  zones: [\n    {\n      id: \"US\", en: \"United States & Mexico\", es: \"EE. UU. y México\",\n      base: 40, perKg: 25, offPerKg: 18, currency: \"USD\",\n      transit: { en: \"7–12 business days\", es: \"7–12 días hábiles\" },\n      countries: [\"US\", \"MX\"]\n    },\n    {\n      id: \"CA\", en: \"Canada\", es: \"Canadá\",\n      base: 40, perKg: 20, offPerKg: 15, currency: \"USD\",\n      transit: { en: \"7–12 business days\", es: \"7–12 días hábiles\" },\n      countries: [\"CA\"]\n    },\n    {\n      id: \"EU\", en: \"Europe (EU · UK · NO · SE · DK)\", es: \"Europa (UE · Reino Unido · NO · SE · DK)\",\n      base: 30, perKg: 12, offPerKg: 10, currency: \"EUR\",\n      transit: { en: \"5–8 business days\", es: \"5–8 días hábiles\" },\n      countries: [\"GB\", \"DE\", \"FR\", \"ES\", \"IT\", \"NL\", \"BE\", \"AT\", \"SE\", \"NO\", \"DK\",\n                  \"FI\", \"IE\", \"PT\", \"PL\", \"CZ\", \"GR\", \"HU\", \"RO\", \"TR\"]\n    },\n    {\n      id: \"AU\", en: \"Australia & New Zealand\", es: \"Australia y Nueva Zelanda\",\n      base: 30, perKg: 10, currency: \"USD\",\n      transit: { en: \"8–14 business days\", es: \"8–14 días hábiles\" },\n      countries: [\"AU\", \"NZ\"]\n    }\n  ],\n  /* 未覆盖国家：只提示，不估价 */\n  quoteFallback: true\n};\n\nwindow.TIER_PRICING = {\n  enabled: true,\n  /* 默认阶梯：香水 / 手表 / 包包 / 家电 以外的品类沿用这套（暂不动） */\n  tiers: [\n    { min: 1,   max: 99,  factor: 1.00 },\n    { min: 100, max: 499, factor: 0.95 },\n    { min: 500, max: null, factor: 0.90 }\n  ],\n  /* 2026-12-28 Eddy 定：香水 / 手表 / 包包 / 家电 改用四档阶梯\n     1–11 原价 · 12–47 −10% · 48–143 −15% · 144+ −20% */\n  sets: {\n    fourTier: [\n      { min: 1,   max: 11,  factor: 1.00 },\n      { min: 12,  max: 47,  factor: 0.90 },\n      { min: 48,  max: 143, factor: 0.85 },\n      { min: 144, max: null, factor: 0.80 }\n    ]\n  },\n  /* 按分类挂四档：香水 perfumes、手表 watches、家电 hair-dryers */\n  collectionSets: {\n    perfumes: \"fourTier\",\n    watches: \"fourTier\",\n    \"hair-dryers\": \"fourTier\"\n  },\n  /* 包包挂在 Fashion Accessories(sunglasses) 下，和墨镜、腰带混卖，只能按商品 id 单独指定 */\n  productSets: {\n    \"g\": \"fourTier\", \"l\": \"fourTier\", \"g-2\": \"fourTier\", \"l-5\": \"fourTier\", \"p-3\": \"fourTier\",\n    \"chanel-bag\": \"fourTier\", \"coach-bag\": \"fourTier\", \"goyard-bag\": \"fourTier\",\n    \"herm-s-bag\": \"fourTier\", \"louis-vuitton-bag\": \"fourTier\", \"prada-bag\": \"fourTier\", \"b-3\": \"fourTier\"\n  }\n};\n\nwindow.FX_RATES = {\n  base: \"EUR\",\n  rates: { EUR: 1, USD: 1.1 }\n};";
+  var GH_TAIL_BLOCKS = "window.SHIPPING_RATES = {\n  divisor: 6000,\n  roundKg: 1,\n  /* 旺季（含首尾，按北京时间 UTC+8）：perKg；其余月份：offPerKg（未配置则沿用 perKg） */\n  peakSeason: { from: \"10-01\", to: \"12-30\" },\n  zones: [\n    {\n      id: \"US\", en: \"United States & Mexico\", es: \"EE. UU. y México\",\n      base: 40, perKg: 25, offPerKg: 18, currency: \"USD\",\n      transit: { en: \"7–12 business days\", es: \"7–12 días hábiles\" },\n      countries: [\"US\", \"MX\"]\n    },\n    {\n      id: \"CA\", en: \"Canada\", es: \"Canadá\",\n      base: 40, perKg: 20, offPerKg: 15, currency: \"USD\",\n      transit: { en: \"7–12 business days\", es: \"7–12 días hábiles\" },\n      countries: [\"CA\"]\n    },\n    {\n      id: \"EU\", en: \"Europe (EU · UK · NO · SE · DK)\", es: \"Europa (UE · Reino Unido · NO · SE · DK)\",\n      base: 30, perKg: 12, offPerKg: 10, currency: \"EUR\",\n      transit: { en: \"5–8 business days\", es: \"5–8 días hábiles\" },\n      countries: [\"GB\", \"DE\", \"FR\", \"ES\", \"IT\", \"NL\", \"BE\", \"AT\", \"SE\", \"NO\", \"DK\",\n                  \"FI\", \"IE\", \"PT\", \"PL\", \"CZ\", \"GR\", \"HU\", \"RO\", \"TR\"]\n    },\n    {\n      id: \"AU\", en: \"Australia & New Zealand\", es: \"Australia y Nueva Zelanda\",\n      base: 30, perKg: 10, currency: \"USD\",\n      transit: { en: \"8–14 business days\", es: \"8–14 días hábiles\" },\n      countries: [\"AU\", \"NZ\"]\n    }\n  ],\n  /* 未覆盖国家：只提示，不估价 */\n  quoteFallback: true\n};\n\nwindow.TIER_PRICING = {\n  /* 2026-12-29 Eddy 定：前台撤掉全部阶梯价展示，一律按原价计算；\n     配置保留，仅在 B2B 账户（批发/代发）内启用这套档位 */\n  enabled: false,\n  /* 默认阶梯：香水 / 手表 / 包包 / 家电 以外的品类，12 / 48 / 144 三档 −3% / −5% / −10% */\n  tiers: [\n    { min: 1,   max: 11,  factor: 1.00 },\n    { min: 12,  max: 47,  factor: 0.97 },\n    { min: 48,  max: 143, factor: 0.95 },\n    { min: 144, max: null, factor: 0.90 }\n  ],\n  /* 2026-12-28 Eddy 定：香水 / 手表 / 包包 / 家电 改用四档阶梯\n     1–11 原价 · 12–47 −10% · 48–143 −15% · 144+ −20% */\n  sets: {\n    fourTier: [\n      { min: 1,   max: 11,  factor: 1.00 },\n      { min: 12,  max: 47,  factor: 0.90 },\n      { min: 48,  max: 143, factor: 0.85 },\n      { min: 144, max: null, factor: 0.80 }\n    ]\n  },\n  /* 按分类挂四档：香水 perfumes、手表 watches、家电 hair-dryers */\n  collectionSets: {\n    perfumes: \"fourTier\",\n    watches: \"fourTier\",\n    \"hair-dryers\": \"fourTier\"\n  },\n  /* 包包挂在 Fashion Accessories(sunglasses) 下，和墨镜、腰带混卖，只能按商品 id 单独指定 */\n  productSets: {\n    \"g\": \"fourTier\", \"l\": \"fourTier\", \"g-2\": \"fourTier\", \"l-5\": \"fourTier\", \"p-3\": \"fourTier\",\n    \"chanel-bag\": \"fourTier\", \"coach-bag\": \"fourTier\", \"goyard-bag\": \"fourTier\",\n    \"herm-s-bag\": \"fourTier\", \"louis-vuitton-bag\": \"fourTier\", \"prada-bag\": \"fourTier\", \"b-3\": \"fourTier\"\n  }\n};\n\n/* 2026-12-29 Eddy 定：B2B 账户内优惠规则（公众访客不启用）\n   · wholesale 批发商：按单笔下单数量给档\n   · dropship  代发商：按当月累计已付款件数给档，北京时间次月 1 日 00:00 归零\n   · 达标从达标那一单起生效，不追溯已付款订单；与 Partner 返佣互斥 */\nwindow.B2B_RULES = {\n  enabled: true,\n  acctKey: \"edsup_acct\",\n  tracks: {\n    wholesale: \"per_order\",\n    dropship: \"monthly_cumulative\"\n  },\n  resetTzHours: 8\n};\n\nwindow.FX_RATES = {\n  base: \"EUR\",\n  rates: { EUR: 1, USD: 1.1 }\n};";
 
   /** 生成当前数据的 data.js 完整内容 */
   function buildDataJS() {
@@ -2834,7 +2840,13 @@
         opts.push('<option value="' + esc(p.code) + '"' + (r.partner_code === p.code ? ' selected' : '') + '>' +
           esc(p.name || p.code) + (p.name && p.name !== p.code ? ' (' + esc(p.code) + ')' : '') + '</option>');
       });
-      var srcBlock = '<div class="pq-src"><span>来源网红</span>' +
+      var acctBlock = r.acct_code
+        ? '<p class="pq-comm">B2B 账户 <b>' + esc(r.acct_code) + '</b> · ' +
+          esc(r.acct_track === 'dropship' ? '代发（月度累计）' : '批发（单笔数量）') +
+          ' · 账户阶梯价，返佣 0%' +
+          (Number(r.acct_month_units) > 0 ? ' · 下单时本月已累计 ' + Number(r.acct_month_units) + ' 件' : '') + '</p>'
+        : '';
+      var srcBlock = acctBlock + '<div class="pq-src"><span>来源网红</span>' +
         '<select data-quote-partner="' + r.id + '">' + opts.join('') + '</select>' +
         '</div>' +
         (r.partner_code
@@ -3153,8 +3165,13 @@
     var n = Number(v) || 0;
     return '€' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   }
-  function linkFor(code) {
-    return location.origin + '/?pf=' + encodeURIComponent(code);
+  var TRACK_LABEL = {
+    affiliate: 'Partner 返佣',
+    wholesale: 'Wholesale 批发账户',
+    dropship: 'Dropship 代发账户',
+  };
+  function linkFor(code, track) {
+    return location.origin + (track && track !== 'affiliate' ? '/?acct=' : '/?pf=') + encodeURIComponent(code);
   }
   /** 网红自助查询页：本站根 + partner（Pages 已开 clean URL，/partner.html 会 308 跳一次） */
   function accessUrl() {
@@ -3252,11 +3269,21 @@
     var html = '';
     state.rows.forEach(function (p) {
       var s = p.stats || {};
-      var facts = [];
+      var track = p.track || 'affiliate';
+      var isB2B = track !== 'affiliate';
+      var facts = [TRACK_LABEL[track] || track];
       if (p.platform) facts.push(esc(p.platform));
       if (p.handle) facts.push(esc(p.handle));
       if (p.country) facts.push(esc(p.country));
-      facts.push('佣金 <b>' + (Number(p.commission_pct) || 0) + '%</b>');
+      if (isB2B) {
+        facts.push('返佣 <b>0%</b>（账户阶梯价）');
+        if (track === 'dropship') {
+          var mkNow = new Date(Date.now() + 8 * 3600000).toISOString().slice(0, 7);
+          facts.push('本月累计 <b>' + ((p.month_key === mkNow) ? (Number(p.month_units) || 0) : 0) + ' 件</b> · ' + mkNow);
+        }
+      } else {
+        facts.push('佣金 <b>' + (Number(p.commission_pct) || 0) + '%</b>');
+      }
       if (Number(p.first_order_fixed) > 0) facts.push('首单固定 ' + money(p.first_order_fixed));
 
       html += '<article class="lead partner-card" data-partner-card="' + p.id + '">' +
@@ -3266,7 +3293,7 @@
             esc(ST_LABEL[p.status] || p.status) + '</span>' +
         '</div>' +
         '<p class="lead-facts">' + facts.join(' · ') + '</p>' +
-        '<div class="pq-link"><code>' + esc(linkFor(p.code)) + '</code>' +
+        '<div class="pq-link"><code>' + esc(linkFor(p.code, track)) + '</code>' +
           '<button type="button" class="leads-chip" data-pf-copy="' + p.id + '">复制链接</button></div>' +
         '<div class="pq-link"><code>partner.html</code>' +
           '<span class="pq-pin">PIN <b>' + esc(p.pin || '未设置') + '</b></span>' +
@@ -3294,7 +3321,7 @@
     all('[data-pf-copy]', host).forEach(function (b) {
       b.addEventListener('click', function () {
         var p = find(b.getAttribute('data-pf-copy'));
-        if (p) copyText(linkFor(p.code), b);
+        if (p) copyText(linkFor(p.code, p.track), b);
       });
     });
 
@@ -3361,6 +3388,7 @@
     F.platform = $('[data-pf-platform]');
     F.handle = $('[data-pf-handle]');
     F.country = $('[data-pf-country]');
+    F.track = $('[data-pf-track]');
     F.status = $('[data-pf-status]');
     F.pct = $('[data-pf-pct]');
     F.fixed = $('[data-pf-fixed]');
@@ -3379,8 +3407,11 @@
     F.platform.value = p ? p.platform || '' : '';
     F.handle.value = p ? p.handle || '' : '';
     F.country.value = p ? p.country || '' : '';
+    F.track.value = p ? (p.track || 'affiliate') : 'affiliate';
     F.status.value = p ? p.status || 'active' : 'active';
-    F.pct.value = p ? (Number(p.commission_pct) || 0) : 5;
+    var isB2B = F.track.value !== 'affiliate';
+    F.pct.disabled = isB2B;
+    F.pct.value = isB2B ? 0 : (p ? (Number(p.commission_pct) || 0) : 10);
     F.fixed.value = p ? (Number(p.first_order_fixed) || 0) : 0;
     /* 新建时预填一个 4 位 PIN，省得每次自己想；编辑时回填原值 */
     F.pin.value = p ? (p.pin || '') : randomPin();
@@ -3403,8 +3434,9 @@
       platform: F.platform.value.trim(),
       handle: F.handle.value.trim(),
       country: F.country.value.trim().toUpperCase(),
+      track: F.track.value,
       status: F.status.value,
-      commission_pct: Number(F.pct.value) || 0,
+      commission_pct: F.track.value === 'affiliate' ? (Number(F.pct.value) || 0) : 0,
       first_order_fixed: Number(F.fixed.value) || 0,
       note: F.note.value.trim(),
     };
@@ -3477,6 +3509,12 @@
     if (newBtn) newBtn.addEventListener('click', function () { openForm(null); });
     var saveBtn = $('[data-pf-save]');
     if (saveBtn) saveBtn.addEventListener('click', save);
+    if (F.track) F.track.addEventListener('change', function () {
+      var b2b = F.track.value !== 'affiliate';
+      F.pct.disabled = b2b;
+      if (b2b) F.pct.value = 0;
+      else if (Number(F.pct.value) === 0) F.pct.value = 10;
+    });
     var cancelBtn = $('[data-pf-cancel]');
     if (cancelBtn) cancelBtn.addEventListener('click', closeForm);
   }
@@ -3559,6 +3597,23 @@
   }
 
   /* ---------------- 话术（和 approvals 接口返回的保持一致，这里本地拼一份给已通过的卡片用） ---------------- */
+  function messageForB2B(a) {
+    var code = a.partner_code || '';
+    var isDs = a.track === 'dropship';
+    return [
+      'Hi ' + (a.name || 'there') + ', your B2B account is ready 🎉',
+      '',
+      'Your account code: ' + code,
+      'Your account link: https://eddytrading.com/?acct=' + encodeURIComponent(code) + '&track=' + encodeURIComponent(a.track || 'wholesale'),
+      'Please keep this link for your own use — do not share it with end customers.',
+      '',
+      'How it works:',
+      '· Public catalogue prices stay the same for everyone; your link unlocks account-only tier pricing inside your account.',
+      '· ' + (isDs ? 'Your account tier is based on paid units accumulated during the calendar month — it resets on the 1st of each month.' : 'Your account tier is based on the quantity in each single order.'),
+      '· Tiers at 12 / 48 / 144 pcs — perfumes, watches, bags & home appliances: −10% / −15% / −20%; all other products: −3% / −5% / −10%. Below the threshold, standard price applies.',
+      '· No partner commission on B2B orders — the account price is already your margin; you set your own retail price.',
+    ].join('\n');
+  }
   function messageFor(a) {
     var code = a.partner_code || '';
     var pin = a.partner_pin || '';
@@ -3570,10 +3625,11 @@
       'Your PIN: ' + pin + '  →  see your earnings any time at https://eddytrading.com/partner.html',
       '',
       'How it works:',
-      '· 10%+ of the product value on every order your link brings in, shipping never counted.',
+      '· ' + (Number(a.commission_pct) || 10) + '% of the product value on end-customer orders placed directly on eddytrading.com through your link — shipping never counted.',
       '· The click is tracked for 30 days — post once, it keeps working for a month.',
       '· Paid monthly by bank transfer or Wise, once your total reaches €100.',
-      '· Same prices as everyone else sees. The commission comes from us, not from your audience.',
+      '· Same retail prices as everyone else sees. The commission comes from us, not from your audience.',
+      '· If you buy to resell or dropship, ask us for a B2B account instead — account tier pricing and partner commission do not stack.',
       '',
       'We handle stock, packing, shipping, customs and after-sales. You post, we deliver.'
     ].join('\n');
@@ -3653,6 +3709,11 @@
     var html = '';
     state.rows.forEach(function (a) {
       var facts = [];
+      var trackLabel = { affiliate: 'Affiliate · 10% 返佣', wholesale: 'Wholesale · B2B 单笔阶梯', dropship: 'Dropship · B2B 月度累计' }[a.track || 'affiliate'] || 'Affiliate';
+      facts.push('<b>' + trackLabel + '</b>');
+      if (a.company) facts.push(esc(a.company));
+      if (a.shop_url) facts.push(esc(a.shop_url));
+      if (a.monthly_volume) facts.push('月量 ' + esc(a.monthly_volume));
       if (a.audience) facts.push(esc(a.audience));
       if (a.focus) facts.push(FOCUS[a.focus] || a.focus);
 
@@ -3716,7 +3777,7 @@
           .then(function (j) {
             if (!j || !j.ok) throw new Error((j && j.error) || '建码失败');
             copyText(j.text || '');
-            pendingMsg = '已建码 ' + j.code + ' · PIN ' + j.pin + ' · 话术已复制，直接粘给网红';
+            pendingMsg = '已建码 ' + j.code + ' · ' + (j.track || 'affiliate') + ' · 话术已复制，直接粘给客户';
             load();
           })
           .catch(function (e) {
@@ -3741,7 +3802,7 @@
       b.addEventListener('click', function () {
         var id = Number(b.getAttribute('data-app-copy'));
         var a = state.rows.filter(function (x) { return Number(x.id) === id; })[0];
-        if (a) copyText(messageFor(a), b);
+        if (a) copyText(a.track && a.track !== 'affiliate' ? messageForB2B(a) : messageFor(a), b);
       });
     });
 

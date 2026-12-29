@@ -30,7 +30,7 @@ import {
   num,
   cleanItems,
 } from '../_lib/quotes.js';
-import { ensurePartnerSchema, normCode } from '../_lib/partners.js';
+import { ensurePartnerSchema, normCode, bjMonthKey } from '../_lib/partners.js';
 
 const LIMIT_PER_IP = 40;      // 客户会反复点，给得比留言宽松
 const LIMIT_WINDOW_SEC = 600;
@@ -81,23 +81,48 @@ export async function onRequestPost(context) {
     referrer: clean(body.referrer, 300),
     ua: clean(request.headers.get('user-agent'), 300),
     ip_hash: '',
+    acct_code: '',
+    acct_track: '',
+    acct_month_units: 0,
   };
 
   try {
     await ensureQuoteSchema(env);
     await ensurePartnerSchema(env);
 
+    /* B2B 账户与 Partner 返佣互斥：带 acct= 就只记账户归属，不设 partner 返佣 */
+    const acctCode = normCode(body.acct);
+    let acct = null;
+    if (acctCode) {
+      try {
+        const a = await env.DB.prepare(
+          "SELECT code, name, track, month_key, month_units FROM partners WHERE code = ? AND status = 'active'"
+        )
+          .bind(acctCode)
+          .first();
+        if (a && (a.track === 'wholesale' || a.track === 'dropship')) {
+          acct = a;
+          row.acct_code = a.code;
+          row.acct_track = a.track;
+          row.acct_month_units = (a.month_key === bjMonthKey()) ? (Number(a.month_units) || 0) : 0;
+        }
+      } catch (e) {
+        acct = null;
+      }
+    }
+
     /* 分销归因：前端把 ?pf= 码存 30 天，提交清单时带上来。
-       只认状态为 active 的伙伴；查不到就静默忽略，绝不因为一个错码让客户提交失败。 */
-    const pfCode = normCode(body.pf);
+       只认状态为 active 且轨道为 affiliate 的伙伴；查不到就静默忽略。 */
+    const pfCode = acct ? '' : normCode(body.pf);
     let partner = null;
     if (pfCode) {
       try {
-        partner = await env.DB.prepare(
+        const p = await env.DB.prepare(
           "SELECT * FROM partners WHERE code = ? AND status = 'active'"
         )
           .bind(pfCode)
           .first();
+        if (p && (!p.track || p.track === 'affiliate')) partner = p;
       } catch (e) {
         partner = null;
       }
@@ -144,6 +169,10 @@ export async function onRequestPost(context) {
           clean(partner.first_gift, 80), now
         );
       }
+      if (acct && !existing.acct_code) {
+        sets.push('acct_code = ?', 'acct_track = ?', 'acct_month_units = ?');
+        args.push(row.acct_code, row.acct_track, row.acct_month_units);
+      }
       /* 客户留号：写入 phone；只有合法号码才覆盖，避免空值抹掉之前留的号。
          任何 action 都会带 phone（抽屉里留号随清单一起提交，action=pay） */
       if (phone) {
@@ -186,6 +215,7 @@ export async function onRequestPost(context) {
       'items_total', 'est_total', 'n_items', 'units', 'items_json',
       'country', 'lang', 'page', 'referrer', 'ua', 'ip_hash', 'hits', 'pay_views', 'phone', 'address', 'email',
       'partner_code', 'partner_name', 'commission_pct', 'commission_base', 'first_gift', 'attributed_at',
+      'acct_code', 'acct_track', 'acct_month_units',
     ];
     const vals = [
       row.ref, row.cid, now, now, 'new', row.currency,
@@ -198,6 +228,7 @@ export async function onRequestPost(context) {
       partner ? Math.round((Number(row.items_total) || 0) * 100) / 100 : 0,
       partner ? clean(partner.first_gift, 80) : '',
       partner ? now : '',
+      row.acct_code, row.acct_track, row.acct_month_units,
     ];
     const sql =
       'INSERT INTO quotes (' + cols.join(',') + ') VALUES (' + cols.map(() => '?').join(',') + ')';

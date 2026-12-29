@@ -26,6 +26,25 @@ import { clean, nowIso, json, safeEqual } from './leads.js';
 
 export const PARTNER_STATUSES = ['active', 'paused', 'archived'];
 
+/** 账户轨道：affiliate 才有返佣；wholesale / dropship 只走账户阶梯价，佣金恒 0 */
+export const PARTNER_TRACKS = ['affiliate', 'wholesale', 'dropship'];
+export const PARTNER_TRACK_LABEL = {
+  affiliate: 'Affiliate · 返佣',
+  wholesale: 'Wholesale · 批发账户（单笔数量）',
+  dropship: 'Dropship · 代发账户（月度累计）',
+};
+
+/** 北京时间（UTC+8）月份键 YYYY-MM，月度累计档位次月 1 日归零 */
+export function bjMonthKey(d) {
+  const dt = d ? new Date(d) : new Date();
+  return new Date(dt.getTime() + 8 * 3600000).toISOString().slice(0, 7);
+}
+
+export function normTrack(v) {
+  const s = clean(v, 20).toLowerCase();
+  return PARTNER_TRACKS.indexOf(s) > -1 ? s : 'affiliate';
+}
+
 export const PARTNER_STATUS_LABEL = {
   active: '合作中',
   paused: '已暂停',
@@ -61,7 +80,7 @@ export async function ensurePartnerSchema(env) {
           "platform TEXT NOT NULL DEFAULT ''," +
           "handle TEXT NOT NULL DEFAULT ''," +
           "country TEXT NOT NULL DEFAULT ''," +
-          'commission_pct REAL NOT NULL DEFAULT 5,' +
+          'commission_pct REAL NOT NULL DEFAULT 10,' +
           'first_order_fixed REAL NOT NULL DEFAULT 0,' +
           "first_gift TEXT NOT NULL DEFAULT ''," +
           "pin TEXT NOT NULL DEFAULT ''," +
@@ -78,6 +97,9 @@ export async function ensurePartnerSchema(env) {
       const pCols = [
         ["first_gift", "TEXT NOT NULL DEFAULT ''"],
         ["pin", "TEXT NOT NULL DEFAULT ''"],
+        ["track", "TEXT NOT NULL DEFAULT 'affiliate'"],
+        ["month_key", "TEXT NOT NULL DEFAULT ''"],
+        ["month_units", "INTEGER NOT NULL DEFAULT 0"],
       ];
       for (const [name, type] of pCols) {
         try {
@@ -97,6 +119,9 @@ export async function ensurePartnerSchema(env) {
         ["commission_status", "TEXT NOT NULL DEFAULT 'none'"],
         ["first_gift", "TEXT NOT NULL DEFAULT ''"],
         ["attributed_at", "TEXT NOT NULL DEFAULT ''"],
+        ["acct_code", "TEXT NOT NULL DEFAULT ''"],
+        ["acct_track", "TEXT NOT NULL DEFAULT ''"],
+        ["acct_month_units", "INTEGER NOT NULL DEFAULT 0"],
       ];
       /* quotes 表在「没开报价功能」的环境里可能不存在（本地模拟器就是如此）。
          不存在就整段跳过，别为了补几个列把建伙伴的动作也拖挂。 */
@@ -115,6 +140,9 @@ export async function ensurePartnerSchema(env) {
         }
         await env.DB.exec(
           'CREATE INDEX IF NOT EXISTS idx_quotes_partner ON quotes(partner_code)'
+        );
+        await env.DB.exec(
+          'CREATE INDEX IF NOT EXISTS idx_quotes_acct ON quotes(acct_code, status)'
         );
       }
     })().catch((e) => {
@@ -197,6 +225,11 @@ export function calcCommission(partner, base, isFirstWon) {
   const b = Number(base) || 0;
   if (!partner || b <= 0) return { amt: 0, pct: 0, mode: 'none' };
 
+  /* 硬锁：B2B 批发/代发账户不拿返佣，即使有人误把 commission_pct 改高也一律算 0 */
+  if (partner.track && partner.track !== 'affiliate') {
+    return { amt: 0, pct: 0, mode: 'b2b_locked' };
+  }
+
   const pct = normPct(partner.commission_pct);
   const fixed = normFixed(partner.first_order_fixed);
 
@@ -221,6 +254,12 @@ export async function hasWonBefore(env, code, excludeId) {
 export function partnerLink(origin, code) {
   const o = String(origin || '').replace(/\/+$/, '');
   return o + '/?pf=' + encodeURIComponent(code);
+}
+
+/** B2B 账户专属链接：站点根 + ?acct=码 */
+export function acctLink(origin, code) {
+  const o = String(origin || '').replace(/\/+$/, '');
+  return o + '/?acct=' + encodeURIComponent(code);
 }
 
 /* ---------------- 导出 ---------------- */
