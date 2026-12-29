@@ -126,10 +126,10 @@
       <p class="quotes-foot-note">客户点「Pay on Alipay」或把清单发到 WhatsApp 时，这份清单会自动记在这里；打开付款页也会计数。清单只存在客户浏览器里的日子结束了 —— 现在你随时能查到「谁拼了什么、值多少钱、要不要货」。<br>看到「仅打开付款链接 · 无清单」的单：只有单号和金额，没有商品明细 —— 一般是客户点付款时那条清单没送到。现在付款页已支持按单号从服务器自动找回明细：只要同一单号在别处留过清单，客户再打开就会补上；若仍显示空清单，说明这个单号确实从未提交过商品。</p>
     </section>
 
-    <!-- 分销伙伴（网红）：走 /api/admin/partners，佣金比例就在这里设 -->
+    <!-- Affiliate Program 与 B2B 账户：走 /api/admin/partners，轨道与佣金比例都在这里改 -->
     <section class="panel partners-panel">
       <div class="panel-head">
-        <h2>🤝 分销伙伴 <span class="leads-badge" data-partners-badge hidden>0</span></h2>
+        <h2>🤝 Affiliate / B2B 账户 <span class="leads-badge" data-partners-badge hidden>0</span></h2>
         <span class="hint" data-partners-status>输入访问口令后加载</span>
       </div>
 
@@ -138,7 +138,7 @@
       <div class="leads-bar">
         <input type="password" class="leads-key" data-partners-key placeholder="访问口令（ADMIN_KEY，和上面共用一个）" autocomplete="off">
         <button type="button" class="btn btn-dark" data-partners-load>连接并刷新</button>
-        <button type="button" class="btn btn-outline" data-partners-new>+ 新增伙伴</button>
+        <button type="button" class="btn btn-outline" data-partners-new>+ 新增账户</button>
       </div>
 
       <div class="partner-form" data-partner-form hidden>
@@ -155,7 +155,7 @@
             <input data-pf-country placeholder="ES" maxlength="2"></label>
           <label class="partner-field"><span>账户轨道</span>
             <select data-pf-track>
-              <option value="affiliate">Partner 联盟（终端直购返佣）</option>
+              <option value="affiliate">Affiliate Program（终端直购返佣）</option>
               <option value="wholesale">Reselling 转售账户（单笔数量档）</option>
               <option value="dropship">Dropship 代发账户（月度累计档）</option>
             </select></label>
@@ -165,7 +165,7 @@
               <option value="paused">已暂停</option>
               <option value="archived">已归档</option>
             </select></label>
-          <label class="partner-field"><span>佣金比例 %（仅 Partner 轨道；B2B 恒为 0）</span>
+          <label class="partner-field"><span>佣金比例 %（仅 Affiliate 轨道；B2B 恒为 0）</span>
             <input data-pf-pct type="number" step="0.5" min="0" max="15" placeholder="5"></label>
           <label class="partner-field"><span>首单固定额 €（0 = 不启用，按比例算）</span>
             <input data-pf-fixed type="number" step="1" min="0" max="500" placeholder="0"></label>
@@ -185,7 +185,7 @@
         <p class="leads-empty">还没有连接。填好口令点「连接并刷新」。</p>
       </div>
 
-      <p class="quotes-foot-note">三类账户分开：<b>Partner</b> 走 <code>?pf=码</code>，终端客直购按货值返佣 10%（不含运费）；<b>Reselling / Dropshipping</b> 走 <code>?acct=码</code>，前台一律原价，只有带专属账户码进站才显示账户阶梯价（转售按单笔数量、代发按当月累计已付款件数，北京时间次月 1 日归零），<b>返佣恒为 0</b>。<br>客户在 WhatsApp 里「报名字」的单，到上面报价单卡片里手动选一次来源即可。</p>
+      <p class="quotes-foot-note">两类账户分开：<b>Affiliate Program</b> 走 <code>?pf=码</code>，终端客直购按货值返佣 10%（不含运费）；<b>B2B account（Reselling / Dropshipping）</b> 走 <code>?acct=码</code>，前台一律原价，只有带专属账户码进站才显示账户阶梯价（转售按单笔数量、代发按当月累计已付款件数，北京时间次月 1 日归零），<b>返佣恒为 0</b>。<br>已建账户要改轨道或作废：点卡上「编辑 / 改佣金」改「账户轨道」，作废把「状态」设为「已归档」，旧链接立即失效。客户在 WhatsApp 里「报名字」的单，到上面报价单卡片里手动选一次来源即可。</p>
     </section>
 
     <!-- 合作申请：join.html 招募页收上来的，通过后一键建 pf 码 -->
@@ -207,7 +207,7 @@
         <p class="leads-empty">还没有连接。填好口令点「连接并刷新」。</p>
       </div>
 
-      <p class="quotes-foot-note">点「通过并建码」，系统按申请时选的轨道自动建码：Affiliate 建 <code>?pf=码</code> + 4 位 PIN + 默认 <b>10%</b> 佣金；Reselling / Dropshipping 建 <code>?acct=码</code> + 佣金 <b>0%</b>，并各生成一段可粘贴的话术。<br>申请表在 <code>join.html</code>（单表单先选轨道）；也可在「分销伙伴」面板用 <code>+ 新增伙伴</code> 手动建码。</p>
+      <p class="quotes-foot-note">点「通过并建码」，系统按申请时选的轨道自动建码：Affiliate 建 <code>?pf=码</code> + 4 位 PIN + 默认 <b>10%</b> 佣金；Reselling / Dropshipping 建 <code>?acct=码</code> + 佣金 <b>0%</b>，并各生成一段可粘贴的话术。<br>申请表在 <code>join.html</code>（单表单先选轨道）；也可在「Affiliate / B2B 账户」面板用 <code>+ 新增账户</code> 手动建码。<br>旧申请可在卡片上的「轨道」下拉直接改，通过前改完即可；已通过的账户请在上方账户面板改轨道或归档。</p>
     </section>
 
     <div class="admin-layout" data-page-node-id="QyiPXiHFeJ3iJhWp2RRwPQ">
@@ -464,7 +464,7 @@
 
   </main>
 
-  <script src="js/data.js?v=20261229f"></script>
+  <script src="js/data.js?v=20261229g"></script>
   <script>
 /* ============================================================
  *  产品管理后台逻辑（admin.html）
@@ -551,7 +551,7 @@
   /* 2026-10-21：data.js 尾附的三块配置（运费分区 / 阶梯价 / 汇率）。
      后台一键发布会重新生成 data.js，以前会丢掉它们（新访客就没有阶梯价和运费估算），
      这里作为常量原样拼回生成结果末尾，保证永不丢失。 */
-  var GH_TAIL_BLOCKS = "window.SHIPPING_RATES = {\n  divisor: 6000,\n  roundKg: 1,\n  /* 旺季（含首尾，按北京时间 UTC+8）：perKg；其余月份：offPerKg（未配置则沿用 perKg） */\n  peakSeason: { from: \"10-01\", to: \"12-30\" },\n  zones: [\n    {\n      id: \"US\", en: \"United States & Mexico\", es: \"EE. UU. y México\",\n      base: 40, perKg: 25, offPerKg: 18, currency: \"USD\",\n      transit: { en: \"7–12 business days\", es: \"7–12 días hábiles\" },\n      countries: [\"US\", \"MX\"]\n    },\n    {\n      id: \"CA\", en: \"Canada\", es: \"Canadá\",\n      base: 40, perKg: 20, offPerKg: 15, currency: \"USD\",\n      transit: { en: \"7–12 business days\", es: \"7–12 días hábiles\" },\n      countries: [\"CA\"]\n    },\n    {\n      id: \"EU\", en: \"Europe (EU · UK · NO · SE · DK)\", es: \"Europa (UE · Reino Unido · NO · SE · DK)\",\n      base: 30, perKg: 12, offPerKg: 10, currency: \"EUR\",\n      transit: { en: \"5–8 business days\", es: \"5–8 días hábiles\" },\n      countries: [\"GB\", \"DE\", \"FR\", \"ES\", \"IT\", \"NL\", \"BE\", \"AT\", \"SE\", \"NO\", \"DK\",\n                  \"FI\", \"IE\", \"PT\", \"PL\", \"CZ\", \"GR\", \"HU\", \"RO\", \"TR\"]\n    },\n    {\n      id: \"AU\", en: \"Australia & New Zealand\", es: \"Australia y Nueva Zelanda\",\n      base: 30, perKg: 10, currency: \"USD\",\n      transit: { en: \"8–14 business days\", es: \"8–14 días hábiles\" },\n      countries: [\"AU\", \"NZ\"]\n    }\n  ],\n  /* 未覆盖国家：只提示，不估价 */\n  quoteFallback: true\n};\n\nwindow.TIER_PRICING = {\n  /* 2026-12-29 Eddy 定：前台撤掉全部阶梯价展示，一律按原价计算；\n     配置保留，仅在 B2B 账户（批发/代发）内启用这套档位 */\n  enabled: false,\n  /* 默认阶梯：香水 / 手表 / 包包 / 家电 以外的品类，12 / 48 / 144 三档 −3% / −5% / −10% */\n  tiers: [\n    { min: 1,   max: 11,  factor: 1.00 },\n    { min: 12,  max: 47,  factor: 0.97 },\n    { min: 48,  max: 143, factor: 0.95 },\n    { min: 144, max: null, factor: 0.90 }\n  ],\n  /* 2026-12-28 Eddy 定：香水 / 手表 / 包包 / 家电 改用四档阶梯\n     1–11 原价 · 12–47 −10% · 48–143 −15% · 144+ −20% */\n  sets: {\n    fourTier: [\n      { min: 1,   max: 11,  factor: 1.00 },\n      { min: 12,  max: 47,  factor: 0.90 },\n      { min: 48,  max: 143, factor: 0.85 },\n      { min: 144, max: null, factor: 0.80 }\n    ]\n  },\n  /* 按分类挂四档：香水 perfumes、手表 watches、家电 hair-dryers */\n  collectionSets: {\n    perfumes: \"fourTier\",\n    watches: \"fourTier\",\n    \"hair-dryers\": \"fourTier\"\n  },\n  /* 包包挂在 Fashion Accessories(sunglasses) 下，和墨镜、腰带混卖，只能按商品 id 单独指定 */\n  productSets: {\n    \"g\": \"fourTier\", \"l\": \"fourTier\", \"g-2\": \"fourTier\", \"l-5\": \"fourTier\", \"p-3\": \"fourTier\",\n    \"chanel-bag\": \"fourTier\", \"coach-bag\": \"fourTier\", \"goyard-bag\": \"fourTier\",\n    \"herm-s-bag\": \"fourTier\", \"louis-vuitton-bag\": \"fourTier\", \"prada-bag\": \"fourTier\", \"b-3\": \"fourTier\"\n  }\n};\n\n/* 2026-12-29 Eddy 定：B2B 账户内优惠规则（公众访客不启用）\n   · wholesale 批发商：按单笔下单数量给档\n   · dropship  代发商：按当月累计已付款件数给档，北京时间次月 1 日 00:00 归零\n   · 达标从达标那一单起生效，不追溯已付款订单；与 Partner 返佣互斥 */\nwindow.B2B_RULES = {\n  enabled: true,\n  acctKey: \"edsup_acct\",\n  tracks: {\n    wholesale: \"per_order\",\n    dropship: \"monthly_cumulative\"\n  },\n  resetTzHours: 8\n};\n\nwindow.FX_RATES = {\n  base: \"EUR\",\n  rates: { EUR: 1, USD: 1.1 }\n};";
+  var GH_TAIL_BLOCKS = "window.SHIPPING_RATES = {\n  divisor: 6000,\n  roundKg: 1,\n  /* 旺季（含首尾，按北京时间 UTC+8）：perKg；其余月份：offPerKg（未配置则沿用 perKg） */\n  peakSeason: { from: \"10-01\", to: \"12-30\" },\n  zones: [\n    {\n      id: \"US\", en: \"United States & Mexico\", es: \"EE. UU. y México\",\n      base: 40, perKg: 25, offPerKg: 18, currency: \"USD\",\n      transit: { en: \"7–12 business days\", es: \"7–12 días hábiles\" },\n      countries: [\"US\", \"MX\"]\n    },\n    {\n      id: \"CA\", en: \"Canada\", es: \"Canadá\",\n      base: 40, perKg: 20, offPerKg: 15, currency: \"USD\",\n      transit: { en: \"7–12 business days\", es: \"7–12 días hábiles\" },\n      countries: [\"CA\"]\n    },\n    {\n      id: \"EU\", en: \"Europe (EU · UK · NO · SE · DK)\", es: \"Europa (UE · Reino Unido · NO · SE · DK)\",\n      base: 30, perKg: 12, offPerKg: 10, currency: \"EUR\",\n      transit: { en: \"5–8 business days\", es: \"5–8 días hábiles\" },\n      countries: [\"GB\", \"DE\", \"FR\", \"ES\", \"IT\", \"NL\", \"BE\", \"AT\", \"SE\", \"NO\", \"DK\",\n                  \"FI\", \"IE\", \"PT\", \"PL\", \"CZ\", \"GR\", \"HU\", \"RO\", \"TR\"]\n    },\n    {\n      id: \"AU\", en: \"Australia & New Zealand\", es: \"Australia y Nueva Zelanda\",\n      base: 30, perKg: 10, currency: \"USD\",\n      transit: { en: \"8–14 business days\", es: \"8–14 días hábiles\" },\n      countries: [\"AU\", \"NZ\"]\n    }\n  ],\n  /* 未覆盖国家：只提示，不估价 */\n  quoteFallback: true\n};\n\nwindow.TIER_PRICING = {\n  /* 2026-12-29 Eddy 定：前台撤掉全部阶梯价展示，一律按原价计算；\n     配置保留，仅在 B2B 账户（批发/代发）内启用这套档位 */\n  enabled: false,\n  /* 默认阶梯：香水 / 手表 / 包包 / 家电 以外的品类，12 / 48 / 144 三档 −3% / −5% / −10% */\n  tiers: [\n    { min: 1,   max: 11,  factor: 1.00 },\n    { min: 12,  max: 47,  factor: 0.97 },\n    { min: 48,  max: 143, factor: 0.95 },\n    { min: 144, max: null, factor: 0.90 }\n  ],\n  /* 2026-12-28 Eddy 定：香水 / 手表 / 包包 / 家电 改用四档阶梯\n     1–11 原价 · 12–47 −10% · 48–143 −15% · 144+ −20% */\n  sets: {\n    fourTier: [\n      { min: 1,   max: 11,  factor: 1.00 },\n      { min: 12,  max: 47,  factor: 0.90 },\n      { min: 48,  max: 143, factor: 0.85 },\n      { min: 144, max: null, factor: 0.80 }\n    ]\n  },\n  /* 按分类挂四档：香水 perfumes、手表 watches、家电 hair-dryers */\n  collectionSets: {\n    perfumes: \"fourTier\",\n    watches: \"fourTier\",\n    \"hair-dryers\": \"fourTier\"\n  },\n  /* 包包挂在 Fashion Accessories(sunglasses) 下，和墨镜、腰带混卖，只能按商品 id 单独指定 */\n  productSets: {\n    \"g\": \"fourTier\", \"l\": \"fourTier\", \"g-2\": \"fourTier\", \"l-5\": \"fourTier\", \"p-3\": \"fourTier\",\n    \"chanel-bag\": \"fourTier\", \"coach-bag\": \"fourTier\", \"goyard-bag\": \"fourTier\",\n    \"herm-s-bag\": \"fourTier\", \"louis-vuitton-bag\": \"fourTier\", \"prada-bag\": \"fourTier\", \"b-3\": \"fourTier\"\n  }\n};\n\n/* 2026-12-29 Eddy 定：B2B 账户内优惠规则（公众访客不启用）\n   · wholesale 批发商：按单笔下单数量给档\n   · dropship  代发商：按当月累计已付款件数给档，北京时间次月 1 日 00:00 归零\n   · 达标从达标那一单起生效，不追溯已付款订单；与 Affiliate 10% 返佣互斥 */\nwindow.B2B_RULES = {\n  enabled: true,\n  acctKey: \"edsup_acct\",\n  tracks: {\n    wholesale: \"per_order\",\n    dropship: \"monthly_cumulative\"\n  },\n  resetTzHours: 8\n};\n\nwindow.FX_RATES = {\n  base: \"EUR\",\n  rates: { EUR: 1, USD: 1.1 }\n};";
 
   /** 生成当前数据的 data.js 完整内容 */
   function buildDataJS() {
@@ -2842,7 +2842,7 @@
       });
       var acctBlock = r.acct_code
         ? '<p class="pq-comm">B2B 账户 <b>' + esc(r.acct_code) + '</b> · ' +
-          esc(r.acct_track === 'dropship' ? '代发（月度累计）' : '批发（单笔数量）') +
+          esc(r.acct_track === 'dropship' ? 'Dropshipping（月度累计）' : 'Reselling（单笔数量）') +
           ' · 账户阶梯价，返佣 0%' +
           (Number(r.acct_month_units) > 0 ? ' · 下单时本月已累计 ' + Number(r.acct_month_units) + ' 件' : '') + '</p>'
         : '';
@@ -3122,7 +3122,7 @@
   else init();
 })();
 </script>
-<!-- 分销伙伴面板：走 /api/admin/partners（Cloudflare Functions + D1） -->
+<!-- Affiliate Program / B2B 账户面板：走 /api/admin/partners（Cloudflare Functions + D1） -->
 <script>
 (function () {
   'use strict';
@@ -3166,7 +3166,7 @@
     return '€' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   }
   var TRACK_LABEL = {
-    affiliate: 'Partner 返佣',
+    affiliate: 'Affiliate 返佣',
     wholesale: 'Reselling 转售账户',
     dropship: 'Dropship 代发账户',
   };
@@ -3185,7 +3185,7 @@
   }
   /** 发给网红的一整段开通信息：查询页 + 码 + PIN */
   function accessText(p) {
-    return 'Your partner page: ' + accessUrl() + '\n' +
+    return 'Your affiliate dashboard: ' + accessUrl() + '\n' +
       'Code: ' + (p.code || '') + '\n' +
       'PIN: ' + (p.pin || '(not set)');
   }
@@ -3229,7 +3229,7 @@
         state.totals = j.totals || {};
         renderKpi();
         renderList();
-        say('已连接 · ' + state.rows.length + ' 位伙伴', 'ok');
+        say('已连接 · ' + state.rows.length + ' 个账户', 'ok');
       })
       .catch(function (e) {
         say(e.message || '读取失败', 'err');
@@ -3250,7 +3250,7 @@
     var t = state.totals || {};
     box.hidden = false;
     box.innerHTML =
-      '<div class="qkpi"><span>伙伴</span><b>' + state.rows.length + '</b></div>' +
+      '<div class="qkpi"><span>账户</span><b>' + state.rows.length + '</b></div>' +
       '<div class="qkpi"><span>带来询价</span><b>' + (t.orders || 0) + '</b></div>' +
       '<div class="qkpi"><span>已成交</span><b>' + (t.won || 0) + '</b></div>' +
       '<div class="qkpi"><span>成交货值</span><b>' + money(t.goods) + '</b></div>' +
@@ -3262,7 +3262,7 @@
     var host = $('[data-partners-list]');
     if (!host) return;
     if (!state.rows.length) {
-      host.innerHTML = '<p class="leads-empty">还没有伙伴。点右上「+ 新增伙伴」，填上名字和 pf 码，把生成的链接发给网红就能开始算账。</p>';
+      host.innerHTML = '<p class="leads-empty">还没有账户。点右上「+ 新增账户」，填上名字和码，把生成的链接发给客户即可。</p>';
       return;
     }
 
@@ -3295,12 +3295,13 @@
         '<p class="lead-facts">' + facts.join(' · ') + '</p>' +
         '<div class="pq-link"><code>' + esc(linkFor(p.code, track)) + '</code>' +
           '<button type="button" class="leads-chip" data-pf-copy="' + p.id + '">复制链接</button></div>' +
-        '<div class="pq-link"><code>partner.html</code>' +
-          '<span class="pq-pin">PIN <b>' + esc(p.pin || '未设置') + '</b></span>' +
-          (p.pin
-            ? '<button type="button" class="leads-chip" data-pf-access="' + p.id + '">复制开通信息</button>'
-            : '<button type="button" class="leads-chip" data-pf-genpin="' + p.id + '">生成 PIN</button>') +
-          '</div>' +
+        (isB2B ? '' :
+          '<div class="pq-link"><code>/partner</code>' +
+            '<span class="pq-pin">PIN <b>' + esc(p.pin || '未设置') + '</b></span>' +
+            (p.pin
+              ? '<button type="button" class="leads-chip" data-pf-access="' + p.id + '">复制开通信息</button>'
+              : '<button type="button" class="leads-chip" data-pf-genpin="' + p.id + '">生成 PIN</button>') +
+            '</div>') +
         '<div class="pq-stats">' +
           '<span>询价 <b>' + (s.orders || 0) + '</b></span>' +
           '<span>成交 <b>' + (s.won || 0) + '</b></span>' +
@@ -3366,7 +3367,7 @@
       b.addEventListener('click', function () {
         var p = find(b.getAttribute('data-pf-del'));
         if (!p) return;
-        if (!confirm('删除「' + (p.name || p.code) + '」？\n\n历史单上的来源和佣金快照会保留，账不会消失；只是这位伙伴不再出现在列表里，她的链接也会失效。')) return;
+        if (!confirm('删除「' + (p.name || p.code) + '」？\n\n历史单上的来源和佣金快照会保留，账不会消失；只是这个账户不再出现在列表里，它的链接也会失效。')) return;
         del(p.id);
       });
     });
@@ -3619,16 +3620,16 @@
     return [
       'Hi ' + (a.name || 'there') + ', you are in 🎉',
       '',
-      'Your partner code: ' + code,
+      'Your affiliate code: ' + code,
       'Your link: https://eddytrading.com/?pf=' + code,
-      'Your PIN: ' + pin + '  →  see your earnings any time at https://eddytrading.com/partner.html',
+      'Your PIN: ' + pin + '  →  see your earnings any time at https://eddytrading.com/partner',
       '',
       'How it works:',
       '· ' + (Number(a.commission_pct) || 10) + '% of the product value on end-customer orders placed directly on eddytrading.com through your link — shipping never counted.',
       '· The click is tracked for 30 days — post once, it keeps working for a month.',
       '· Paid monthly by bank transfer or Wise, once your total reaches €100.',
       '· Same retail prices as everyone else sees. The commission comes from us, not from your audience.',
-      '· If you buy to resell or dropship, ask us for a B2B account instead — account tier pricing and partner commission do not stack.',
+      '· If you buy to resell or dropship, ask us for a B2B account instead.',
       '',
       'We handle stock, packing, shipping, customs and after-sales. You post, we deliver.'
     ].join('\n');
@@ -3719,6 +3720,22 @@
       var href = contactHref(a);
       var approved = a.status === 'approved' && a.partner_code;
 
+      /* 老申请 / 填错轨道的申请：通过前可直接改轨道，不必拒掉重提 */
+      var curTrack = a.track || 'affiliate';
+      var trackOpts = [
+        ['affiliate', 'Affiliate Program · 10% 返佣'],
+        ['wholesale', 'Reselling · B2B 单笔阶梯'],
+        ['dropship', 'Dropshipping · B2B 月度累计'],
+      ];
+      var trackSel = '<div class="pq-link"><span class="pq-pin">轨道</span>' +
+        '<select data-app-track="' + a.id + '" style="padding:5px 10px;font:inherit;font-size:12px;font-weight:600;border:1px solid var(--border);border-radius:8px;background:var(--surface);color:var(--muted-foreground)"' +
+        (approved ? ' disabled title="已通过：请在上方账户面板改轨道或归档"' : '') + '>' +
+        trackOpts.map(function (o) {
+          return '<option value="' + o[0] + '"' + (curTrack === o[0] ? ' selected' : '') + '>' + o[1] + '</option>';
+        }).join('') + '</select>' +
+        (approved ? '<span class="hint">已通过请在上方账户面板改</span>' : '') +
+        '</div>';
+
       var acts = '';
       if (!approved) {
         acts += '<button type="button" class="leads-chip" data-app-approve="' + a.id + '">✓ 通过并建码</button>';
@@ -3747,6 +3764,7 @@
             : esc(a.contact)) +
           (a.email && a.email !== a.contact ? ' · ' + esc(a.email) : '') +
         '</p>' +
+        trackSel +
         (approved
           ? '<div class="pq-link"><code>' + esc(a.partner_code) + '</code>' +
               '<span class="pq-pin">PIN <b>' + esc(a.partner_pin || '—') + '</b>' +
@@ -3760,6 +3778,13 @@
       '</article>';
     });
     host.innerHTML = html;
+
+    /* 改轨道（未通过的旧申请） */
+    Array.prototype.forEach.call(host.querySelectorAll('[data-app-track]'), function (s) {
+      s.addEventListener('change', function () {
+        update(s.getAttribute('data-app-track'), { track: s.value });
+      });
+    });
 
     /* 通过并建码 */
     Array.prototype.forEach.call(host.querySelectorAll('[data-app-approve]'), function (b) {

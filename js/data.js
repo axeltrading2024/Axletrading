@@ -4841,7 +4841,7 @@ window.TIER_PRICING = {
 /* 2026-12-29 Eddy 定：B2B 账户内优惠规则（公众访客不启用）
    · wholesale 批发商：按单笔下单数量给档
    · dropship  代发商：按当月累计已付款件数给档，北京时间次月 1 日 00:00 归零
-   · 达标从达标那一单起生效，不追溯已付款订单；与 Partner 10% 返佣互斥 */
+   · 达标从达标那一单起生效，不追溯已付款订单；与 Affiliate 10% 返佣互斥 */
 window.B2B_RULES = {
   enabled: true,
   acctKey: "edsup_acct",

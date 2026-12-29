@@ -90,7 +90,7 @@ export async function onRequestPost(context) {
     await ensureQuoteSchema(env);
     await ensurePartnerSchema(env);
 
-    /* B2B 账户与 Partner 返佣互斥：带 acct= 就只记账户归属，不设 partner 返佣 */
+    /* B2B 账户与 Affiliate 返佣互斥：带 acct= 就只记账户归属，不设返佣 */
     const acctCode = normCode(body.acct);
     let acct = null;
     if (acctCode) {

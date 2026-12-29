@@ -5,7 +5,7 @@
  *
  *   GET    /api/admin/applications?status=new&q=anna&limit=50&offset=0
  *          → { ok, total, counts:{new,contacted,approved,rejected}, rows:[...] }
- *   PATCH  /api/admin/applications   body {id, status?, admin_note?}
+ *   PATCH  /api/admin/applications   body {id, status?, admin_note?, track?}
  *   POST   /api/admin/applications   body {id, action:'approve', commission_pct?, pin?}
  *          → 生成 pf 码 + PIN，写入 partners，回填申请行
  *          → { ok, code, pin, link, text }
@@ -23,7 +23,7 @@ import {
   FOCUS_LABEL,
 } from '../../_lib/applications.js';
 
-/** 2026-12-29 Eddy 定：Partner 返佣维持 10%，仅终端客直购单；B2B 轨道恒 0% */
+/** 2026-12-29 Eddy 定：Affiliate Program 返佣维持 10%，仅终端客直购单；B2B 轨道恒 0% */
 const DEFAULT_PCT = 10;
 
 function unauthorized() {
@@ -127,6 +127,11 @@ export async function onRequestPatch(context) {
   if (body.admin_note != null) {
     sets.push('admin_note = ?');
     args.push(clean(body.admin_note, 600));
+  }
+  /* 老申请/填错轨道的申请：通过前可直接改轨道，不必拒掉重提 */
+  if (body.track != null) {
+    sets.push('track = ?');
+    args.push(normAppTrack(body.track));
   }
   if (!sets.length) return json({ ok: false, error: 'nothing_to_update' }, 422);
 
@@ -358,16 +363,16 @@ function messageFor(app, code, pin, pct) {
   return [
     'Hi ' + name + ', you are in 🎉',
     '',
-    'Your partner code: ' + code,
+    'Your affiliate code: ' + code,
     'Your link: https://eddytrading.com/?pf=' + code,
-    'Your PIN: ' + pin + '  →  see your earnings any time at https://eddytrading.com/partner.html',
+    'Your PIN: ' + pin + '  →  see your earnings any time at https://eddytrading.com/partner',
     '',
     'How it works:',
     '· ' + rate + '% of the product value on end-customer orders placed directly on eddytrading.com through your link — shipping never counted.',
     '· The click is tracked for 30 days — post once, it keeps working for a month.',
     '· Paid monthly by bank transfer or Wise, once your total reaches €100.',
     '· Same retail prices as everyone else sees. The commission comes from us, not from your audience.',
-    '· If you buy to resell or dropship, ask us for a B2B account instead — wholesale / dropship accounts use account tier pricing and do not carry partner commission.',
+    '· If you buy to resell or dropship, ask us for a B2B account instead.',
     '',
     'We handle stock, packing, shipping, customs and after-sales. You post, we deliver.',
   ].join('\n');
