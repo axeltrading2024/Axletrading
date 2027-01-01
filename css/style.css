@@ -2871,18 +2871,12 @@ body:has(.drawer.open) .cart-fab {
 .variant-chip.is-active .vc-price {
   color: #ffffff;
 }
+/* 第 1 下即选中：蓝底 + 白勾，和未选状态一眼区分 */
 .variant-chip.is-active .vc-check {
-  border-color: rgba(255,255,255,.85);
-}
-/* 第 2 下点 = 已确认：实心勾 + 内描边，和「只是选中」区分开 */
-.variant-chip.is-confirmed {
-  box-shadow: inset 0 0 0 2px oklch(100% 0 0 / 0.55);
-}
-.variant-chip.is-confirmed .vc-check {
   background: rgba(255,255,255,.28);
   border-color: #ffffff;
 }
-.variant-chip.is-confirmed .vc-check::before {
+.variant-chip.is-active .vc-check::before {
   content: '✓';
 }
 .variant-hint {

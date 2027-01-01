@@ -2308,8 +2308,12 @@
         '<div class="detail-info">' +
           '<p class="eyebrow-lg">' + esc(p.brand) + '</p>' +
           '<h1>' + esc(p.name) + '</h1>' +
-          '<p class="detail-price" data-variant-price>' + esc(defPrice) +
-            '<span class="price-note" data-i18n="wholesale_vol">Wholesale · Ask for volume pricing</span>' +
+          '<p class="detail-price">' +
+            '<span data-variant-price>' + esc(defPrice) + '</span>' +
+            '<span class="price-note"><span data-i18n="spec_moq">MOQ</span> ' +
+              (p.moq ? '<span class="price-moq-val">' + esc(p.moq) + '</span>'
+                     : '<span data-i18n="spec_flexible">Flexible</span>') +
+            '</span>' +
           '</p>' +
           ((p.note || p.desc) ? '<p class="detail-desc">' + esc(p.note || p.desc) + '</p>' : '') +
           (variants
@@ -2328,7 +2332,7 @@
                     '</button>';
                   }).join('') +
                 '</div>' +
-                '<p class="variant-hint" data-i18n="variant_hint">Tap once to preview · tap again to confirm · tap again to add. Double-tap to deselect.</p>' +
+                '<p class="variant-hint" data-i18n="variant_hint">Tap once to select · tap again to add to cart. Double-tap to deselect.</p>' +
               '</div>'
             : '') +
           '<div class="detail-actions">' +
@@ -2343,14 +2347,6 @@
             '</button>' +
           '</div>' +
           tierBoxHTML(p) +
-          '<div class="spec-list">' +
-            '<div class="spec-row"><span class="k" data-i18n="spec_brand">Brand</span><span>' + esc(p.brand || '—') + '</span></div>' +
-            '<div class="spec-row"><span class="k" data-i18n="spec_collection">Collection</span><span>' + esc(cat ? cat.name : p.collection) + '</span></div>' +
-            '<div class="spec-row"><span class="k" data-i18n="spec_shipping">Shipping</span><span data-i18n="spec_shipping_val">Worldwide · Quoted on request</span></div>' +
-            '<div class="spec-row"><span class="k" data-i18n="spec_moq">MOQ</span>' +
-            (p.moq ? '<span class="spec-moq-text">' + esc(p.moq) + '</span>'
-                   : '<span data-i18n="spec_flexible">Flexible</span>') +
-          '</div>' +
           '</div>' +
         '</div>' +
       '</div>';
@@ -2442,10 +2438,9 @@
       });
     }
 
-    /* 型号选择（Eddy 定的三步逻辑）：
-         第 1 下 = 选中（预览：换主图/价格，轮播停止）
-         第 2 下 = 确认（锁定型号，chip 带实心勾）
-         第 3 下起 = 加入询价篮（之后每一下继续加）
+    /* 型号选择（2027-01-01 Eddy 定的两步逻辑）：
+         第 1 下 = 选中（换主图/价格，轮播停止，蓝底白勾）
+         第 2 下起 = 加入询价篮（之后每一下继续加）
          双击（同一 chip 上 320ms 内连点两下）= 取消选中 → 回默认主图/价格，轮播恢复。
        用点击间隔判断而不是原生 dblclick：触屏上双击经常不派发 dblclick。
        加购延迟 200ms 执行，给「第二下」留出双击判定窗口，避免快速双击把东西加进篮子。 */
@@ -2457,11 +2452,10 @@
       var lastTapName = '', lastTapAt = 0, swallowChip = null, swallowAt = 0;
       var pendingAdd = null;
 
-      function stageOf(chip) { return parseInt(chip.getAttribute('data-stage') || '0', 10) || 0; }
+      function stageOf(chip) { return chip.classList.contains('is-active') ? 1 : 0; }
       function setStage(chip, st) {
         chip.setAttribute('data-stage', String(st));
         chip.classList.toggle('is-active', st >= 1);
-        chip.classList.toggle('is-confirmed', st >= 2);
         chip.setAttribute('aria-pressed', st >= 1 ? 'true' : 'false');
       }
       function cancelPendingAdd() {
@@ -2526,12 +2520,9 @@
             return;
           }
 
-          var st = stageOf(chip);
-          if (st === 0) { selectChip(chip); return; }          // 第 1 下：选中
-          if (st === 1) { setStage(chip, 2); syncAddButtons(); return; } // 第 2 下：确认
+          if (stageOf(chip) === 0) { selectChip(chip); return; } // 第 1 下：选中
 
-          // 第 3 下起：加入询价篮
-          setStage(chip, st + 1);
+          // 第 2 下起：加入询价篮
           cancelPendingAdd();
           pendingAdd = setTimeout(function () {
             pendingAdd = null;

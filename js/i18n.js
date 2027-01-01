@@ -143,8 +143,8 @@
     more_questions: { en: 'More questions', es: 'Más preguntas' , fr: 'Autres questions' },
     inquiry_send_now: { en: 'Send products now', es: 'Enviar productos ahora' , fr: 'Envoyer les produits maintenant' },
     inquiry_err_products: { en: 'Add at least one product first', es: 'Agrega al menos un producto' , fr: 'Ajoutez d’abord au moins un produit' },
-    variant_hint: { en: 'Tap once to preview · tap again to confirm · tap again to add. Double-tap to deselect.',
-                          es: 'Toca una vez para ver · otra para confirmar · otra para añadir. Doble toque para quitar.' , fr: 'Touchez une fois pour prévisualiser, une deuxième pour confirmer, une troisième pour ajouter. Deux appuis pour désélectionner.' },
+    variant_hint: { en: 'Tap once to select · tap again to add to cart. Double-tap to deselect.',
+                          es: 'Toca una vez para seleccionar · otra para añadir al carrito. Doble toque para quitar.' , fr: 'Touchez une fois pour sélectionner, une deuxième pour ajouter au panier. Deux appuis pour désélectionner.' },
     inquiry_mail_alt: { en: 'or send by email', es: 'o envía por correo' , fr: 'ou envoyer par e-mail' },
     inquiry_product_btn: { en: 'Inquire this product', es: 'Cotizar este producto' , fr: 'Demander un devis pour ce produit' },
     /* 产品页主 CTA：一键唤起 AI 客服（原「Inquire this product」改成 Quick answer）
