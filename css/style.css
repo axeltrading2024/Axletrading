@@ -79,9 +79,9 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* 2027-01-01 全站背景：供应链全球航线 + 节点流通 + 暖金光感。
-   结构底为世界地图放射航线与节点网，按暖金参考图调色（冷雾近白底 + 香槟金线与光点），
-   叠 1% 极淡纸纹。两层固定在视口、pointer-events:none、z-index:-1，
+/* 2027-01-01 全站背景：浅色化科技供应链（世界地图 + 光轨航线 + 节点网 + 多边形网格）。
+   深色科技原图本地浅色化为近白冷雾底 + 淡冰蓝细线 + 香槟金高光点，叠 1% 极淡纸纹；
+   手机端沿用竖版供应链构图。两层固定在视口、pointer-events:none、z-index:-1，
    永远在所有页面内容之下，不影响卡片/文字对比度。 */
 body::before,
 body::after {
@@ -102,6 +102,12 @@ body::after {
     repeating-linear-gradient(0deg, oklch(32% 0.02 250 / 0.010) 0 1px, transparent 1px 4px),
     repeating-linear-gradient(90deg, oklch(32% 0.02 250 / 0.008) 0 1px, transparent 1px 5px);
 }
+/* 按页面分档浓度：首页保留完整供应链氛围，浏览页收一档，付款/资料/申请页最净 */
+body[data-page="category"]::before,
+body[data-page="product"]::before { opacity: .75; }
+body[data-page="pay"]::before,
+body[data-page="about"]::before,
+body[data-page="join"]::before { opacity: .45; }
 @media (max-width: 720px) {
   body::before {
     background-image: url('../img/bg/supply-chain-mobile.jpg');
@@ -318,8 +324,8 @@ a {
   position: sticky;
   top: 0;
   z-index: 30;
-  /* 全站可见的极细香槟金线：新年气氛克制落点 */
-  border-bottom: 1px solid oklch(84% 0.045 80 / 0.55);
+  /* 全站极细冷雾银线，与冷蓝科技背景呼应 */
+  border-bottom: 1px solid oklch(88% 0.018 240 / 0.6);
   background: oklch(98.6% 0.003 250 / 0.76);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
@@ -672,7 +678,7 @@ a {
   top: -96px;
   height: 520px;
   pointer-events: none;
-  background: radial-gradient(60% 60% at 50% 0%, oklch(95% 0.025 82 / 0.42) 0%, transparent 70%);
+  background: radial-gradient(60% 60% at 50% 0%, oklch(96% 0.014 235 / 0.45) 0%, transparent 70%);
 }
 
 .hero-glow-a,
@@ -688,13 +694,13 @@ a {
 .hero-glow-a {
   top: 96px;
   right: -160px;
-  background: oklch(0.92 0.035 78 / 0.42);
+  background: oklch(0.94 0.022 235 / 0.28);
 }
 
 .hero-glow-b {
   top: 256px;
   left: -160px;
-  background: oklch(0.92 0.025 60 / 0.35);
+  background: oklch(0.95 0.018 245 / 0.24);
 }
 
 .hero-inner {
@@ -792,7 +798,7 @@ a {
   align-items: center;
   gap: 8px;
   border-radius: 999px;
-  border: 1px solid oklch(86% 0.04 80 / 0.9);
+  border: 1px solid oklch(88% 0.02 240 / 0.85);
   background: oklch(100% 0 0 / 0.7);
   padding: 4px 12px;
   font-size: 11px;
@@ -807,8 +813,8 @@ a {
   width: 6px;
   height: 6px;
   border-radius: 999px;
-  background: var(--gold);
-  box-shadow: 0 0 0 3px oklch(88% 0.05 80 / 0.35);
+  background: oklch(74% 0.08 78 / 0.72);
+  box-shadow: 0 0 0 3px oklch(88% 0.03 78 / 0.28);
 }
 
 .hero h1 {
