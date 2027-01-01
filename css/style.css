@@ -10,7 +10,7 @@
   --radius-3xl: 1.5rem;
 
   /* 先给不支持 oklch 的浏览器一个近似 hex，再用 oklch 覆盖为精确值 */
-  --background: #fdfdfd;
+  --background: #f6f8fa;
   --foreground: #1a1a1a;
   --card: #ffffff;
   --card-foreground: #1a1a1a;
@@ -22,7 +22,9 @@
   --accent-brand: #4c7df0;
   --surface: #fafafa;
 
-  --background: oklch(99.5% 0 0);
+  /* 2027-01-01：全站冷雾白基调 + 香槟金供应链背景（卡片仍纯白，自然浮起；新年气氛克制不抢产品） */
+  --background: oklch(98.6% 0.003 250);
+  --gold: oklch(70% 0.09 78);
   --foreground: oklch(15% 0 0);
   --card: oklch(100% 0 0);
   --card-foreground: oklch(15% 0 0);
@@ -75,6 +77,36 @@ body {
   font-weight: 400;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+/* 2027-01-01 全站背景：供应链全球航线 + 节点流通 + 暖金光感。
+   结构底为世界地图放射航线与节点网，按暖金参考图调色（冷雾近白底 + 香槟金线与光点），
+   叠 1% 极淡纸纹。两层固定在视口、pointer-events:none、z-index:-1，
+   永远在所有页面内容之下，不影响卡片/文字对比度。 */
+body::before,
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+}
+body::before {
+  background-image: url('../img/bg/supply-chain-wide.jpg');
+  background-size: cover;
+  background-position: center top;
+  background-repeat: no-repeat;
+}
+body::after {
+  background-image:
+    repeating-linear-gradient(0deg, oklch(32% 0.02 250 / 0.010) 0 1px, transparent 1px 4px),
+    repeating-linear-gradient(90deg, oklch(32% 0.02 250 / 0.008) 0 1px, transparent 1px 5px);
+}
+@media (max-width: 720px) {
+  body::before {
+    background-image: url('../img/bg/supply-chain-mobile.jpg');
+    background-position: center top;
+  }
 }
 
 img,
@@ -286,8 +318,9 @@ a {
   position: sticky;
   top: 0;
   z-index: 30;
-  border-bottom: 1px solid oklch(92% 0 0 / 0.6);
-  background: oklch(99.5% 0 0 / 0.7);
+  /* 全站可见的极细香槟金线：新年气氛克制落点 */
+  border-bottom: 1px solid oklch(84% 0.045 80 / 0.55);
+  background: oklch(98.6% 0.003 250 / 0.76);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
 }
@@ -639,7 +672,7 @@ a {
   top: -96px;
   height: 520px;
   pointer-events: none;
-  background: radial-gradient(60% 60% at 50% 0%, oklch(0.94 0 0) 0%, transparent 70%);
+  background: radial-gradient(60% 60% at 50% 0%, oklch(95% 0.025 82 / 0.42) 0%, transparent 70%);
 }
 
 .hero-glow-a,
@@ -655,13 +688,13 @@ a {
 .hero-glow-a {
   top: 96px;
   right: -160px;
-  background: oklch(0.9 0.03 250 / 0.35);
+  background: oklch(0.92 0.035 78 / 0.42);
 }
 
 .hero-glow-b {
   top: 256px;
   left: -160px;
-  background: oklch(0.92 0.02 60 / 0.35);
+  background: oklch(0.92 0.025 60 / 0.35);
 }
 
 .hero-inner {
@@ -759,7 +792,7 @@ a {
   align-items: center;
   gap: 8px;
   border-radius: 999px;
-  border: 1px solid var(--border);
+  border: 1px solid oklch(86% 0.04 80 / 0.9);
   background: oklch(100% 0 0 / 0.7);
   padding: 4px 12px;
   font-size: 11px;
@@ -774,7 +807,8 @@ a {
   width: 6px;
   height: 6px;
   border-radius: 999px;
-  background: var(--foreground);
+  background: var(--gold);
+  box-shadow: 0 0 0 3px oklch(88% 0.05 80 / 0.35);
 }
 
 .hero h1 {
