@@ -725,11 +725,6 @@ window.PRODUCTS = [
         "image": "img/prod/var/rolex-submariner-ultra-black.jpg"
       },
       {
-        "name": "Labubu",
-        "price": "€120",
-        "image": "img/prod/var/rolex-submariner-labubu.jpg"
-      },
-      {
         "name": "Black-gold-2",
         "price": "",
         "image": "img/prod/var/rolex-submariner-black-gold-2.jpg"
