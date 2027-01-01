@@ -2793,23 +2793,71 @@ body:has(.drawer.open) .cart-fab {
   flex-wrap: wrap;
   gap: 8px;
 }
+/* 2027-01-01：型号改为竖排规格列表行（缩略图 + 名称 + 单价 + 选择圈），便于逐行比价 */
+.variant-row.variant-list {
+  flex-direction: column;
+  flex-wrap: nowrap;
+  gap: 8px;
+}
 .variant-chip {
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  gap: 6px;
-  padding: 8px 16px;
-  border-radius: 999px;
+  gap: 12px;
+  width: 100%;
+  padding: 8px 12px;
+  border-radius: 14px;
   border: 1px solid var(--border);
   background: var(--card);
   color: var(--foreground);
   font: inherit;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 600;
+  text-align: left;
   cursor: pointer;
   transition: all .18s var(--ease-out-soft);
 }
 .variant-chip:hover {
   border-color: var(--foreground);
+}
+.variant-chip .vc-thumb {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  overflow: hidden;
+  flex: none;
+  background: var(--muted);
+  border: 1px solid var(--border);
+}
+.variant-chip .vc-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.variant-chip .vc-name {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.variant-chip .vc-price {
+  flex: none;
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.variant-chip .vc-check {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 1.5px solid var(--border);
+  flex: none;
+  display: grid;
+  place-items: center;
+  color: #ffffff;
+  font-size: 12px;
+  line-height: 1;
 }
 /* P2-1：选中型号改用品牌蓝（原为绿色，与 WhatsApp 撞色） */
 .variant-chip.is-active {
@@ -2817,15 +2865,25 @@ body:has(.drawer.open) .cart-fab {
   color: #ffffff;
   border-color: var(--accent-brand);
 }
-/* 第 2 下点 = 已确认：白勾 + 内描边，和「只是选中」区分开 */
+.variant-chip.is-active .vc-thumb {
+  border-color: rgba(255,255,255,.75);
+}
+.variant-chip.is-active .vc-price {
+  color: #ffffff;
+}
+.variant-chip.is-active .vc-check {
+  border-color: rgba(255,255,255,.85);
+}
+/* 第 2 下点 = 已确认：实心勾 + 内描边，和「只是选中」区分开 */
 .variant-chip.is-confirmed {
   box-shadow: inset 0 0 0 2px oklch(100% 0 0 / 0.55);
 }
-.variant-chip.is-confirmed::before {
+.variant-chip.is-confirmed .vc-check {
+  background: rgba(255,255,255,.28);
+  border-color: #ffffff;
+}
+.variant-chip.is-confirmed .vc-check::before {
   content: '✓';
-  font-size: 12px;
-  line-height: 1;
-  margin-right: -1px;
 }
 .variant-hint {
   margin: 8px 0 0;

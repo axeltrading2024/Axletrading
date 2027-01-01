@@ -2315,10 +2315,17 @@
           (variants
             ? '<div class="variant-block">' +
                 '<div class="variant-label" data-i18n="model_option">Model / Option</div>' +
-                '<div class="variant-row">' +
+                '<div class="variant-row variant-list">' +
                   variants.map(function (v, i) {
                     // 初始不高亮任何一个：无选择 = 详情页轮播自动播放（Eddy 定）
-                    return '<button type="button" class="variant-chip" data-variant="' + esc(v.name) + '" data-variant-price="' + esc(v.price || p.price) + '" data-variant-image="' + esc(v.image || p.image) + '">' + esc(v.name) + '</button>';
+                    var vPrice = esc(v.price || p.price);
+                    var vImg = esc(v.image || p.image);
+                    return '<button type="button" class="variant-chip" data-variant="' + esc(v.name) + '" data-variant-price="' + vPrice + '" data-variant-image="' + vImg + '">' +
+                      '<span class="vc-thumb"><img src="' + vImg + '" alt="" loading="lazy"></span>' +
+                      '<span class="vc-name">' + esc(v.name) + '</span>' +
+                      '<span class="vc-price">' + vPrice + '</span>' +
+                      '<span class="vc-check" aria-hidden="true"></span>' +
+                    '</button>';
                   }).join('') +
                 '</div>' +
                 '<p class="variant-hint" data-i18n="variant_hint">Tap once to preview · tap again to confirm · tap again to add. Double-tap to deselect.</p>' +
