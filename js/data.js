@@ -726,7 +726,7 @@ window.PRODUCTS = [
       },
       {
         "name": "Labubu",
-        "price": "",
+        "price": "€120",
         "image": "img/prod/var/rolex-submariner-labubu.jpg"
       },
       {
